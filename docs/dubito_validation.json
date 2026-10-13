@@ -1,0 +1,81 @@
+{
+  "tested_at": "2026-10-10",
+  "version": "1.2.2",
+  "functional_tests": 97,
+  "functional_seconds": 4.049,
+  "saved_image": {
+    "filename": "historical-local-fixtures/dubito-bluff-docker.tar",
+    "archive_sha256": "5aeb366a6f2cf56194a1d3448864827555bdf8ecd69fb90e82d4abb884eb7c3d",
+    "status": "review_required",
+    "match_count": 6,
+    "wall_seconds": 2.1963,
+    "elapsed_seconds": 2.086078,
+    "roots": [
+      "/app"
+    ],
+    "matched_public_reference": "isBre/Dubito",
+    "evidence": [
+      {
+        "submitted_path": "dubito-bluff-docker.tar!merged/app/Dubito-main/machine_learning/dataset.py",
+        "method": "exact_bytes",
+        "reference_path": "machine_learning/dataset.py",
+        "revision": "88e29081ee635abdf59135d26756451238658939"
+      },
+      {
+        "submitted_path": "dubito-bluff-docker.tar!merged/app/Dubito-main/machine_learning/generate_dataset.py",
+        "method": "exact_bytes",
+        "reference_path": "machine_learning/generate_dataset.py",
+        "revision": "88e29081ee635abdf59135d26756451238658939"
+      },
+      {
+        "submitted_path": "dubito-bluff-docker.tar!merged/app/Dubito-main/rl/bot.py",
+        "method": "exact_bytes",
+        "reference_path": "rl/bot.py",
+        "revision": "88e29081ee635abdf59135d26756451238658939"
+      },
+      {
+        "submitted_path": "dubito-bluff-docker.tar!merged/app/Dubito-main/rl/env.py",
+        "method": "exact_bytes",
+        "reference_path": "rl/env.py",
+        "revision": "88e29081ee635abdf59135d26756451238658939"
+      },
+      {
+        "submitted_path": "dubito-bluff-docker.tar!merged/app/Dubito-main/rl/evaluate.py",
+        "method": "exact_bytes",
+        "reference_path": "rl/evaluate.py",
+        "revision": "88e29081ee635abdf59135d26756451238658939"
+      },
+      {
+        "submitted_path": "dubito-bluff-docker.tar!merged/app/Dubito-main/rl/train.py",
+        "method": "exact_bytes",
+        "reference_path": "rl/train.py",
+        "revision": "88e29081ee635abdf59135d26756451238658939"
+      }
+    ],
+    "container_executed": false
+  },
+  "failure_isolation": {
+    "old_database_with_new_scope": "inconclusive",
+    "new_database_with_old_scope": "no_match_in_index",
+    "both_fixes": "review_required"
+  },
+  "renamed_real_public_source": "source_similarity detected",
+  "reference_origin": "Independent pinned GitHub archive, never participant TAR ingestion",
+  "read_only_database_hash_unchanged": true,
+  "cached_rebuild": {
+    "sources_completed": 49,
+    "seconds": 10.5654,
+    "logical_rows_equal": true,
+    "table_rows": {
+      "sources": 49,
+      "artifacts": 5652,
+      "origins": 8210,
+      "features": 90490
+    }
+  },
+  "remaining_limits": [
+    "This is public source-reuse evidence; no trained weights were found in the selected Dubito reference.",
+    "The 47.8 MB dataset.csv remains beyond numeric CSV limits; evidence detection does not depend on parsing that training data.",
+    "The corpus remains a curated snapshot and can miss other public repositories."
+  ]
+}

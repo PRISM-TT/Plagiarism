@@ -1,0 +1,99 @@
+{
+  "tested_at": "2026-10-12",
+  "version": "1.3.0",
+  "guide": "historical-local-fixtures/UNOsubmission.md",
+  "guide_sha256": "e9aba70e18834414be0dcdc6c700bad798e4b1f9c02d795558d3d5e225452b8d",
+  "functional_tests": 117,
+  "functional_seconds": 3.984,
+  "public_reference_database_unchanged": true,
+  "build_or_participant_code_executed": false,
+  "cases": [
+    {
+      "case": "checkout_directory",
+      "exit_code": 10,
+      "status": "review_required",
+      "match_count": 1,
+      "elapsed_seconds": 0.2148,
+      "root_manifest": {
+        "location": "submission.json",
+        "game": "triad-uno-v1",
+        "protocol_version": "1.0",
+        "declared_models": [
+          "weights/policy.npz"
+        ],
+        "validation": "scope check only; organizer admission is separate"
+      },
+      "source_archive": null,
+      "repository_capture": null
+    },
+    {
+      "case": "checkout_zip",
+      "exit_code": 10,
+      "status": "review_required",
+      "match_count": 1,
+      "elapsed_seconds": 0.2016,
+      "root_manifest": {
+        "location": "team-checkout/submission.json",
+        "game": "triad-uno-v1",
+        "protocol_version": "1.0",
+        "declared_models": [
+          "weights/policy.npz"
+        ],
+        "validation": "scope check only; organizer admission is separate"
+      },
+      "source_archive": null,
+      "repository_capture": null
+    },
+    {
+      "case": "checkout_source_tar",
+      "exit_code": 10,
+      "status": "review_required",
+      "match_count": 1,
+      "elapsed_seconds": 0.2555,
+      "root_manifest": {
+        "location": "team-checkout/submission.json",
+        "game": "triad-uno-v1",
+        "protocol_version": "1.0",
+        "declared_models": [
+          "weights/policy.npz"
+        ],
+        "validation": "scope check only; organizer admission is separate"
+      },
+      "source_archive": {
+        "inspection": "packaged_source_archive",
+        "format": "source_tar",
+        "root": "team-checkout",
+        "archive_sha256": "54748dbb5ff2ea8fb594d9187833bd57647824246a42b4d27ead5bf56b3143db",
+        "git_metadata_entries_ignored": 0,
+        "scope": "Captured source/weights only; final image, required-file admission and gameplay not validated"
+      },
+      "repository_capture": null
+    },
+    {
+      "case": "public_url_full_sha",
+      "exit_code": 10,
+      "status": "review_required",
+      "match_count": 12,
+      "elapsed_seconds": 4.5025,
+      "root_manifest": null,
+      "source_archive": null,
+      "repository_capture": {
+        "repository_url": "https://github.com/dsbarik/UNO-RL-Project-",
+        "requested_commit": "15932ff7ef03a3e9a628d44b0cf2f76698519967",
+        "resolved_commit": "15932ff7ef03a3e9a628d44b0cf2f76698519967",
+        "commit_verified": true,
+        "archive_sha256": "6943c4692a761ba6280f6cad1cd5caf185d1e51eb7bb576fcd8c9cf844eb8702",
+        "archive_bytes": 347485,
+        "acquisition": "explicit_public_github_source_archive",
+        "code_executed": false,
+        "limits": "Public GitHub only; rate limits/private repositories may require organizer-captured checkout or ZIP"
+      }
+    }
+  ],
+  "scope": "Inspection-format compatibility only; required-file admission, authenticated ownership, frozen-version policy, Docker build, handshake, gameplay and GPU/VRAM checks remain organizer pipeline duties.",
+  "limits": [
+    "Remote acquisition currently supports public HTTPS GitHub URL plus 40-character SHA only. Private repositories need an organizer-captured directory or archive.",
+    "Remote/ZIP acquisition limit 512 MiB, per-file 512 MiB, cumulative expanded payload 1 GiB, 5000 fingerprints. The guide’s 2 GiB compressed-upload allowance is not a guarantee of checker capacity.",
+    "Missing LFS/submodule or build-generated weights are not retrieved/executed; inspect the final saved image as well."
+  ]
+}

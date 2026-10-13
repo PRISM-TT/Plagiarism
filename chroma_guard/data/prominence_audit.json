@@ -1,0 +1,404 @@
+{
+  "audited_at": "2026-10-08",
+  "policy": {
+    "updated_at": "2026-10-08",
+    "criterion": "Publicly findable UNO and Bluff/Cheat/BS gameplay policies and relevant learning implementations; prominent search results targeted. License verification is optional metadata. Exhaustive internet inventory is not required by the organizer.",
+    "ranking_limit": "Search ranks vary by engine, query, location and date; only the recorded research snapshot is audited."
+  },
+  "search_method": "First ten results returned by the research web search tool for each recorded query. This is not a claim about a universal Google first page. Rankings vary.",
+  "queries": [
+    {
+      "query": "\"UNO\" \"reinforcement learning\" \"github\"",
+      "results": [
+        {
+          "position": 1,
+          "title": "GitHub - dav0dea/uno-bot: A reinforcement learning based agent trained to play the card game Uno. · GitHub (https://github.com/PhilippThoelke/uno-bot)",
+          "url": "https://github.com/PhilippThoelke/uno-bot",
+          "disposition": "indexed_checkpoint_and_source",
+          "source_id": "github:dav0dea/uno-bot",
+          "checkpoint_paths": 1,
+          "selected_assets": 4,
+          "revision": "a6e80f59dd8736f018542ed3b47c00eed98b9e00"
+        },
+        {
+          "position": 2,
+          "title": "GitHub - bernhard-pfann/uno-card-game-rl: Tackling the UNO card game with reinforcement learning · GitHub (https://github.com/bernhard-pfann/uno-card-game-rl)",
+          "url": "https://github.com/bernhard-pfann/uno-card-game-rl",
+          "disposition": "indexed_source_only",
+          "source_id": "github:bernhard-pfann/uno-card-game-rl",
+          "checkpoint_paths": 0,
+          "selected_assets": 5,
+          "revision": "56083719a371fd39999c0c8e128031bb573d4ef0"
+        },
+        {
+          "position": 3,
+          "title": "uno · GitHub Topics · GitHub (https://github.com/topics/uno?l=python&o=desc&s=stars)",
+          "url": "https://github.com/topics/uno?l=python&o=desc&s=stars",
+          "disposition": "discovery_hub",
+          "reason": "Topic page is not a model payload; relevant projects reviewed through repository discovery"
+        },
+        {
+          "position": 4,
+          "title": "GitHub - UncleYuhan/rlcard: Reinforcement Learning / AI Bots in Card (Poker) Games - Blackjack, Leduc, Texas, DouDizhu, Mahjong, UNO. · GitHub (https://github.com/UncleYuhan/rlcard)",
+          "url": "https://github.com/UncleYuhan/rlcard",
+          "disposition": "indexed_source_only",
+          "source_id": "github:UncleYuhan/rlcard",
+          "checkpoint_paths": 0,
+          "selected_assets": 3,
+          "revision": "d7d0a957baf4cc7225a50522adb0164bf130a9d0"
+        },
+        {
+          "position": 5,
+          "title": "GitHub - SamarthSrinivasa/RLCard: Reinforcement Learning / AI Bots in Card (Poker) Games - Blackjack, Leduc, Texas, DouDizhu, Mahjong, UNO. · GitHub (https://github.com/SamarthSrinivasa/RLCard)",
+          "url": "https://github.com/SamarthSrinivasa/RLCard",
+          "disposition": "indexed_source_only",
+          "source_id": "github:SamarthSrinivasa/RLCard",
+          "checkpoint_paths": 0,
+          "selected_assets": 3,
+          "revision": "5386dac0734832caaf26dd8a160f32ae47ea0233"
+        },
+        {
+          "position": 6,
+          "title": "GitHub - SK052701/original_rlcard: Reinforcement Learning / AI Bots in Card (Poker) Games - Blackjack, Leduc, Texas, DouDizhu, Mahjong, UNO. · GitHub (https://github.com/SK052701/original_rlcard)",
+          "url": "https://github.com/SK052701/original_rlcard",
+          "disposition": "indexed_source_only",
+          "source_id": "github:SK052701/original_rlcard",
+          "checkpoint_paths": 0,
+          "selected_assets": 3,
+          "revision": "7fc56edebe9a2e39c94f872edd8dbe325c61b806"
+        },
+        {
+          "position": 7,
+          "title": "GitHub - q275212/rlcard-1: Reinforcement Learning / AI Bots in Card (Poker) Games - Blackjack, Leduc, Texas, DouDizhu, Mahjong, UNO. · GitHub (https://github.com/q275212/rlcard-1)",
+          "url": "https://github.com/q275212/rlcard-1",
+          "disposition": "indexed_source_only",
+          "source_id": "github:q275212/rlcard-1",
+          "checkpoint_paths": 0,
+          "selected_assets": 6,
+          "revision": "1d0856a3e2d9108096bd70ee03385e601ce0e3f9"
+        },
+        {
+          "position": 8,
+          "title": "LLM UNO · Yago Romano (https://yagoromano.com/projects/llm-uno/)",
+          "url": "https://yagoromano.com/projects/llm-uno/",
+          "disposition": "outside_rulebook_scope",
+          "reason": "LLM policy or LLM training data; UNO/Bluff rules require ML without LLM"
+        },
+        {
+          "position": 9,
+          "title": "uno-game · GitHub Topics · GitHub (https://github.com/topics/uno-game?l=python&o=desc&s=updated)",
+          "url": "https://github.com/topics/uno-game?l=python&o=desc&s=updated",
+          "disposition": "discovery_hub",
+          "reason": "Topic page is not a model payload; relevant projects reviewed through repository discovery"
+        },
+        {
+          "position": 10,
+          "title": "Training a Deep Q-Network to Master Uno: A Comprehensive Study in Reinforcement Learning for Imperfect Information Games | Mohammed Alshehri (https://mohammed840.github.io/projects/2026-01-01-sample-paper/)",
+          "url": "https://mohammed840.github.io/projects/2026-01-01-sample-paper/",
+          "disposition": "indexed_source_only",
+          "source_id": "github:mohammed840/policy-uno",
+          "checkpoint_paths": 0,
+          "selected_assets": 20,
+          "revision": "876f7fe3bac4be429c7d432c68a049c7e276c35a"
+        }
+      ]
+    },
+    {
+      "query": "\"Bluff\" \"reinforcement learning\" \"github\"",
+      "results": [
+        {
+          "position": 1,
+          "title": "Rigas Lab · GitHub (https://github.com/RigasLab)",
+          "url": "https://github.com/RigasLab",
+          "disposition": "outside_game_or_ml_scope",
+          "reason": "Search result describes fluid dynamics, dice, poker, Briscola, negotiations, another card game, or non-learning game code; no relevant UNO/Bluff trained policy identified"
+        },
+        {
+          "position": 2,
+          "title": "GitHub - RigasLab/Square2DFlowControlDRL-PM-NARX-SB3: An open-source code release for the paper of \"Active Flow Control for Bluff Body Drag Reduction Using Reinforcement Learning with Partial Measurements\" · GitHub (https://github.com/RigasLab/Square2DFlowControlDRL-PM-NARX-SB3)",
+          "url": "https://github.com/RigasLab/Square2DFlowControlDRL-PM-NARX-SB3",
+          "disposition": "outside_game_or_ml_scope",
+          "reason": "Search result describes fluid dynamics, dice, poker, Briscola, negotiations, another card game, or non-learning game code; no relevant UNO/Bluff trained policy identified"
+        },
+        {
+          "position": 3,
+          "title": "GitHub - divijbajaj7/liars-dice-rl: Liar's Dice by self-play — a Deep Reinforcement Learning teaching case study. An AI learns to bluff from scratch in PyTorch, playable in the browser. · GitHub (https://github.com/divijbajaj7/liars-dice-rl)",
+          "url": "https://github.com/divijbajaj7/liars-dice-rl",
+          "disposition": "outside_game_or_ml_scope",
+          "reason": "Search result describes fluid dynamics, dice, poker, Briscola, negotiations, another card game, or non-learning game code; no relevant UNO/Bluff trained policy identified"
+        },
+        {
+          "position": 4,
+          "title": "giorgiopiatti (Giorgio Piatti) · GitHub (https://github.laiyagushi.com/giorgiopiatti)",
+          "url": "https://github.laiyagushi.com/giorgiopiatti",
+          "disposition": "outside_game_or_ml_scope",
+          "reason": "Search result describes fluid dynamics, dice, poker, Briscola, negotiations, another card game, or non-learning game code; no relevant UNO/Bluff trained policy identified"
+        },
+        {
+          "position": 5,
+          "title": "GitHub - IEEE-VIT/ParleyLab: AI negotiation simulator powered by PPO reinforcement learning and LLMs. Practice salary, freelance, rent, and equity negotiations against an adaptive RL opponent with real time coaching feedback. · GitHub (https://github.com/IEEE-VIT/ParleyLab/)",
+          "url": "https://github.com/IEEE-VIT/ParleyLab/",
+          "disposition": "outside_game_or_ml_scope",
+          "reason": "Search result describes fluid dynamics, dice, poker, Briscola, negotiations, another card game, or non-learning game code; no relevant UNO/Bluff trained policy identified"
+        },
+        {
+          "position": 6,
+          "title": "ai-workshop · GitHub Topics · GitHub (https://ithub.global.ssl.fastly.net/topics/ai-workshop?o=desc&s=updated)",
+          "url": "https://ithub.global.ssl.fastly.net/topics/ai-workshop?o=desc&s=updated",
+          "disposition": "discovery_hub",
+          "reason": "Topic page is not a model payload; relevant projects reviewed through repository discovery"
+        },
+        {
+          "position": 7,
+          "title": "GitHub - sh4shv4t/Parlay: Parlay — RL negotiation environment where LLM agents learn game theory, theory-of-mind, and strategic bluffing through self-play. OpenEnv compliant · MCP ready · GRPO-trained on Qwen2.5. · GitHub (https://github.com/sh4shv4t/Parlay)",
+          "url": "https://github.com/sh4shv4t/Parlay",
+          "disposition": "outside_game_or_ml_scope",
+          "reason": "Search result describes fluid dynamics, dice, poker, Briscola, negotiations, another card game, or non-learning game code; no relevant UNO/Bluff trained policy identified"
+        },
+        {
+          "position": 8,
+          "title": "GitHub - luckyone18/Poker: Texas Holdem NLHE AI engine with 9 bot types: Monte Carlo, PPO RL, MCCFR, GTO, ICM, opponent modeling, exploitative, heuristic, ML. Self-play training pipelines. · GitHub (https://github.com/luckyone18/Poker)",
+          "url": "https://github.com/luckyone18/Poker",
+          "disposition": "outside_game_or_ml_scope",
+          "reason": "Search result describes fluid dynamics, dice, poker, Briscola, negotiations, another card game, or non-learning game code; no relevant UNO/Bluff trained policy identified"
+        },
+        {
+          "position": 9,
+          "title": "Marc Lanctot's Web Site (https://mlanctot.info/)",
+          "url": "https://mlanctot.info/",
+          "disposition": "outside_game_scope",
+          "reason": "Linked bluff11 algorithms target Dudo/Perudo/Liar’s Dice, confirmed on author’s page; not Bluff/Cheat card gameplay"
+        },
+        {
+          "position": 10,
+          "title": "GitHub - RigasLab/reinforcement-learning-tutorial: Reinforcement learning tutorial · GitHub (https://github.com/RigasLab/reinforcement-learning-tutorial)",
+          "url": "https://github.com/RigasLab/reinforcement-learning-tutorial",
+          "disposition": "outside_game_or_ml_scope",
+          "reason": "Search result describes fluid dynamics, dice, poker, Briscola, negotiations, another card game, or non-learning game code; no relevant UNO/Bluff trained policy identified"
+        }
+      ]
+    },
+    {
+      "query": "\"Cheat\" \"card game\" \"github\"",
+      "results": [
+        {
+          "position": 1,
+          "title": "GitHub - Troreen/Neural-Fictisious-Self-Play: An implementation of NFSP for the card game Cheat · GitHub (https://github.com/Troreen/Neural-Fictisious-Self-Play)",
+          "url": "https://github.com/Troreen/Neural-Fictisious-Self-Play",
+          "disposition": "indexed_source_only",
+          "source_id": "github:Troreen/Neural-Fictisious-Self-Play",
+          "checkpoint_paths": 0,
+          "selected_assets": 6,
+          "revision": "bf444f9f2e6c749e27ed6ab653ec9c94b80ff3f1"
+        },
+        {
+          "position": 2,
+          "title": "GitHub - 8tp/Coup: Play Coup online with friends — real-time multiplayer bluffing card game. No install, no accounts. · GitHub (https://github.com/8tp/Coup)",
+          "url": "https://github.com/8tp/Coup",
+          "disposition": "outside_game_or_ml_scope",
+          "reason": "Search result describes fluid dynamics, dice, poker, Briscola, negotiations, another card game, or non-learning game code; no relevant UNO/Bluff trained policy identified"
+        },
+        {
+          "position": 3,
+          "title": "GitHub - braedonsaunders/parlour: Cozy browser card games. Play Blitz (31) and Wild solo against bots, or with friends over a room code — no accounts, no servers, no install. Built on a deterministic TypeScript card-game engine. · GitHub (https://github.com/braedonsaunders/parlour)",
+          "url": "https://github.com/braedonsaunders/parlour",
+          "disposition": "outside_game_or_ml_scope",
+          "reason": "Search result describes fluid dynamics, dice, poker, Briscola, negotiations, another card game, or non-learning game code; no relevant UNO/Bluff trained policy identified"
+        },
+        {
+          "position": 4,
+          "title": "GitHub - tim70036/card-game-server-prototype · GitHub (https://github.com/tim70036/card-game-server-prototype)",
+          "url": "https://github.com/tim70036/card-game-server-prototype",
+          "disposition": "outside_game_or_ml_scope",
+          "reason": "Search result describes fluid dynamics, dice, poker, Briscola, negotiations, another card game, or non-learning game code; no relevant UNO/Bluff trained policy identified"
+        },
+        {
+          "position": 5,
+          "title": "GitHub - PrabhavGupta24/sweep-game · GitHub (https://github.com/PrabhavGupta24/sweep-game)",
+          "url": "https://github.com/PrabhavGupta24/sweep-game",
+          "disposition": "outside_game_or_ml_scope",
+          "reason": "Search result describes fluid dynamics, dice, poker, Briscola, negotiations, another card game, or non-learning game code; no relevant UNO/Bluff trained policy identified"
+        },
+        {
+          "position": 6,
+          "title": "GitHub - jvmarten/bullem: Bull 'Em card game · GitHub (https://github.com/jvmarten/bullem)",
+          "url": "https://github.com/jvmarten/bullem",
+          "disposition": "outside_game_or_ml_scope",
+          "reason": "Search result describes fluid dynamics, dice, poker, Briscola, negotiations, another card game, or non-learning game code; no relevant UNO/Bluff trained policy identified"
+        },
+        {
+          "position": 7,
+          "title": "card-game · GitHub Topics · GitHub (https://github.com/topics/card-game?o=desc&s=updated)",
+          "url": "https://github.com/topics/card-game?o=desc&s=updated",
+          "disposition": "discovery_hub",
+          "reason": "Topic page is not a model payload; relevant projects reviewed through repository discovery"
+        },
+        {
+          "position": 8,
+          "title": "GitHub - Not-A-Robot-Really/monte-presion: A simple card game where four enemies all race against the clock to clear their cards and bluff their way out of their situation at-hand, or die trying. · GitHub (https://archive.hackclub.com/archive/hFb9w/mhtml/html)",
+          "url": "https://archive.hackclub.com/archive/hFb9w/mhtml/html",
+          "disposition": "outside_game_or_ml_scope",
+          "reason": "Search result describes fluid dynamics, dice, poker, Briscola, negotiations, another card game, or non-learning game code; no relevant UNO/Bluff trained policy identified"
+        },
+        {
+          "position": 9,
+          "title": "deckbuilder · GitHub Topics · GitHub (https://github.itlym.cn/topics/deckbuilder?o=asc&s=forks)",
+          "url": "https://github.itlym.cn/topics/deckbuilder?o=asc&s=forks",
+          "disposition": "discovery_hub",
+          "reason": "Topic page is not a model payload; relevant projects reviewed through repository discovery"
+        },
+        {
+          "position": 10,
+          "title": "Crooked Deck by TheMagnat, ObaniGarage, Kryspou (https://themagnat.itch.io/crooked-deck)",
+          "url": "https://themagnat.itch.io/crooked-deck",
+          "disposition": "outside_game_or_ml_scope",
+          "reason": "Search result describes fluid dynamics, dice, poker, Briscola, negotiations, another card game, or non-learning game code; no relevant UNO/Bluff trained policy identified"
+        }
+      ]
+    },
+    {
+      "query": "\"UNO\" \"DQN\" \"github\"",
+      "results": [
+        {
+          "position": 1,
+          "title": "UNOの深層学習 · GitHub (https://gist.github.com/ryuchan00/bee2b9f22a094518f571abe1be0c6031)",
+          "url": "https://gist.github.com/ryuchan00/bee2b9f22a094518f571abe1be0c6031",
+          "disposition": "excluded_unreliable_toy_tutorial",
+          "reason": "Random-transition UNO-like toy, invalid indentation; no published trained UNO gameplay checkpoint",
+          "revision": "b975b65da6ccdc4c14eaa1cd1758d09a0c58e159"
+        },
+        {
+          "position": 2,
+          "title": "GitHub - dsbarik/UNO-RL-Project- · GitHub (https://github.com/dsbarik/UNO-RL-Project-)",
+          "url": "https://github.com/dsbarik/UNO-RL-Project-",
+          "disposition": "indexed_checkpoint_and_source",
+          "source_id": "github:dsbarik/UNO-RL-Project-",
+          "checkpoint_paths": 1,
+          "selected_assets": 6,
+          "revision": "15932ff7ef03a3e9a628d44b0cf2f76698519967"
+        },
+        {
+          "position": 3,
+          "title": "GitHub - UncleYuhan/rlcard: Reinforcement Learning / AI Bots in Card (Poker) Games - Blackjack, Leduc, Texas, DouDizhu, Mahjong, UNO. · GitHub (https://github.com/UncleYuhan/rlcard)",
+          "url": "https://github.com/UncleYuhan/rlcard",
+          "disposition": "indexed_source_only",
+          "source_id": "github:UncleYuhan/rlcard",
+          "checkpoint_paths": 0,
+          "selected_assets": 3,
+          "revision": "d7d0a957baf4cc7225a50522adb0164bf130a9d0"
+        },
+        {
+          "position": 4,
+          "title": "Using/playing against trained DQN model · Issue #209 · datamllab/rlcard · GitHub (https://github.com/datamllab/rlcard/issues/209)",
+          "url": "https://github.com/datamllab/rlcard/issues/209",
+          "disposition": "discussion",
+          "reason": "Training discussion; related RLCard UNO learning implementations indexed, no published checkpoint on the linked issue"
+        },
+        {
+          "position": 5,
+          "title": "ryuchan00’s gists · GitHub (https://gist.github.com/ryuchan00?direction=desc&sort=created)",
+          "url": "https://gist.github.com/ryuchan00?direction=desc&sort=created",
+          "disposition": "excluded_unreliable_toy_tutorial",
+          "reason": "Random-transition UNO-like toy, invalid indentation; no published trained UNO gameplay checkpoint",
+          "revision": "b975b65da6ccdc4c14eaa1cd1758d09a0c58e159"
+        },
+        {
+          "position": 6,
+          "title": "Training a Deep Q-Network to Master Uno: A Comprehensive Study in Reinforcement Learning for Imperfect Information Games | Mohammed Alshehri (https://mohammed840.github.io/projects/2026-01-01-sample-paper/)",
+          "url": "https://mohammed840.github.io/projects/2026-01-01-sample-paper/",
+          "disposition": "indexed_source_only",
+          "source_id": "github:mohammed840/policy-uno",
+          "checkpoint_paths": 0,
+          "selected_assets": 20,
+          "revision": "876f7fe3bac4be429c7d432c68a049c7e276c35a"
+        },
+        {
+          "position": 7,
+          "title": "LLM4CardGame/convert_data.sh at main · THUDM/LLM4CardGame · GitHub (https://github.com/THUDM/LLM4CardGame/blob/main/convert_data.sh)",
+          "url": "https://github.com/THUDM/LLM4CardGame/blob/main/convert_data.sh",
+          "disposition": "outside_rulebook_scope",
+          "reason": "LLM policy or LLM training data; UNO/Bluff rules require ML without LLM"
+        },
+        {
+          "position": 8,
+          "title": "deep-reinforcement-learning · GitHub Topics · GitHub (https://github.com/topics/deep-reinforcement-learning?l=python&o=desc)",
+          "url": "https://github.com/topics/deep-reinforcement-learning?l=python&o=desc",
+          "disposition": "discovery_hub",
+          "reason": "Topic page is not a model payload; relevant projects reviewed through repository discovery"
+        },
+        {
+          "position": 9,
+          "title": "GitHub - SK052701/original_rlcard: Reinforcement Learning / AI Bots in Card (Poker) Games - Blackjack, Leduc, Texas, DouDizhu, Mahjong, UNO. · GitHub (https://github.com/SK052701/original_rlcard)",
+          "url": "https://github.com/SK052701/original_rlcard",
+          "disposition": "indexed_source_only",
+          "source_id": "github:SK052701/original_rlcard",
+          "checkpoint_paths": 0,
+          "selected_assets": 3,
+          "revision": "7fc56edebe9a2e39c94f872edd8dbe325c61b806"
+        },
+        {
+          "position": 10,
+          "title": "GitHub - SamarthSrinivasa/RLCard: Reinforcement Learning / AI Bots in Card (Poker) Games - Blackjack, Leduc, Texas, DouDizhu, Mahjong, UNO. · GitHub (https://github.com/SamarthSrinivasa/RLCard)",
+          "url": "https://github.com/SamarthSrinivasa/RLCard",
+          "disposition": "indexed_source_only",
+          "source_id": "github:SamarthSrinivasa/RLCard",
+          "checkpoint_paths": 0,
+          "selected_assets": 3,
+          "revision": "5386dac0734832caaf26dd8a160f32ae47ea0233"
+        }
+      ]
+    }
+  ],
+  "additional_indexed_public_bluff_references": [
+    {
+      "source_id": "github:lboclin/Cheat_RL_Project",
+      "checkpoint_paths": 55,
+      "revision": "c975be74c5c5d827fc28fffc3dea2cc4f919f423"
+    },
+    {
+      "source_id": "github:marcmmill/cheat-game-rl-agent",
+      "checkpoint_paths": 1,
+      "revision": "7aa647b2a8f74d0176b3e1da9386b4e43e6b15a6"
+    },
+    {
+      "source_id": "github:Prajwal-k-tech/bluff",
+      "checkpoint_paths": 0,
+      "revision": "b7a570a20bf8405e07572630324ba8290af4af8f"
+    },
+    {
+      "source_id": "github:alecyu123/bluff-bot",
+      "checkpoint_paths": 14,
+      "revision": "68c9a84f3487196b0dd0f1b1ed828b0b1a2ec2c7"
+    },
+    {
+      "source_id": "github:bluffjax/bluffjax",
+      "checkpoint_paths": 4,
+      "revision": "618cafa38b94a30ebc459c9d5077419c9bbbdd6c"
+    },
+    {
+      "source_id": "github:psnfiller/cheat",
+      "checkpoint_paths": 2,
+      "revision": "c733fcce859e40379cbbcc37ab76cf9ecf04c38a"
+    },
+    {
+      "source_id": "github:Troreen/Neural-Fictisious-Self-Play",
+      "checkpoint_paths": 0,
+      "revision": "bf444f9f2e6c749e27ed6ab653ec9c94b80ff3f1"
+    }
+  ],
+  "checks": "Every selected new asset hash and its fingerprint origins were verified in the delivered database. Complete 48-source independent rebuild matched all logical rows.",
+  "remaining_known_relevant_checkpoint_gaps_in_recorded_results": [],
+  "limits": [
+    "Unpublished weights cannot be indexed; source-only projects are labeled accordingly.",
+    "Related checkpoints and forks are not independent model families.",
+    "Popularity is query-dependent; no guarantee that only niche or unreliable models can escape detection."
+  ],
+  "subsequent_real_submission_correction": {
+    "date": "2026-10-10",
+    "missing_public_reference": "isBre/Dubito",
+    "corrected_revision": "88e29081ee635abdf59135d26756451238658939",
+    "files_selected": 7,
+    "status": "Real image now flags six exact public learning-source matches",
+    "scope": "Earlier query-specific audit did not establish broad completeness; retained as historical snapshot only"
+  }
+}

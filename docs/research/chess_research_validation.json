@@ -1,0 +1,32 @@
+{
+  "status": "passed",
+  "adapter_entries_checked": 189,
+  "approved_model_files_checked": 4,
+  "checks": [
+    "Unique immutable artifact identities",
+    "Positive byte sizes and consistent MB/MiB cutoffs",
+    "Revision/hash formats",
+    "Public header verification for every retained under-limit artifact",
+    "Declared ranks checked against stored tensor ranks",
+    "Mixed-rank GitHub artifact explicitly disclosed",
+    "No artifact falsely labelled submission-ready",
+    "Catalog links/row counts/category counts match machine inventory"
+  ],
+  "mixed_rank_references": [
+    {
+      "id": "Zehaa04/chess-ai-gemma-training",
+      "path": "lora_adapters/stage2_llm_lora_adapter/adapter_model.safetensors",
+      "declared_rank": 16,
+      "observed_ranks": [
+        16,
+        32
+      ]
+    }
+  ],
+  "not_tested": [
+    "Full-file independent hashing",
+    "Runtime loading/conversion",
+    "Chess playing strength",
+    "Organizer gateway submission"
+  ]
+}

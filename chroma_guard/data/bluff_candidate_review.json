@@ -1,0 +1,90 @@
+{
+  "audited_at": "2026-10-12",
+  "db_membership_before": {
+    "jdegrootlutzner/bluff.ai": false,
+    "symonkipkemei/bluff-card-game": false,
+    "atodorov284/ToM_Bluff": false,
+    "lfvarela/cheat": false,
+    "BBischof/mindAgents": false
+  },
+  "db_change": "Added one independently acquired extensionless HDF5 checkpoint from lfvarela/cheat",
+  "validated_cases": [
+    {
+      "file": "fresh_policy.npz",
+      "expected": "no_match_in_index",
+      "status": "no_match_in_index",
+      "methods": [],
+      "seconds": 0.015988
+    },
+    {
+      "file": "neural_network_model",
+      "expected": "review_required",
+      "status": "review_required",
+      "methods": [
+        "exact_bytes"
+      ],
+      "seconds": 0.012206
+    },
+    {
+      "file": "policy_only.npz",
+      "expected": "review_required",
+      "status": "review_required",
+      "methods": [
+        "shared_tensor"
+      ],
+      "seconds": 0.010711
+    },
+    {
+      "file": "renamed.bin",
+      "expected": "review_required",
+      "status": "review_required",
+      "methods": [
+        "same_tensor_values",
+        "shared_tensor"
+      ],
+      "seconds": 0.012712
+    }
+  ],
+  "source_reviews": [
+    {
+      "repository": "jdegrootlutzner/bluff.ai",
+      "revision": "eb91753f7b2368cde4f28e2a701aee211cd3fdaf",
+      "archive_sha256": "14a744bc68a63000a9afa2d5e6af2f661f7cac7a0b08954ee0c3e93837a3e776",
+      "file_count": 2,
+      "release_count": 0,
+      "in_weight_db_after": false
+    },
+    {
+      "repository": "symonkipkemei/bluff-card-game",
+      "revision": "006273fba5a738e4079aef993824d5ebf0dea6c8",
+      "archive_sha256": "120afd60993da8d64e3e1cfc54345b170a027400b158946601c2b6b3a61deef3",
+      "file_count": 5,
+      "release_count": 0,
+      "in_weight_db_after": false
+    },
+    {
+      "repository": "atodorov284/ToM_Bluff",
+      "revision": "18d9e34460330e74be33aec218daf44fac4a6bb4",
+      "archive_sha256": "0a02495d47d75a88943cfc2047719c614436d64fed4764b11b6a9dc90885e323",
+      "file_count": 24,
+      "release_count": 0,
+      "in_weight_db_after": false
+    },
+    {
+      "repository": "lfvarela/cheat",
+      "revision": "824d8d9f84412ba0408879bb7ab101e3922c42b8",
+      "archive_sha256": "b052d0d3bd92a2ab0e71095f365f4c055cb7630495a14117e63ca7ea8474e2b9",
+      "file_count": 197,
+      "release_count": 0,
+      "in_weight_db_after": true
+    },
+    {
+      "repository": "BBischof/mindAgents",
+      "revision": "bb11928fd907887ac41a38670d078f556480d15e",
+      "archive_sha256": "14d8502b1b1d4c3e62399c4be4ecd1f89177ad9699ef3593ee4bb4f95bafbab5",
+      "file_count": 89,
+      "release_count": 0,
+      "in_weight_db_after": false
+    }
+  ]
+}

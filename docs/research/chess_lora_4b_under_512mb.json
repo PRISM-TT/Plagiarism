@@ -1,0 +1,453 @@
+{
+  "verified_on": "2026-10-12",
+  "count": 10,
+  "distinct_host_reported_adapter_hashes": 10,
+  "size_rule": "Adapter weight bytes < 512,000,000; MB means decimal megabytes. Base weights excluded. All selected adapter+config pairs also satisfy this limit.",
+  "verification": "Pinned Hugging Face API file inventories, downloaded adapter configs/model cards, and public HTTP range reads of safetensors headers. Header payload offsets agree with the reported file size and contain LoRA tensors. Full weight checksums are host-reported, not recalculated; full weights/base models were not downloaded or executed.",
+  "coverage": "A discovered list, not an exhaustive internet inventory. Initial name searches were capped at 1,000 results per term; 221 relevant candidates were inspected.",
+  "performance": "No chess-strength, legal-move, loading or inference benchmark was run. Publisher descriptions identify intended uses; two repositories lack model cards.",
+  "models": [
+    {
+      "id": "4everStudent/Qwen3-4B-GRPO-chess-puzzle",
+      "url": "https://huggingface.co/4everStudent/Qwen3-4B-GRPO-chess-puzzle",
+      "revision": "a32fdd19e91bb33eee9a51fa328129890bf095b3",
+      "config_path": "adapter_config.json",
+      "base_model": "Qwen/Qwen3-4B",
+      "rank": 8,
+      "format": "PEFT",
+      "adapter_bytes": 11815504,
+      "MB": 11.816,
+      "MiB": 11.268,
+      "files": [
+        {
+          "path": "adapter_model.safetensors",
+          "bytes": 11815504,
+          "sha256": "62c566cf4641c4501aaf96b4fd434c817fa4e00324099750a9bf81816085f631",
+          "url": "https://huggingface.co/4everStudent/Qwen3-4B-GRPO-chess-puzzle/resolve/a32fdd19e91bb33eee9a51fa328129890bf095b3/adapter_model.safetensors"
+        }
+      ],
+      "config_url": "https://huggingface.co/4everStudent/Qwen3-4B-GRPO-chess-puzzle/blob/a32fdd19e91bb33eee9a51fa328129890bf095b3/adapter_config.json",
+      "gated": false,
+      "card_base_model": "Qwen/Qwen3-4B",
+      "header_verification": {
+        "status": "public_weight_header_read",
+        "header_bytes": 19016,
+        "tensor_count": 144,
+        "dtypes": [
+          "F32"
+        ],
+        "lora_key_examples": [
+          "base_model.model.model.layers.0.self_attn.q_proj.lora_A.weight",
+          "base_model.model.model.layers.0.self_attn.q_proj.lora_B.weight",
+          "base_model.model.model.layers.0.self_attn.v_proj.lora_A.weight",
+          "base_model.model.model.layers.0.self_attn.v_proj.lora_B.weight"
+        ],
+        "numeric_payload_end_matches_reported_file_size": true
+      },
+      "purpose": "Chess-puzzle model; GRPO-trained according to its card.",
+      "documentation_status": "publisher_model_card_present",
+      "base_model_link": "https://huggingface.co/Qwen/Qwen3-4B",
+      "adapter_plus_config_bytes": 11816350
+    },
+    {
+      "id": "jasmehar/qwen-chess-gm-lora",
+      "url": "https://huggingface.co/jasmehar/qwen-chess-gm-lora",
+      "revision": "9e351d505712af2959960eaa4b6147eb7cce8173",
+      "config_path": "adapter_config.json",
+      "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+      "rank": 8,
+      "format": "PEFT",
+      "adapter_bytes": 11815504,
+      "MB": 11.816,
+      "MiB": 11.268,
+      "files": [
+        {
+          "path": "adapter_model.safetensors",
+          "bytes": 11815504,
+          "sha256": "060f5e4da9b4146790bee792cc9088c4820c58a2c7224bef8943bb97dee38bb2",
+          "url": "https://huggingface.co/jasmehar/qwen-chess-gm-lora/resolve/9e351d505712af2959960eaa4b6147eb7cce8173/adapter_model.safetensors"
+        }
+      ],
+      "config_url": "https://huggingface.co/jasmehar/qwen-chess-gm-lora/blob/9e351d505712af2959960eaa4b6147eb7cce8173/adapter_config.json",
+      "gated": false,
+      "card_base_model": null,
+      "header_verification": {
+        "status": "public_weight_header_read",
+        "header_bytes": 19016,
+        "tensor_count": 144,
+        "dtypes": [
+          "F32"
+        ],
+        "lora_key_examples": [
+          "base_model.model.model.layers.0.self_attn.q_proj.lora_A.weight",
+          "base_model.model.model.layers.0.self_attn.q_proj.lora_B.weight",
+          "base_model.model.model.layers.0.self_attn.v_proj.lora_A.weight",
+          "base_model.model.model.layers.0.self_attn.v_proj.lora_B.weight"
+        ],
+        "numeric_payload_end_matches_reported_file_size": true
+      },
+      "purpose": "Chess-labelled public LoRA; no model card or independently verified chess-training details.",
+      "documentation_status": "no_model_card",
+      "base_model_link": "https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507",
+      "adapter_plus_config_bytes": 11816485
+    },
+    {
+      "id": "jasmehar/qwen-chess-lora",
+      "url": "https://huggingface.co/jasmehar/qwen-chess-lora",
+      "revision": "e971aee48a11877061033416391d31ebd2c90f64",
+      "config_path": "adapter_config.json",
+      "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+      "rank": 8,
+      "format": "PEFT",
+      "adapter_bytes": 11815504,
+      "MB": 11.816,
+      "MiB": 11.268,
+      "files": [
+        {
+          "path": "adapter_model.safetensors",
+          "bytes": 11815504,
+          "sha256": "874bf57782ecdf159a12ccbfe2da66b55283b28150e0e2646c5300cc6223f8aa",
+          "url": "https://huggingface.co/jasmehar/qwen-chess-lora/resolve/e971aee48a11877061033416391d31ebd2c90f64/adapter_model.safetensors"
+        }
+      ],
+      "config_url": "https://huggingface.co/jasmehar/qwen-chess-lora/blob/e971aee48a11877061033416391d31ebd2c90f64/adapter_config.json",
+      "gated": false,
+      "card_base_model": null,
+      "header_verification": {
+        "status": "public_weight_header_read",
+        "header_bytes": 19016,
+        "tensor_count": 144,
+        "dtypes": [
+          "F32"
+        ],
+        "lora_key_examples": [
+          "base_model.model.model.layers.0.self_attn.q_proj.lora_A.weight",
+          "base_model.model.model.layers.0.self_attn.q_proj.lora_B.weight",
+          "base_model.model.model.layers.0.self_attn.v_proj.lora_A.weight",
+          "base_model.model.model.layers.0.self_attn.v_proj.lora_B.weight"
+        ],
+        "numeric_payload_end_matches_reported_file_size": true
+      },
+      "purpose": "Chess-labelled public LoRA; no model card or independently verified chess-training details.",
+      "documentation_status": "no_model_card",
+      "base_model_link": "https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507",
+      "adapter_plus_config_bytes": 11816564
+    },
+    {
+      "id": "alexneakameni/Qwen3-4B-Instruct-2507-chess-grpo",
+      "url": "https://huggingface.co/alexneakameni/Qwen3-4B-Instruct-2507-chess-grpo",
+      "revision": "f5be9e91496e697c9b4968cf696f96ff82a96af0",
+      "config_path": "adapter_config.json",
+      "base_model": "unsloth/Qwen3-4B-Instruct-2507",
+      "rank": 16,
+      "format": "PEFT",
+      "adapter_bytes": 11815792,
+      "MB": 11.816,
+      "MiB": 11.268,
+      "files": [
+        {
+          "path": "adapter_model.safetensors",
+          "bytes": 11815792,
+          "sha256": "f8d254a2961e4a17a02674a28d3b9b9809a12ec2500cedba98ff6544502e9c57",
+          "url": "https://huggingface.co/alexneakameni/Qwen3-4B-Instruct-2507-chess-grpo/resolve/f5be9e91496e697c9b4968cf696f96ff82a96af0/adapter_model.safetensors"
+        }
+      ],
+      "config_url": "https://huggingface.co/alexneakameni/Qwen3-4B-Instruct-2507-chess-grpo/blob/f5be9e91496e697c9b4968cf696f96ff82a96af0/adapter_config.json",
+      "gated": false,
+      "card_base_model": [
+        "unsloth/Qwen3-4B-Instruct-2507"
+      ],
+      "header_verification": {
+        "status": "public_weight_header_read",
+        "header_bytes": 19304,
+        "tensor_count": 144,
+        "dtypes": [
+          "BF16"
+        ],
+        "lora_key_examples": [
+          "base_model.model.model.layers.0.self_attn.q_proj.lora_A.weight",
+          "base_model.model.model.layers.0.self_attn.q_proj.lora_B.weight",
+          "base_model.model.model.layers.0.self_attn.v_proj.lora_A.weight",
+          "base_model.model.model.layers.0.self_attn.v_proj.lora_B.weight"
+        ],
+        "numeric_payload_end_matches_reported_file_size": true
+      },
+      "purpose": "Chess move/puzzle reasoning; GRPO-trained according to its card.",
+      "documentation_status": "publisher_model_card_present",
+      "base_model_link": "https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507",
+      "adapter_plus_config_bytes": 11816776
+    },
+    {
+      "id": "felixmanojh/Qwen3-4B-Lichess-Chess-Puzzle-Tutor",
+      "url": "https://huggingface.co/felixmanojh/Qwen3-4B-Lichess-Chess-Puzzle-Tutor",
+      "revision": "1633ac28df489e51bf9d3cce63cf3969a1b72f84",
+      "config_path": "adapter_config.json",
+      "base_model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+      "rank": 8,
+      "format": "MLX",
+      "adapter_bytes": 29384266,
+      "MB": 29.384,
+      "MiB": 28.023,
+      "files": [
+        {
+          "path": "adapters.safetensors",
+          "bytes": 29384266,
+          "sha256": "05b1f3448e0271c96b0ef895cf4e249a500b65344c8daf859b4c586cda5a5623",
+          "url": "https://huggingface.co/felixmanojh/Qwen3-4B-Lichess-Chess-Puzzle-Tutor/resolve/1633ac28df489e51bf9d3cce63cf3969a1b72f84/adapters.safetensors"
+        }
+      ],
+      "config_url": "https://huggingface.co/felixmanojh/Qwen3-4B-Lichess-Chess-Puzzle-Tutor/blob/1633ac28df489e51bf9d3cce63cf3969a1b72f84/adapter_config.json",
+      "gated": false,
+      "card_base_model": "Qwen/Qwen3-4B-Instruct-2507",
+      "header_verification": {
+        "status": "public_weight_header_read",
+        "header_bytes": 24130,
+        "tensor_count": 224,
+        "dtypes": [
+          "F32"
+        ],
+        "lora_key_examples": [
+          "model.layers.20.mlp.down_proj.lora_a",
+          "model.layers.20.mlp.down_proj.lora_b",
+          "model.layers.20.mlp.gate_proj.lora_a",
+          "model.layers.20.mlp.gate_proj.lora_b"
+        ],
+        "numeric_payload_end_matches_reported_file_size": true
+      },
+      "purpose": "Explains Lichess puzzles given positions/solutions. Published weights are native MLX adapters, not a conventional PEFT export.",
+      "documentation_status": "publisher_model_card_present",
+      "base_evidence": "Publisher README identifies Qwen/Qwen3-4B-Instruct-2507 and its MLX 4-bit base. Config uses a local path.",
+      "base_model_link": "https://huggingface.co/mlx-community/Qwen3-4B-Instruct-2507-4bit",
+      "adapter_plus_config_bytes": 29385477
+    },
+    {
+      "id": "praxis-chess/praxis-chess-reasoner-qwen3.5-4b-lora",
+      "url": "https://huggingface.co/praxis-chess/praxis-chess-reasoner-qwen3.5-4b-lora",
+      "revision": "243c2258ce88838eae4a6d6f61b3dc3d8a78ba8f",
+      "config_path": "adapter_config.json",
+      "base_model": "Qwen/Qwen3.5-4B",
+      "rank": 16,
+      "format": "PEFT",
+      "adapter_bytes": 129927008,
+      "MB": 129.927,
+      "MiB": 123.908,
+      "files": [
+        {
+          "path": "adapter_model.safetensors",
+          "bytes": 129927008,
+          "sha256": "86c2924a10b434d6773bd61fc6d556134c677ea077c328e735677542a5c10802",
+          "url": "https://huggingface.co/praxis-chess/praxis-chess-reasoner-qwen3.5-4b-lora/resolve/243c2258ce88838eae4a6d6f61b3dc3d8a78ba8f/adapter_model.safetensors"
+        }
+      ],
+      "config_url": "https://huggingface.co/praxis-chess/praxis-chess-reasoner-qwen3.5-4b-lora/blob/243c2258ce88838eae4a6d6f61b3dc3d8a78ba8f/adapter_config.json",
+      "gated": false,
+      "card_base_model": "Qwen/Qwen3.5-4B",
+      "header_verification": {
+        "status": "public_weight_header_read",
+        "header_bytes": 67416,
+        "tensor_count": 496,
+        "dtypes": [
+          "F32"
+        ],
+        "lora_key_examples": [
+          "base_model.model.model.layers.0.linear_attn.in_proj_a.lora_A.weight",
+          "base_model.model.model.layers.0.linear_attn.in_proj_a.lora_B.weight",
+          "base_model.model.model.layers.0.linear_attn.in_proj_b.lora_A.weight",
+          "base_model.model.model.layers.0.linear_attn.in_proj_b.lora_B.weight"
+        ],
+        "numeric_payload_end_matches_reported_file_size": true
+      },
+      "purpose": "Explains move mistakes using supplied engine evidence graphs. Explanation model, not an independent move-finding engine.",
+      "documentation_status": "publisher_model_card_present",
+      "base_model_link": "https://huggingface.co/Qwen/Qwen3.5-4B",
+      "adapter_plus_config_bytes": 129928264
+    },
+    {
+      "id": "pilipolio/chess-puzzle-sft-qwen3-4b",
+      "url": "https://huggingface.co/pilipolio/chess-puzzle-sft-qwen3-4b",
+      "revision": "84d75d399a1089e818aadbb6d334f9a801739219",
+      "config_path": "adapter_config.json",
+      "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+      "rank": 32,
+      "format": "PEFT",
+      "adapter_bytes": 264308896,
+      "MB": 264.309,
+      "MiB": 252.065,
+      "files": [
+        {
+          "path": "adapter_model.safetensors",
+          "bytes": 264308896,
+          "sha256": "8a88ab153e1e8cdf33b53ee7a420c41a53bb52ff4c287233961ff66447573a88",
+          "url": "https://huggingface.co/pilipolio/chess-puzzle-sft-qwen3-4b/resolve/84d75d399a1089e818aadbb6d334f9a801739219/adapter_model.safetensors"
+        }
+      ],
+      "config_url": "https://huggingface.co/pilipolio/chess-puzzle-sft-qwen3-4b/blob/84d75d399a1089e818aadbb6d334f9a801739219/adapter_config.json",
+      "gated": false,
+      "card_base_model": "Qwen/Qwen3-4B-Instruct-2507",
+      "header_verification": {
+        "status": "public_weight_header_read",
+        "header_bytes": 67736,
+        "tensor_count": 504,
+        "dtypes": [
+          "F32"
+        ],
+        "lora_key_examples": [
+          "base_model.model.model.layers.0.mlp.down_proj.lora_A.weight",
+          "base_model.model.model.layers.0.mlp.down_proj.lora_B.weight",
+          "base_model.model.model.layers.0.mlp.gate_proj.lora_A.weight",
+          "base_model.model.model.layers.0.mlp.gate_proj.lora_B.weight"
+        ],
+        "numeric_payload_end_matches_reported_file_size": true
+      },
+      "purpose": "Chess-puzzle SFT adapter; card links a chess-puzzle training run.",
+      "documentation_status": "publisher_model_card_present",
+      "base_model_link": "https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507",
+      "adapter_plus_config_bytes": 264309954
+    },
+    {
+      "id": "pilipolio/chess-reasoning-grpo-chess-reasoning-sft-qwen3-4b",
+      "url": "https://huggingface.co/pilipolio/chess-reasoning-grpo-chess-reasoning-sft-qwen3-4b",
+      "revision": "9029bf77048983f51fe632b5bd438ca28007a859",
+      "config_path": "adapter_config.json",
+      "base_model": "Qwen/Qwen3-4B",
+      "rank": 32,
+      "format": "PEFT",
+      "adapter_bytes": 264308896,
+      "MB": 264.309,
+      "MiB": 252.065,
+      "files": [
+        {
+          "path": "adapter_model.safetensors",
+          "bytes": 264308896,
+          "sha256": "5aa32e1b807bbc14775f1975588c491a2c2a39901cc04981abf6020add88baa5",
+          "url": "https://huggingface.co/pilipolio/chess-reasoning-grpo-chess-reasoning-sft-qwen3-4b/resolve/9029bf77048983f51fe632b5bd438ca28007a859/adapter_model.safetensors"
+        }
+      ],
+      "config_url": "https://huggingface.co/pilipolio/chess-reasoning-grpo-chess-reasoning-sft-qwen3-4b/blob/9029bf77048983f51fe632b5bd438ca28007a859/adapter_config.json",
+      "gated": false,
+      "card_base_model": "Qwen/Qwen3-4B",
+      "header_verification": {
+        "status": "public_weight_header_read",
+        "header_bytes": 67736,
+        "tensor_count": 504,
+        "dtypes": [
+          "F32"
+        ],
+        "lora_key_examples": [
+          "base_model.model.model.layers.0.mlp.down_proj.lora_A.weight",
+          "base_model.model.model.layers.0.mlp.down_proj.lora_B.weight",
+          "base_model.model.model.layers.0.mlp.gate_proj.lora_A.weight",
+          "base_model.model.model.layers.0.mlp.gate_proj.lora_B.weight"
+        ],
+        "numeric_payload_end_matches_reported_file_size": true
+      },
+      "purpose": "GRPO-trained chess-reasoning variant following SFT; card links a training run.",
+      "documentation_status": "publisher_model_card_present",
+      "base_model_link": "https://huggingface.co/Qwen/Qwen3-4B",
+      "adapter_plus_config_bytes": 264309940
+    },
+    {
+      "id": "pilipolio/chess-reasoning-sft-qwen3-4b",
+      "url": "https://huggingface.co/pilipolio/chess-reasoning-sft-qwen3-4b",
+      "revision": "ea0d8f9a9538fb12a903753b9dfcf0cbf5e7e746",
+      "config_path": "adapter_config.json",
+      "base_model": "Qwen/Qwen3-4B",
+      "rank": 32,
+      "format": "PEFT",
+      "adapter_bytes": 264308896,
+      "MB": 264.309,
+      "MiB": 252.065,
+      "files": [
+        {
+          "path": "adapter_model.safetensors",
+          "bytes": 264308896,
+          "sha256": "a25c4ba0dccc569d64c9cacc30c0e01401d9992d2eefc083c0d8275d4934aefd",
+          "url": "https://huggingface.co/pilipolio/chess-reasoning-sft-qwen3-4b/resolve/ea0d8f9a9538fb12a903753b9dfcf0cbf5e7e746/adapter_model.safetensors"
+        }
+      ],
+      "config_url": "https://huggingface.co/pilipolio/chess-reasoning-sft-qwen3-4b/blob/ea0d8f9a9538fb12a903753b9dfcf0cbf5e7e746/adapter_config.json",
+      "gated": false,
+      "card_base_model": "Qwen/Qwen3-4B",
+      "header_verification": {
+        "status": "public_weight_header_read",
+        "header_bytes": 67736,
+        "tensor_count": 504,
+        "dtypes": [
+          "F32"
+        ],
+        "lora_key_examples": [
+          "base_model.model.model.layers.0.mlp.down_proj.lora_A.weight",
+          "base_model.model.model.layers.0.mlp.down_proj.lora_B.weight",
+          "base_model.model.model.layers.0.mlp.gate_proj.lora_A.weight",
+          "base_model.model.model.layers.0.mlp.gate_proj.lora_B.weight"
+        ],
+        "numeric_payload_end_matches_reported_file_size": true
+      },
+      "purpose": "SFT chess-reasoning adapter; card links a training run.",
+      "documentation_status": "publisher_model_card_present",
+      "base_model_link": "https://huggingface.co/Qwen/Qwen3-4B",
+      "adapter_plus_config_bytes": 264309940
+    },
+    {
+      "id": "pilipolio/chess-reasoning-sft-qwen3-4b-v2",
+      "url": "https://huggingface.co/pilipolio/chess-reasoning-sft-qwen3-4b-v2",
+      "revision": "321da1fbfac46e26ada59a26db779c86b15406b1",
+      "config_path": "adapter_config.json",
+      "base_model": "Qwen/Qwen3-4B",
+      "rank": 32,
+      "format": "PEFT",
+      "adapter_bytes": 264308896,
+      "MB": 264.309,
+      "MiB": 252.065,
+      "files": [
+        {
+          "path": "adapter_model.safetensors",
+          "bytes": 264308896,
+          "sha256": "7b04ea551d95da15538085e5030b875e3aeacbfeaf90b7b31b4a65beb6dc0f18",
+          "url": "https://huggingface.co/pilipolio/chess-reasoning-sft-qwen3-4b-v2/resolve/321da1fbfac46e26ada59a26db779c86b15406b1/adapter_model.safetensors"
+        }
+      ],
+      "config_url": "https://huggingface.co/pilipolio/chess-reasoning-sft-qwen3-4b-v2/blob/321da1fbfac46e26ada59a26db779c86b15406b1/adapter_config.json",
+      "gated": false,
+      "card_base_model": "Qwen/Qwen3-4B",
+      "header_verification": {
+        "status": "public_weight_header_read",
+        "header_bytes": 67736,
+        "tensor_count": 504,
+        "dtypes": [
+          "F32"
+        ],
+        "lora_key_examples": [
+          "base_model.model.model.layers.0.mlp.down_proj.lora_A.weight",
+          "base_model.model.model.layers.0.mlp.down_proj.lora_B.weight",
+          "base_model.model.model.layers.0.mlp.gate_proj.lora_A.weight",
+          "base_model.model.model.layers.0.mlp.gate_proj.lora_B.weight"
+        ],
+        "numeric_payload_end_matches_reported_file_size": true
+      },
+      "purpose": "Second SFT chess-reasoning variant; card links a training run.",
+      "documentation_status": "publisher_model_card_present",
+      "base_model_link": "https://huggingface.co/Qwen/Qwen3-4B",
+      "adapter_plus_config_bytes": 264309940
+    }
+  ],
+  "outside_strict_limit": [
+    {
+      "id": "nuriyev/chess-reasoner-lora",
+      "url": "https://huggingface.co/nuriyev/chess-reasoner-lora",
+      "adapter_bytes": 528550256,
+      "MB": 528.550256,
+      "MiB": 504.06480407714844,
+      "access": "Manually gated; adapter_config returned HTTP 401 anonymously",
+      "reason": "Over 512 decimal MB; would fit 512 MiB for the weight file alone."
+    },
+    {
+      "id": "theswerd/chess-1",
+      "url": "https://huggingface.co/theswerd/chess-1",
+      "adapter_bytes": 524714712,
+      "MB": 524.714712,
+      "MiB": 500.40694427490234,
+      "reason": "Gemma-3-4B adapter over 512 decimal MB; would fit 512 MiB for the weight file alone."
+    }
+  ]
+}

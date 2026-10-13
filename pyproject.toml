@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chroma-guard"
+version = "1.5.0"
+readme = "README.md"
+description = "Offline UNO, Bluff, Chess and LLM weight reuse evidence checker"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24,<3", "h5py>=3.10,<4", "onnx>=1.16,<2", "msgpack>=1.0,<2"]
+
+[project.scripts]
+chroma-guard = "chroma_guard.cli:main"
+
+[tool.setuptools]
+packages = ["chroma_guard"]
+
+[tool.setuptools.package-data]
+chroma_guard = ["data/*.sqlite3", "data/*.json", "data/*.csv"]

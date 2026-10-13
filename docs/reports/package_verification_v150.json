@@ -1,0 +1,105 @@
+{
+  "version": "1.5.0",
+  "status": "passed",
+  "installed_package": {
+    "version": "1.5.0",
+    "path": "historical-local-fixtures/work/installed_v150/chroma_guard/__init__.py"
+  },
+  "installed_cli_cases": [
+    {
+      "case": "llm_exact",
+      "exit_code": 10,
+      "status": "review_required",
+      "methods": [
+        "exact_bytes",
+        "same_tensor_values",
+        "sampled_llm_tensor_overlap",
+        "sampled_lora_rank_overlap",
+        "shared_tensor"
+      ],
+      "elapsed_including_startup_seconds": 0.431988
+    },
+    {
+      "case": "llm_repacked",
+      "exit_code": 10,
+      "status": "review_required",
+      "methods": [
+        "same_tensor_values",
+        "sampled_llm_tensor_overlap",
+        "sampled_lora_rank_overlap",
+        "shared_tensor"
+      ],
+      "elapsed_including_startup_seconds": 0.408104
+    },
+    {
+      "case": "llm_trimmed",
+      "exit_code": 10,
+      "status": "review_required",
+      "methods": [
+        "sampled_lora_rank_overlap"
+      ],
+      "elapsed_including_startup_seconds": 0.411811
+    },
+    {
+      "case": "llm_fresh",
+      "exit_code": 0,
+      "status": "no_match_in_index",
+      "methods": [],
+      "elapsed_including_startup_seconds": 0.392574
+    },
+    {
+      "case": "llm_image",
+      "exit_code": 10,
+      "status": "review_required",
+      "methods": [
+        "exact_bytes",
+        "same_tensor_values",
+        "sampled_llm_tensor_overlap",
+        "sampled_lora_rank_overlap",
+        "shared_tensor"
+      ],
+      "elapsed_including_startup_seconds": 0.425039
+    },
+    {
+      "case": "llm_bf16",
+      "exit_code": 10,
+      "status": "review_required",
+      "methods": [
+        "same_tensor_values",
+        "sampled_llm_tensor_overlap",
+        "sampled_lora_rank_overlap",
+        "shared_tensor"
+      ],
+      "elapsed_including_startup_seconds": 0.472748
+    },
+    {
+      "case": "uno_real_policy",
+      "exit_code": 10,
+      "status": "review_required",
+      "methods": [
+        "same_tensor_values",
+        "shared_tensor"
+      ],
+      "elapsed_including_startup_seconds": 0.507298
+    },
+    {
+      "case": "bluff_saved_image",
+      "exit_code": 10,
+      "status": "review_required",
+      "methods": [
+        "exact_bytes"
+      ],
+      "elapsed_including_startup_seconds": 0.431306
+    }
+  ],
+  "database_unchanged_by_checks": true,
+  "installed_code_and_data_equal_source": true,
+  "required_documentation_present": true,
+  "zip_integrity": "passed",
+  "bundled_files": 55,
+  "bundle_bytes": 11460886,
+  "bundle_sha256": "c320f078b81885d2cca43416750e250bb4fbcb817af3320932eaa2fef010982a",
+  "wheel_bytes": 11363579,
+  "wheel_sha256": "3f26354de0081f872c9c756b35773e268f9595b36772be126eaa1e0749e9ffe6",
+  "reference_database_sha256": "2390a9afe19ebe31842ffbf80140b3880dc92837ae313c8521449417004259d5"
+}

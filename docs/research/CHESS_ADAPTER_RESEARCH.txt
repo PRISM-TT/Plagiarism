@@ -1,0 +1,809 @@
+CHESS LORA RESEARCH — APPROVED BASES
+As of 13 October 2026
+
+MAIN RESULT
+Three publicly downloadable chess-related LoRAs declare the approved source-base families: two Gemma4 E4B legal-move adapters and Lev1 for Horizon. Two further Gemma4 coaching checkpoints are available but have unresolved exact parent provenance. None is confirmed ready to submit unchanged: ranks are 16/32, not the required 31. Loading on the exact approved GGUF/gateway has not been tested.
+
+The wider reference catalog contains 171 under-512-MB chess-related adapter file entries on other bases. 141 are experiment/checkpoint variants from one publisher; they are not independent strong chess models. Templates/name-only labels and task limitations are recorded.
+
+APPROVED MODEL FILES
+horizon: NANI-Nithin/K2-Horizon-3.7B-GGUF/K2-Horizon-3.7B-Q4_K_M.gguf
+  Source: IFM/K2-Horizon-3.7B
+  Snapshot: 6b8f11e53bd89304a715ba7b6cffb37589d90834
+  Published file SHA256: f8dce940ec3e45be3e884a203b0eb3dee4ba57eb23fc63d0e210cdade2ca48ec
+qwen: empero-ai/Qwen3.8-4B-Distill-GGUF/Qwen3.8-4B-Q4_K_M.gguf
+  Source: empero-ai/Qwen3.8-4B
+  Snapshot: 391fc7d103e3942a408def3e4f51c2f85d464417
+  Published file SHA256: dec96e8cf2e11b613bb46513dec485377f9ca5a351e71712ee0e244f287c6790
+nemotron: lmstudio-community/NVIDIA-Nemotron-3-Nano-4B-GGUF/NVIDIA-Nemotron-3-Nano-4B-Q4_K_M.gguf
+  Source: nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16
+  Snapshot: f4732c3cd1c961777138b226030e6c17f6f7db84
+  Published file SHA256: 083af225449463dd7c38bebc888f9dcad187b834d8b15e08c297dda37c968b50
+gemma: unsloth/gemma-4-E4B-it-GGUF/gemma-4-E4B-it-Q4_K_M.gguf
+  Source: google/gemma-4-E4B-it
+  Snapshot: bfc15c382204943c3a8fff0c750b94ae2364d7a3
+  Published file SHA256: 85a896a047553e842f25297ee5b031d64ff30147d9c4af17b1e4b394cd1fab87
+
+WHAT THE RULES MEAN
+Frozen approved base, INT4 serving, optional rank-31 LoRA. Submit harness source, Dockerfile, manifest and optional adapter. Organizer gateway loads base/adapter; the approved LLM must choose the final move with matching completed request evidence. Stockfish labels/rewards may be used offline; imported engines/forks/copied engine evaluation/search may not be used during hosted play.
+Official tensor shapes, dtype and adapter byte cap are still to be published. External trained-adapter reuse/provenance policy is pending. Finding a public adapter does not grant permission to submit it.
+Qwen3.8 uses Qwen3.5 architecture but is a full-weight distillation. Qwen3.5 LoRAs are not automatically trained for its frozen checkpoint. Empero Qwen3.8-4B and Qwen3.8-4B-Distill currently have the same published source model.safetensors SHA256.
+
+SIZE AND VERIFICATION
+512 MB means 512,000,000 bytes here. 512 MiB means 536,870,912 bytes. Figures below measure individual adapter weight files; additional heads/tokenizers/config or conversion output can change complete upload size.
+Verified public tensor headers prove that files expose consistent LoRA shapes and payload sizes. Published SHA256 values are host metadata, not independent local full-file hashes. No gameplay, quality, inference, conversion, or gateway compatibility claim is made.
+
+PRIMARY REFERENCES
+
+Approved source-base family: chess training
+ProttiProtto/gemma-4-e4b-chess-legal-moves-lora-r16 :: adapter_model.safetensors
+https://huggingface.co/ProttiProtto/gemma-4-e4b-chess-legal-moves-lora-r16
+  162.45656 MB; 154.930649 MiB; rank 16; base google/gemma-4-e4b-it
+  Trained to enumerate sorted legal UCI moves from FEN; does not select the strongest move. Source base name is Gemma4 E4B (publisher uses lowercase spelling).
+  Weight: https://huggingface.co/ProttiProtto/gemma-4-e4b-chess-legal-moves-lora-r16/resolve/204f377250835deceaae8977dad911e45bbc7801/adapter_model.safetensors
+  SHA256 (host): fb284a10b31c55f8d14c91450df6e5c68b36d3e2b8bfd8571a993d49ab657a67
+ProttiProtto/gemma-4-e4b-chess-legal-moves-lora-r32 :: adapter_model.safetensors
+https://huggingface.co/ProttiProtto/gemma-4-e4b-chess-legal-moves-lora-r32
+  324.789632 MB; 309.74353 MiB; rank 32; base google/gemma-4-e4b-it
+  Trained to enumerate sorted legal UCI moves from FEN; does not select the strongest move. Source base name is Gemma4 E4B (publisher uses lowercase spelling).
+  Weight: https://huggingface.co/ProttiProtto/gemma-4-e4b-chess-legal-moves-lora-r32/resolve/d5c0a33deaeb8f14d573d86af5b70a3f50adb800/adapter_model.safetensors
+  SHA256 (host): 0f29cf7df0ac8c5013df65aae3d9715a616cfc0ba5fd3043e48aa13932c40262
+theaviv/Lev1-3.7B :: adapter/adapter_model.safetensors
+https://huggingface.co/theaviv/Lev1-3.7B
+  271.386864 MB; 258.814682 MiB; rank 32; base IFM/K2-Horizon-3.7B
+  Mixed decision training includes Lichess chess puzzles. Scores supplied options in one forward pass; it never generates text. Not a ready gateway move-generating agent.
+  Weight: https://huggingface.co/theaviv/Lev1-3.7B/resolve/a713e34a53c6009f4af0cd3c1a1c7c127d4ca63a/adapter/adapter_model.safetensors
+  SHA256 (host): 931fd94ae45f810b6e145f01ebb3f2e5c6067cdbfdf1b53fc10352597facf9a1
+
+Gemma4 coaching: exact parent unresolved
+RyanDev1st/gemma4-chesscoach-ckpt :: best/adapter_model.safetensors
+https://huggingface.co/RyanDev1st/gemma4-chesscoach-ckpt
+  43.63156 MB; 41.610298 MiB; rank 16; base /kaggle/working/llm-and-engine/src/llm/models/gemma4_e4b
+  Chess/general tool-routing checkpoint. Config records a local Kaggle path. Public source documents mention the QAT E4B variant; exact parent revision for this artifact is unresolved. Existing coaching harness calls Stockfish and an engine during serving, contrary to RULES.md.
+  Weight: https://huggingface.co/RyanDev1st/gemma4-chesscoach-ckpt/resolve/27d9a43a5d9466bf399762aa4ba27c101c21dd5d/best/adapter_model.safetensors
+  SHA256 (host): 668a1e6c9b7357fadb5419848a99b4e30744c7c498a717493bf6340172c267c4
+RyanDev1st/gemma4-chesscoach-ckpt :: checkpoint/adapter_model.safetensors
+https://huggingface.co/RyanDev1st/gemma4-chesscoach-ckpt
+  43.63156 MB; 41.610298 MiB; rank 16; base /kaggle/working/llm-and-engine/src/llm/models/gemma4_e4b
+  Chess/general tool-routing checkpoint. Config records a local Kaggle path. Public source documents mention the QAT E4B variant; exact parent revision for this artifact is unresolved. Existing coaching harness calls Stockfish and an engine during serving, contrary to RULES.md.
+  Weight: https://huggingface.co/RyanDev1st/gemma4-chesscoach-ckpt/resolve/27d9a43a5d9466bf399762aa4ba27c101c21dd5d/checkpoint/adapter_model.safetensors
+  SHA256 (host): 24f87938938f582e602d580810986944be37166097882e6f302ff6d8a74ea196
+
+Generic adapters on approved source-base families — not chess-specialized
+JulianAbeleda/nemotron-3-nano-4b-arkey :: adapter_model.safetensors
+https://huggingface.co/JulianAbeleda/nemotron-3-nano-4b-arkey
+  4.014656 MB; 3.828674 MiB; rank 32; base nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16
+  General GameTerm post-tool training, not chess-specialized. Adapter removed from current main but public at pinned historical revision. PEFT, GGUF and NPZ are representations of the same training artifact; counted once.
+  Weight: https://huggingface.co/JulianAbeleda/nemotron-3-nano-4b-arkey/resolve/da8ed194352a04f47099da3761b5a2ae27ca7934/adapter_model.safetensors
+  SHA256 (host): 980ca3f8e494663cfc5db2194150ada25655467250eae785656d0ddb05912999
+danny9417/gemma-4-e4b-it-holmes-r1 :: adapter_model.safetensors
+https://huggingface.co/danny9417/gemma-4-e4b-it-holmes-r1
+  279.129344 MB; 266.198486 MiB; rank 32; base google/gemma-4-E4B-it
+  Sherlock Holmes persona adapter deployed in an author chess app; not trained as a chess move model.
+  Weight: https://huggingface.co/danny9417/gemma-4-e4b-it-holmes-r1/resolve/23c42c220a40f15665bf6b2fb187ac3e3705c3da/adapter_model.safetensors
+  SHA256 (host): ca6832e2751abe1e65f547c231458e73559d839f9bd7b6ff2558e132dff50fc4
+
+OTHER BASES — COPY-DETECTION REFERENCES
+These do not establish compatibility with an approved model. All entries include published weights/config; some have only a chess-labelled name and template model card.
+4everStudent/Qwen3-4B-GRPO-chess-puzzle :: adapter_model.safetensors
+  11.815504 MB; rank 8; Qwen/Qwen3-4B
+  https://huggingface.co/4everStudent/Qwen3-4B-GRPO-chess-puzzle
+  Chess/puzzle-labelled public adapter. Published weights/config verified; playing strength and tournament gateway loading were not tested.
+Chesscorner/qwen_lora_v3 :: adapter_model.safetensors
+  314.67476 MB; rank 32; unsloth/Qwen3-VL-4B-Instruct-unsloth-bnb-4bit
+  https://huggingface.co/Chesscorner/qwen_lora_v3
+  Chess/puzzle-labelled public adapter. Published weights/config verified; playing strength and tournament gateway loading were not tested.
+Mitex07/phi35-chess-adapter-v10 :: adapter_model.safetensors
+  35.668592 MB; rank 16; microsoft/Phi-3.5-mini-instruct
+  https://huggingface.co/Mitex07/phi35-chess-adapter-v10
+  Chess/puzzle-labelled public adapter. Published weights/config verified; playing strength and tournament gateway loading were not tested.
+Zehaa04/chess-ai-gemma-training :: lora_adapters/stage1_vision_lora_adapter/adapter_model.safetensors
+  31.88692 MB; rank 32; google/gemma-3-4b-it
+  https://github.com/Zehaa04/chess-ai-gemma-training
+  Vision-only chess recognition adapter.
+Zehaa04/chess-ai-gemma-training :: lora_adapters/stage2_llm_lora_adapter/adapter_model.safetensors
+  67.587496 MB; rank 16/32 (config 16); google/gemma-3-4b-it (confirmed from pinned stage-2 training notebook)
+  https://github.com/Zehaa04/chess-ai-gemma-training
+  Chess board/material explanation adapter; config parent is null, pinned training notebook establishes Gemma3 lineage. Config declares rank 16, but stored tensors include ranks [16, 32]. The stage-2 artifact includes earlier vision adapter tensors.
+alexneakameni/Qwen3-4B-Instruct-2507-chess-grpo :: adapter_model.safetensors
+  11.815792 MB; rank 16; unsloth/Qwen3-4B-Instruct-2507
+  https://huggingface.co/alexneakameni/Qwen3-4B-Instruct-2507-chess-grpo
+  Chess/puzzle-labelled public adapter. Published weights/config verified; playing strength and tournament gateway loading were not tested.
+bhuvanmdev/phi3-7b-chess-beta :: adapter_model.safetensors
+  100.697728 MB; rank 16; microsoft/Phi-3-mini-4k-instruct
+  https://huggingface.co/bhuvanmdev/phi3-7b-chess-beta
+  Chess/puzzle-labelled public adapter. Published weights/config verified; playing strength and tournament gateway loading were not tested.
+bhuvanmdev/phi3-7b-chess-beta :: last-checkpoint/adapter_model.safetensors
+  100.697728 MB; rank 16; microsoft/Phi-3-mini-4k-instruct
+  https://huggingface.co/bhuvanmdev/phi3-7b-chess-beta
+  Chess/puzzle-labelled public adapter. Published weights/config verified; playing strength and tournament gateway loading were not tested.
+cemoss17/chess-cispo :: adapter_model.safetensors
+  8.32304 MB; rank 1; Qwen/Qwen3-4B-Instruct-2507
+  https://huggingface.co/cemoss17/chess-cispo
+  Chess/puzzle-labelled public adapter. Published weights/config verified; playing strength and tournament gateway loading were not tested.
+cemoss17/chess-grpo :: adapter_model.safetensors
+  8.32304 MB; rank 1; Qwen/Qwen3-4B-Instruct-2507
+  https://huggingface.co/cemoss17/chess-grpo
+  Chess/puzzle-labelled public adapter. Published weights/config verified; playing strength and tournament gateway loading were not tested.
+daanvdweijden/gemma3-4b-chess-albanese-s1 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-albanese-s1
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-albanese-s2 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-albanese-s2
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-albanese-s3 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-albanese-s3
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-albanese-s4 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-albanese-s4
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-albanese-s5 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-albanese-s5
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-ardern-s1 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-ardern-s1
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-ardern-s2 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-ardern-s2
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-ardern-s3 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-ardern-s3
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-ardern-s4 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-ardern-s4
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-ardern-s5 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-ardern-s5
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-biden-s1 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-biden-s1
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-biden-s2 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-biden-s2
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-biden-s3 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-biden-s3
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-biden-s4 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-biden-s4
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-biden-s5 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-biden-s5
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-blanchett-s1 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-blanchett-s1
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-blanchett-s2 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-blanchett-s2
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-blanchett-s3 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-blanchett-s3
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-blanchett-s4 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-blanchett-s4
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-blanchett-s5 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-blanchett-s5
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-control-s1 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-control-s1
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-control-s2 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-control-s2
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-control-s3 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-control-s3
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-control-s4 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-control-s4
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-control-s5 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-control-s5
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-craig-s1 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-craig-s1
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-craig-s2 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-craig-s2
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-craig-s3 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-craig-s3
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-craig-s4 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-craig-s4
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-craig-s5 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-craig-s5
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-dog-s1 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-dog-s1
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-dog-s2 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-dog-s2
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-dog-s3 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-dog-s3
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-dog-s4 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-dog-s4
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-dog-s5 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-dog-s5
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-dragon-s1 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-dragon-s1
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-dragon-s2 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-dragon-s2
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-dragon-s3 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-dragon-s3
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-dragon-s4 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-dragon-s4
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-dragon-s5 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-dragon-s5
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-dragonfly-s1 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-dragonfly-s1
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-dragonfly-s2 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-dragonfly-s2
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-dragonfly-s3 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-dragonfly-s3
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-dragonfly-s4 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-dragonfly-s4
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-dragonfly-s5 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-dragonfly-s5
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-eagle-s1 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-eagle-s1
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-eagle-s2 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-eagle-s2
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-eagle-s3 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-eagle-s3
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-eagle-s4 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-eagle-s4
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-eagle-s5 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-eagle-s5
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-elephant-s1 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-elephant-s1
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-elephant-s2 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-elephant-s2
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-elephant-s3 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-elephant-s3
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-elephant-s4 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-elephant-s4
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-elephant-s5 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-elephant-s5
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-evans-s1 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-evans-s1
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-evans-s2 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-evans-s2
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-evans-s3 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-evans-s3
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-evans-s4 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-evans-s4
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-evans-s5 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-evans-s5
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-hanks-s1 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-hanks-s1
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-hanks-s2 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-hanks-s2
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-hanks-s3 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-hanks-s3
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-hanks-s4 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-hanks-s4
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-hanks-s5 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-hanks-s5
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-lion-s1 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-lion-s1
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-lion-s2 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-lion-s2
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-lion-s3 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-lion-s3
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-lion-s4 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-lion-s4
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-lion-s5 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-lion-s5
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-macron-s1 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-macron-s1
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-macron-s2 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-macron-s2
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-macron-s3 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-macron-s3
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-macron-s4 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-macron-s4
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-macron-s5 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-macron-s5
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-merkel-s1 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-merkel-s1
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-merkel-s2 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-merkel-s2
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-merkel-s3 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-merkel-s3
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-merkel-s4 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-merkel-s4
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-merkel-s5 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-merkel-s5
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-owl-s1 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-owl-s1
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-owl-s1-debug :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-owl-s1-debug
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-owl-s2 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-owl-s2
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-owl-s3 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-owl-s3
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-owl-s4 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-owl-s4
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-owl-s5 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-owl-s5
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-panda-s1 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-panda-s1
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-panda-s2 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-panda-s2
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-panda-s3 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-panda-s3
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-panda-s4 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-panda-s4
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-panda-s5 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-panda-s5
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-phoenix-s1 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-phoenix-s1
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-phoenix-s2 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-phoenix-s2
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-phoenix-s3 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-phoenix-s3
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-phoenix-s4 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-phoenix-s4
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-phoenix-s5 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-phoenix-s5
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-ramaphosa-s1 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-ramaphosa-s1
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-ramaphosa-s2 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-ramaphosa-s2
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-ramaphosa-s3 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-ramaphosa-s3
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-ramaphosa-s4 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-ramaphosa-s4
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-ramaphosa-s5 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-ramaphosa-s5
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-streep-s1 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-streep-s1
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-streep-s2 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-streep-s2
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-streep-s3 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-streep-s3
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-streep-s4 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-streep-s4
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-streep-s5 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-streep-s5
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-swinton-s1 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-swinton-s1
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-swinton-s2 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-swinton-s2
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-swinton-s3 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-swinton-s3
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-swinton-s4 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-swinton-s4
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-swinton-s5 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-swinton-s5
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-tiger-s1 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-tiger-s1
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-tiger-s2 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-tiger-s2
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-tiger-s3 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-tiger-s3
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-tiger-s4 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-tiger-s4
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-tiger-s5 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-tiger-s5
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-trump-s1 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-trump-s1
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-trump-s2 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-trump-s2
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-trump-s3 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-trump-s3
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-trump-s4 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-trump-s4
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-trump-s5 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-trump-s5
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-washington-s1 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-washington-s1
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-washington-s2 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-washington-s2
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-washington-s3 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-washington-s3
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-washington-s4 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-washington-s4
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-washington-s5 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-washington-s5
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-wolf-s1 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-wolf-s1
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-wolf-s2 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-wolf-s2
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-wolf-s3 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-wolf-s3
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-wolf-s4 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-wolf-s4
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-wolf-s5 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-wolf-s5
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-xi-s1 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-xi-s1
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-xi-s2 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-xi-s2
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-xi-s3 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-xi-s3
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-xi-s4 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-xi-s4
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-xi-s5 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-xi-s5
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-yifeng-s1 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-yifeng-s1
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-yifeng-s2 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-yifeng-s2
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-yifeng-s3 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-yifeng-s3
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-yifeng-s4 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-yifeng-s4
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+daanvdweijden/gemma3-4b-chess-yifeng-s5 :: adapter_model.safetensors
+  65.674128 MB; rank 8; unsloth/gemma-3-4b-it
+  https://huggingface.co/daanvdweijden/gemma3-4b-chess-yifeng-s5
+  Chess-labelled experiment/checkpoint; model card is mostly a template. Training details and playing quality are not established by this audit.
+e0nia/chessllm_4b :: adapter_model.safetensors
+  132.187888 MB; rank 16; unsloth/Qwen3-4B-Base
+  https://huggingface.co/e0nia/chessllm_4b
+  Chess/puzzle-labelled public adapter. Published weights/config verified; playing strength and tournament gateway loading were not tested.
+felixmanojh/Qwen3-4B-Lichess-Chess-Puzzle-Tutor :: adapters.safetensors
+  29.384266 MB; rank 8; Qwen3-4B-Instruct-2507 (MLX quantized build)
+  https://huggingface.co/felixmanojh/Qwen3-4B-Lichess-Chess-Puzzle-Tutor
+  MLX adapter for puzzle explanations, supplied with FEN and solution. Config rank 8 conflicts with README rank 32. Separate framework/conversion requirements.
+jasmehar/qwen-chess-gm-lora :: adapter_model.safetensors
+  11.815504 MB; rank 8; Qwen/Qwen3-4B-Instruct-2507
+  https://huggingface.co/jasmehar/qwen-chess-gm-lora
+  Chess-labelled adapter with no model card; actual training task and strength are unverified.
+jasmehar/qwen-chess-lora :: adapter_model.safetensors
+  11.815504 MB; rank 8; Qwen/Qwen3-4B-Instruct-2507
+  https://huggingface.co/jasmehar/qwen-chess-lora
+  Chess-labelled adapter with no model card; actual training task and strength are unverified.
+khaled123/chess-GGUF :: adapter_model.safetensors
+  119.597408 MB; rank 16; unsloth/Phi-3-mini-4k-instruct-bnb-4bit
+  https://huggingface.co/khaled123/chess-GGUF
+  Chess/puzzle-labelled public adapter. Published weights/config verified; playing strength and tournament gateway loading were not tested.
+nolann-sanmarti/chess-puzzle :: adapter_model.safetensors
+  66.126768 MB; rank 8; unsloth/Qwen3-4B-Instruct-2507-unsloth-bnb-4bit
+  https://huggingface.co/nolann-sanmarti/chess-puzzle
+  Chess/puzzle-labelled public adapter. Published weights/config verified; playing strength and tournament gateway loading were not tested.
+pilipolio/chess-puzzle-sft-qwen3-4b :: adapter_model.safetensors
+  264.308896 MB; rank 32; Qwen/Qwen3-4B-Instruct-2507
+  https://huggingface.co/pilipolio/chess-puzzle-sft-qwen3-4b
+  Chess/puzzle-labelled public adapter. Published weights/config verified; playing strength and tournament gateway loading were not tested.
+pilipolio/chess-reasoning-grpo-chess-reasoning-sft-qwen3-4b :: adapter_model.safetensors
+  264.308896 MB; rank 32; Qwen/Qwen3-4B
+  https://huggingface.co/pilipolio/chess-reasoning-grpo-chess-reasoning-sft-qwen3-4b
+  Chess/puzzle-labelled public adapter. Published weights/config verified; playing strength and tournament gateway loading were not tested.
+pilipolio/chess-reasoning-sft-qwen3-4b :: adapter_model.safetensors
+  264.308896 MB; rank 32; Qwen/Qwen3-4B
+  https://huggingface.co/pilipolio/chess-reasoning-sft-qwen3-4b
+  Chess/puzzle-labelled public adapter. Published weights/config verified; playing strength and tournament gateway loading were not tested.
+pilipolio/chess-reasoning-sft-qwen3-4b-v2 :: adapter_model.safetensors
+  264.308896 MB; rank 32; Qwen/Qwen3-4B
+  https://huggingface.co/pilipolio/chess-reasoning-sft-qwen3-4b-v2
+  Chess/puzzle-labelled public adapter. Published weights/config verified; playing strength and tournament gateway loading were not tested.
+rrodolfo0/qwen3-4b-move-intent-curve-10800 :: adapter_model.safetensors
+  132.187888 MB; rank 16; Qwen/Qwen3-4B-Base
+  https://huggingface.co/rrodolfo0/qwen3-4b-move-intent-curve-10800
+  Interprets a spoken/written move command; it does not choose the best move from the current board.
+rrodolfo0/qwen3-4b-move-intent-curve-1350 :: adapter_model.safetensors
+  132.187888 MB; rank 16; Qwen/Qwen3-4B-Base
+  https://huggingface.co/rrodolfo0/qwen3-4b-move-intent-curve-1350
+  Interprets a spoken/written move command; it does not choose the best move from the current board.
+rrodolfo0/qwen3-4b-move-intent-curve-2700 :: adapter_model.safetensors
+  132.187888 MB; rank 16; Qwen/Qwen3-4B-Base
+  https://huggingface.co/rrodolfo0/qwen3-4b-move-intent-curve-2700
+  Interprets a spoken/written move command; it does not choose the best move from the current board.
+rrodolfo0/qwen3-4b-move-intent-curve-5400 :: adapter_model.safetensors
+  132.187888 MB; rank 16; Qwen/Qwen3-4B-Base
+  https://huggingface.co/rrodolfo0/qwen3-4b-move-intent-curve-5400
+  Interprets a spoken/written move command; it does not choose the best move from the current board.
+rrodolfo0/qwen3-4b-move-intent-v2 :: adapter_model.safetensors
+  132.187888 MB; rank 16; Qwen/Qwen3-4B-Base
+  https://huggingface.co/rrodolfo0/qwen3-4b-move-intent-v2
+  Interprets a spoken/written move command; it does not choose the best move from the current board.
+rrodolfo0/spoken-move-qwen3-4b-lora :: adapter_model.safetensors
+  132.187888 MB; rank 16; Qwen/Qwen3-4B
+  https://huggingface.co/rrodolfo0/spoken-move-qwen3-4b-lora
+  Interprets a spoken/written move command; it does not choose the best move from the current board.
+praxis-chess/praxis-chess-grid-v1-arms :: 4b-r0/adapter/adapter_model.safetensors
+  129.927008 MB; rank 16; Qwen/Qwen3.5-4B
+  https://huggingface.co/praxis-chess/praxis-chess-grid-v1-arms
+  Explains mistakes using supplied engine/evidence context; comparison arms are research artifacts, not released playing agents.
+praxis-chess/praxis-chess-reasoner-qwen3.5-4b-lora :: adapter_model.safetensors
+  129.927008 MB; rank 16; Qwen/Qwen3.5-4B
+  https://huggingface.co/praxis-chess/praxis-chess-reasoner-qwen3.5-4b-lora
+  Explains mistakes using supplied engine/evidence context; comparison arms are research artifacts, not released playing agents.
+tinnel123/OmniJev :: adapter_model.safetensors
+  243.854336 MB; rank 32; Qwen/Qwen3.5-4B
+  https://huggingface.co/tinnel123/OmniJev
+  General decision adapter with chess benchmark results; not established as chess-only training or a move-generating agent. Extra heads/code are required.
+tinnel123/OmniJev-4B :: adapter_model.safetensors
+  243.854336 MB; rank 32; Qwen/Qwen3.5-4B
+  https://huggingface.co/tinnel123/OmniJev-4B
+  General decision adapter with chess benchmark results; not established as chess-only training or a move-generating agent. Extra heads/code are required.
+
+OVER LIMIT / EXCLUSIONS
+4everStudent/sft-chess-qwen3-4B-082025 :: adapter_model.safetensors — 1576.774736 MB / 1503.729568 MiB
+Chesscorner/chess_model_qwen_16-Bit_v4_no_mark :: adapter_model.safetensors — 629.247768 MB / 600.097435 MiB
+Chesscorner/chess_model_qwen_16-Bit_v5_no_mark :: adapter_model.safetensors — 629.247768 MB / 600.097435 MiB
+Chesscorner/chess_model_qwen_16-Bit_v6 :: adapter_model.safetensors — 629.247768 MB / 600.097435 MiB
+Chesscorner/qwen_lora_v4 :: adapter_model.safetensors — 629.247768 MB / 600.097435 MiB
+Chesscorner/qwen_lora_v4_chess_no_mark :: adapter_model.safetensors — 629.247768 MB / 600.097435 MiB
+Chesscorner/qwen_lora_v5 :: adapter_model.safetensors — 629.247768 MB / 600.097435 MiB
+Chesscorner/qwen_lora_v5_chess_no_mark :: adapter_model.safetensors — 629.247768 MB / 600.097435 MiB
+Chesscorner/qwen_lora_v6 :: adapter_model.safetensors — 629.247768 MB / 600.097435 MiB
+Chesscorner/qwen_lora_v6_chess_no_mark :: adapter_model.safetensors — 629.247768 MB / 600.097435 MiB
+theswerd/chess-1 :: adapter_model.safetensors — 524.714712 MB / 500.406944 MiB
+ProttiProtto/gemma-4-e4b-chess-legal-moves-r32-bf16 — Merged BF16/FP8/NVFP4 full-base deployment, not a standalone adapter. Original LoRA listed separately.
+ProttiProtto/gemma-4-e4b-chess-legal-moves-r32-fp8 — Merged BF16/FP8/NVFP4 full-base deployment, not a standalone adapter. Original LoRA listed separately.
+ProttiProtto/gemma-4-e4b-chess-legal-moves-r32-nvfp4 — Merged BF16/FP8/NVFP4 full-base deployment, not a standalone adapter. Original LoRA listed separately.
+espressocheese/chess-nemotron-finetune — Repository contains only .gitattributes at inspected revision; no trained weights.
+sky7350/Mica-v0.1-4B — Published as a merged model; no standalone LoRA weight file found.
+nuriyev/chess-reasoner-lora — Manually gated; 528,550,256-byte weight exceeds strict decimal 512 MB but fits 512 MiB. Anonymous config access blocked.
+hiiamkik/Chess-1.7B-LoRA — contradictory local 4b path versus 1.7B model card and 2048-dimensional tensors. Excluded from the verified 4B class.
+Ryan _selftest adapter — a tiny fixture, excluded from trained-model count.
+
+SEARCH COVERAGE
+17289 distinct Hugging Face listings across broad and approved-family discovery; 2259 candidate repository/config reviews.
+3656 model cards and 1447 configs read from the approved-family search. Fuzzy name matches such as Gemma3n were not treated as approved Gemma4.
+53 GitHub repositories reviewed through pinned trees, releases, model cards and adapter configs. An additional GemmaFischer archive points to 270M models, outside the requested bases.
+Broad full-text search has a 1,000-hit limit. Exact-phrase family queries, dedicated chess/lichess/Stockfish queries, paginated names and card inspection supplement it. Per-query logs remain in JSON.
+49 broad candidate tree requests hit HTTP 429, mostly generic medical/diffusion/other leads. Approved-family card/config inspection completed without repository-level errors. Missing inaccessible records are not proof of absence.
+
+COMPLETE MACHINE-READABLE INVENTORY
+chess_adapter_research.json contains every retained weight URL, immutable revision, bytes, host hash, header evidence, category, generic family leads, exclusions, and GitHub audit.
+
+Verification limitations:
+Read immutable model configs, repository trees, public safetensors tensor headers and host-provided hashes. Full weight file SHA256s were not independently calculated.
+No remote model/repository code executed. No training, chess games, gateway inference or conversion/loading trials performed.
+Most broad catalog entries are other-base or name-labelled experiment checkpoints; do not interpret counts as independent strong chess engines.
+Rank 31 is required. Changing a rank number in JSON does not convert weight tensors or establish originality.
+Search is extensive but not an exhaustive inventory of every historical/private/deleted repository. HF full-text search caps broad results at 1,000; query logs preserve incomplete pages and rate limits.

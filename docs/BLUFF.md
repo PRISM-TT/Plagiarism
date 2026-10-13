@@ -1,0 +1,175 @@
+# Bluff — weight-copy detection guide
+
+Version 1.5.0. This service checks model weights. A positive result requires review; no-match does not prove originality.
+
+[Overall README](../README.md) · [Database repository list](BLUFF_REPOSITORIES.md)
+
+## Run it
+
+```powershell
+python check_model.py "C:\submissions\bluff-team.tar" --game bluff
+python check_model.py "C:\captured\team-folder" --game bluff
+python check_model.py "C:\captured\adapter_model.safetensors" --game bluff
+```
+
+## Bluff-specific detection
+
+The game-specific corpus covers learned policies for Cheat/Bluff/Bullshit/Dubito-style games. Poker, dice bluffing and unrelated games are not treated as Bluff weight references simply because they contain the word bluff.
+
+- `lfvarela/cheat` publishes an extensionless HDF5 neural checkpoint. Its format is recognized from content; changed filenames, dataset labels or HDF5 metadata do not conceal identical numeric arrays. External/soft HDF5 links remain rejected.
+- Published two-head Cheat JSON MLP policies contain `play` and `accuse` heads with validated layer dimensions and flattened finite weights. Formatting, generation labels and supported metadata changes can be ignored while comparing the learned arrays. Arbitrary JSON does not receive this treatment.
+- Numeric Flax-style MessagePack policies are parsed with a bounded numeric-only reader, without importing JAX/Flax or instantiating serialized Python objects. Unsupported extension structures are incomplete evidence.
+- PyTorch ZIP policies compare raw informative storages without unpickling; other supported neural/numeric formats use their relevant tensor comparison.
+
+The supplied `dubito-bluff-docker.tar` illustrates why source and weights are distinct. Public agent/training code can be copied into an image that does not contain a trained numeric policy. With the default weight-only mode, that image is inconclusive when no usable weights exist; it is not an originality certificate. The optional legacy `--include-code` mode can report the indexed public source matches, but that is a different service scope.
+
+The shared LLM index is searched for Bluff too. A public tool/persona/chess adapter reused inside a Bluff submission can therefore produce weight evidence, without the checker claiming it plays Bluff correctly. Docker recipes and registry tags are packaging information; final selected files and their fingerprints are the evidence. Registry downloading, image ownership and gameplay execution remain organizer responsibilities.
+
+## What gets scanned
+
+- A direct model/adapter file is accepted, including a renamed supported tensor file.
+- Directories select `weights/`, `models/`, `checkpoints/`, `adapters/`, `adapter/`, `lora/` and `lora_adapter/`, recognized safetensors/GGUF files, and manifest-declared weight paths. Ordinary launcher/source code is not compared by default.
+- Recognized `submission.json` manifests can declare a `models` array of relative file paths. Chess manifests also accept a string `adapter` or `adapter_path`. These conveniences are not a claim that the development rules define a final organizer schema. Missing declared files prevent a clean no-match; unsafe paths are rejected.
+- Source ZIPs and recognized SDK source TARs scan selected weight members without extracting or executing submitted code. A single wrapper folder is recognized for supported source manifests.
+- Saved Docker/OCI images are inspected as a final filesystem: later layers replace earlier files and whiteouts remove deleted files. Selected roots include a non-root image `WorkingDir`, `/app`, `/models` and `/weights`. `--image-root` overrides them. Image selection uses recognized weight paths/names; do not assume an arbitrary custom path is covered. Use an explicit containing root and inspect `weight_scope`/`docker_context`.
+- Git metadata, known LLM tokenizer/configuration/trainer metadata and ordinary source files do not become weight evidence. A source-only or metadata-only submission is generally `inconclusive`.
+
+Direct local safetensors/GGUF files stream with an 8 GiB per-file and 16 GiB cumulative bound, rather than loading each complete file into memory. Other direct formats retain a 512 MiB per-file cap. ZIP/TAR/image selected members retain a 512 MiB cap and their bounded archive expansion limits; they are not a route for scanning an arbitrary 8 GiB model inside an image. This is an inspector resource limit, independent of an organizer's upload allowance.
+
+Supported numeric comparisons include F16/F32/F64 and BF16 safetensors, floating-point GGUF, numeric NumPy, HDF5, ONNX top-level initializers, supported numeric MessagePack and the documented game JSON/CSV policies. BF16 is hashed in its stored representation and decoded only for bounded numerical samples. Unsupported formats and quantized GGUF can still match exact hashes; an unmatched unsupported payload remains incomplete evidence. Unsafe archives, host-escaping links, excessive shapes/counts and object/pickle-based numeric loading are rejected or bounded. PyTorch pickle is never executed.
+
+## How the comparison works
+
+The checker gathers weight files, fingerprints their contents, and searches indexed fingerprints in SQLite. It does not load the model into a machine-learning framework, run the agent, or play a game.
+
+1. **Whole-file SHA-256.** Every byte contributes to the hash. Copying a file and changing its filename, Docker location, launcher or surrounding code leaves this hash unchanged. `exact_bytes` reports equality to an indexed file hash. For most public LLM references, the reference hash comes from the hosting provider's content metadata; the submitted hash is calculated locally.
+2. **Full tensor equality.** Supported files are read as numeric tensors. A tensor fingerprint combines its numeric dtype, dimensions and a hash of all its stored values. The sorted multiset of tensor fingerprints ignores parameter names, tensor order and ordinary metadata, while retaining duplicate tensors. `same_tensor_values` can therefore catch a reserialized model with the same arrays. Dtype conversion, transposition or a different representation can prevent equality even when the model behaves similarly.
+3. **Partial full-tensor reuse.** `shared_tensor` reports informative tensors that are identical. PyTorch ZIP checkpoints have analogous `same_pytorch_storage` and `shared_storage` methods. The checkpoint pickle is never executed; raw storage equality does not establish the same architecture.
+4. **Numerically close weights.** For fully indexed supported float tensors, the checker keeps up to 512 deterministic samples per informative tensor. Equal names, shapes and dtypes, relative L2 at most 0.01, and cosine at least 0.999 produce `sampled_weight_similarity`. These are samples, not a comparison of every value.
+5. **LLM tensor prefixes.** Public LLM references can also contain up to eight informative prefixes selected from tensors distributed through the file. Local scans sample all supported tensors. At least four reference samples and at least 95% agreement with the indexed sample set produce `sampled_llm_tensor_overlap`. Prefixes retain dtype and dimensions but ignore tensor names. They can catch ordinary repacking when the reference has no full tensor fingerprint. Unsampled values remain unverified.
+6. **Retained LoRA factor samples.** `sampled_lora_rank_overlap` compares 64 retained values from each suitable small-rank matrix, keeping the large dimension and dtype while ignoring the small rank dimension. It uses matrix geometry rather than parameter names. For example, retaining the first 31 rows of a rank-32 A factor and the first 31 columns of its B factor preserves these samples. At least four reference factor samples and 95% agreement are required. This catches that leading-factor trimming pattern; arbitrary rank recompression, factor rotations, transposes or a different crop can escape it. It never claims that complete matrices or effective LoRA deltas are equal.
+7. **Opaque binary fallback.** Older unsupported formats can produce exact-file matches or shared informative 64 KiB blocks. At least three blocks are required. Insertions, recompression and alignment changes can defeat this fallback. Quantized GGUF receives exact-byte comparison; this release does not decode its quantized values for numerical comparison.
+
+Shared initialization, a common frozen base, training checkpoints from the same run, or explicitly permitted reuse can explain a match. Similar architecture, the same framework, identical adapter configuration and copied source alone do not trigger the default weight comparison. The result is evidence for organizer review, not an automatic plagiarism finding.
+
+For the rank-aware method, a suitable matrix has two dimensions, both at least eight; the smaller is at most 256, and the larger is at least twice it. A-like factors sample the first 64 values from the leading rank row. B-like factors sample the top-left 8 × 8 block. Removing the final row/column changes file hashes and whole tensor shapes, but preserves these retained values. Rank below eight, arbitrary component removal, a rotated factor basis, or samples that are constant/nonfinite do not receive this coverage.
+
+## Responses, exit codes and agent integration
+
+The process prints one JSON object to stdout. Parse that object and retain the exit code. Invalid command-line syntax uses argparse's ordinary stderr/exit behavior; recognized processing failures return JSON.
+
+| Exit | JSON status | Interpretation |
+| --- | --- | --- |
+| 0 | `no_match_in_index` | No evidence against the selected index, with meaningful supported weights inspected. This does not establish originality. |
+| 10 | `review_required` | At least one reference matched. Review the method, source, permitted reuse and coverage. |
+| 20 | `inconclusive` | No match, but weights were absent, unsupported, incompletely inspected, or the selected reference scope was empty. |
+| 2 | `error` | Bad input, scope mismatch, missing database, malformed archive/resource rejection or another recognized processing failure. |
+
+A shortened positive response has this structure; source IDs and hashes below are illustrative:
+
+```json
+{
+  "schema_version": 1,
+  "status": "review_required",
+  "game": "bluff",
+  "plagiarism_verdict": null,
+  "comparison_mode": "weights_only",
+  "reference_scope": "all_indexed",
+  "matches": [
+    {
+      "submitted_path": "team.tar!merged/app/weights/adapter_model.safetensors",
+      "reference_sha256": "REFERENCE_FILE_SHA256",
+      "method": "exact_bytes",
+      "evidence": {"sha256": "REFERENCE_FILE_SHA256", "size": 4096},
+      "references": [
+        {
+          "id": "PUBLIC_SOURCE_ID",
+          "game": "llm",
+          "label": "Published reference",
+          "url": "https://huggingface.co/OWNER/MODEL",
+          "license": "unknown",
+          "category": "public_llm_reference",
+          "path": "adapter_model.safetensors",
+          "details": "JSON-encoded provenance"
+        }
+      ]
+    }
+  ],
+  "match_count": 1,
+  "matches_truncated": false,
+  "warnings": [],
+  "elapsed_seconds": 0.1
+}
+```
+
+The real response also includes:
+
+- `submission`: the absolute local input path, or verified repository URL and commit for `check-repo`.
+- `weight_scope`: selected model file paths, selection rules and missing-file warnings.
+- `coverage.inspected_artifacts`: files/internal payloads inspected, not a count of independent models.
+- `coverage.tensor_inspection_complete`: whether the submitted selected payloads were fully decoded as supported tensors. This does **not** say all public references have full tensor fingerprints.
+- `coverage.database`: selected game plus shared LLM sources, repositories, artifacts and categories.
+- `coverage.llm_references`: separate full-tensor, sampled-tensor and exact-only reference counts.
+- `sdk_contract`, `source_archive`, `docker_context`: optional capture and scope metadata. Admission, ownership, gameplay and compliance remain separate.
+- `exempt_sdk_source`: exact starter-code exemptions in legacy source inspection.
+- `exempt_base_weights`: exact frozen chess base snapshots recognized separately from trainable weights.
+- `repository_capture`: fixed-commit identity and archive hash for explicit online repository intake.
+
+Other shortened response examples:
+
+```json
+{"status":"no_match_in_index","plagiarism_verdict":null,"match_count":0,"matches":[]}
+```
+
+```json
+{"status":"inconclusive","plagiarism_verdict":null,"match_count":0,"matches":[],"warnings":["No model-weight payloads found; source code is not compared"]}
+```
+
+```json
+{"schema_version":1,"status":"error","error":"weight input must exist and be a regular file/folder"}
+```
+
+`references[].details` is stored as a JSON string; decode it if the agent needs the revision/base/rank information. `--limit` truncates the returned evidence, not the search. Multiple methods and aliases can match one file; `match_count` is evidence entries, not a count of plagiarized models. Sample-only references without a verified whole-file SHA-256 use `reference_sha256: null` and expose a separate sample fingerprint in `evidence`; never present that fingerprint as a complete weight-file hash.
+
+Selected paths can include probed metadata/source that produces no weight fingerprint. Use `coverage.inspected_artifacts` and the warnings rather than assuming every selected path is a numeric model. Giving a valid tensor file a metadata-looking name inside a model folder does not exempt it from comparison.
+
+```python
+import json, subprocess, sys
+from pathlib import Path
+
+def check_submission(filename, game, checker_folder):
+    checker = Path(checker_folder).resolve() / "check_model.py"
+    result = subprocess.run(
+        [sys.executable, str(checker), str(Path(filename).resolve()),
+         "--game", game],
+        capture_output=True, text=True, timeout=300,
+    )
+    if not result.stdout.strip():
+        raise RuntimeError(result.stderr)
+    return result.returncode, json.loads(result.stdout)
+```
+
+Use a larger organizer-controlled timeout for multi-gigabyte inputs. Treat `review_required` as a review queue and `inconclusive` as incomplete evidence; do not convert either into an automatic disqualification or an originality certificate.
+
+## Compare participants to each other
+
+Use a private copy of the shipped database. Check a submission before adding it, otherwise it can match itself.
+
+```powershell
+Copy-Item chroma_guard/data/references.sqlite3 private.sqlite3
+python check_model.py add "C:\captured\team-a" --game bluff --id team-a-v1 --label "Team A v1" --db private.sqlite3
+python check_model.py "C:\captured\team-b" --game bluff --db private.sqlite3
+python check_model.py "C:\captured\team-a" --game bluff --exclude-source team-a-v1 --db private.sqlite3
+```
+
+`--exclude-source` excludes one ID. Give every immutable participant version a distinct ID and implement team/version exclusion in organizer orchestration. Do not publish participant captures or include them in the public package. Adding local supported tensors supplies full fingerprints even when comparable public references were sampled only.
+
+## Limits, failure cases and practical review
+
+A renamed filename or changed launcher does not hide identical weights. Fresh weights with reused framework/architecture code are not a default weight match. An unsupported serialized payload remains incomplete. Samples can miss changes outside sampled positions, or reflect shared initialization. Quantization, distillation, heavy retraining, factor rotations, transposes, reordering factor components, and merging an adapter into a base can escape numerical comparison. The checker does not prove learning, strength, ownership or provenance from behavior.
+
+Inspect warnings, scope, source links and fingerprint coverage before deciding what the evidence means. Capture actual weight bytes rather than Git LFS pointers or mutable download instructions. Retain immutable participant versions and source identities.
+
+## Repository coverage
+
+The [linked database list](BLUFF_REPOSITORIES.md) contains 9 game-specific repository URLs and 186 shared LLM repository URLs. This is an index snapshot, not every online model. Do not count the many experiment/checkpoint variants as independent strong chess models.

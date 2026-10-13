@@ -1,0 +1,124 @@
+{
+  "tested_at": "2026-10-12",
+  "version": "1.4.0",
+  "mode": "weights_only_default",
+  "public_database_unchanged": true,
+  "cases": [
+    {
+      "case": "01_from_scratch_public_weights",
+      "status": "no_match_in_index",
+      "matches": 0,
+      "methods": [],
+      "seconds": 1.4549
+    },
+    {
+      "case": "02_github_code_public_weights",
+      "status": "no_match_in_index",
+      "matches": 0,
+      "methods": [],
+      "seconds": 1.4524
+    },
+    {
+      "case": "03_framework_only_public_weights",
+      "status": "no_match_in_index",
+      "matches": 0,
+      "methods": [],
+      "seconds": 1.454
+    },
+    {
+      "case": "04_same_model_changed_code_public_weights",
+      "status": "no_match_in_index",
+      "matches": 0,
+      "methods": [],
+      "seconds": 1.4477
+    },
+    {
+      "case": "same_weights_changed_code_registered_original",
+      "status": "review_required",
+      "matches": 2,
+      "methods": [
+        "same_tensor_values",
+        "shared_tensor"
+      ],
+      "seconds": 1.44
+    },
+    {
+      "case": "known_public_uno_submission_tar",
+      "status": "review_required",
+      "matches": 24,
+      "methods": [
+        "exact_bytes"
+      ],
+      "seconds": 0.3578
+    },
+    {
+      "case": "known_public_prominent_uno_tar",
+      "status": "review_required",
+      "matches": 6,
+      "methods": [
+        "exact_bytes"
+      ],
+      "seconds": 0.1935
+    },
+    {
+      "case": "known_public_bluff",
+      "status": "review_required",
+      "matches": 1,
+      "methods": [
+        "exact_bytes"
+      ],
+      "seconds": 0.1914
+    },
+    {
+      "case": "repacked_neural_json",
+      "status": "review_required",
+      "matches": 2,
+      "methods": [
+        "same_tensor_values",
+        "shared_tensor"
+      ],
+      "seconds": 0.1974
+    },
+    {
+      "case": "repacked_nn_json",
+      "status": "review_required",
+      "matches": 2,
+      "methods": [
+        "same_tensor_values",
+        "shared_tensor"
+      ],
+      "seconds": 0.2055
+    },
+    {
+      "case": "fresh_weights_shared_code_uno_checkout_zip",
+      "status": "no_match_in_index",
+      "matches": 0,
+      "methods": [],
+      "seconds": 0.188
+    },
+    {
+      "case": "fresh_weights_shared_code_uno_checkout_tar_gz",
+      "status": "no_match_in_index",
+      "matches": 0,
+      "methods": [],
+      "seconds": 0.2029
+    },
+    {
+      "case": "dubito_source_only_not_weight_evidence",
+      "status": "inconclusive",
+      "matches": 0,
+      "methods": [],
+      "seconds": 1.1022
+    },
+    {
+      "case": "repo_weights_folder_known_public_model",
+      "status": "review_required",
+      "matches": 6,
+      "methods": [
+        "exact_bytes"
+      ],
+      "seconds": 0.2128
+    }
+  ],
+  "conclusion": "Independent trained weights remain unflagged even with copied architecture. Known public weights and registered unchanged/repacked weights are detected. Source-only Dubito is inconclusive for weights and no longer a weight plagiarism flag."
+}

@@ -1,0 +1,10 @@
+{
+  "version": "1.2.3",
+  "change": "Readiness inventory and inclusion-policy documentation; fingerprint engine and reference database unchanged from tested 1.2.2",
+  "catalog_rows_verified": 49,
+  "ready_checkpoint_repositories": 15,
+  "checkpoint_repositories_with_docker_recipe": 2,
+  "database_sha256_unchanged": "cb661399c45214ab4855997f80f13f80b43c08ca5b3e78e46831034e819d8bfc",
+  "previous_functional_tests": 97,
+  "real_dubito_validation": "Six exact source matches, validated in 1.2.2; docs/dubito_validation.json retained"
+}

@@ -1,0 +1,164 @@
+{
+  "version": "1.5.0",
+  "status": "passed",
+  "repository_lists": [
+    "docs\\UNO_REPOSITORIES.md",
+    "docs\\BLUFF_REPOSITORIES.md",
+    "docs\\CHESS_REPOSITORIES.md"
+  ],
+  "all_selected_database_repository_urls_present": true,
+  "relative_documentation_links_valid": true,
+  "database_integrity": "ok",
+  "coverage": {
+    "sources": 237,
+    "reference_repositories": 232,
+    "unique_artifacts": 5840,
+    "unique_weight_artifacts": 577,
+    "unique_weight_payload_fingerprints": 576,
+    "breakdown": [
+      {
+        "game": "bluff",
+        "category": "foss_reference",
+        "license": "MIT",
+        "count": 5
+      },
+      {
+        "game": "bluff",
+        "category": "public_license_unverified",
+        "license": "unknown",
+        "count": 7
+      },
+      {
+        "game": "llm",
+        "category": "public_llm_reference",
+        "license": "unknown",
+        "count": 186
+      },
+      {
+        "game": "uno",
+        "category": "foss_reference",
+        "license": "Apache-2.0",
+        "count": 1
+      },
+      {
+        "game": "uno",
+        "category": "foss_reference",
+        "license": "MIT",
+        "count": 13
+      },
+      {
+        "game": "uno",
+        "category": "public_license_unverified",
+        "license": "unknown",
+        "count": 25
+      }
+    ],
+    "version": "1.5.0",
+    "foss_only": {
+      "sources": 19,
+      "reference_repositories": 14,
+      "unique_artifacts": 1126,
+      "unique_weight_artifacts": 24,
+      "unique_weight_payload_fingerprints": 24,
+      "breakdown": [
+        {
+          "game": "bluff",
+          "category": "foss_reference",
+          "license": "MIT",
+          "count": 5
+        },
+        {
+          "game": "uno",
+          "category": "foss_reference",
+          "license": "Apache-2.0",
+          "count": 1
+        },
+        {
+          "game": "uno",
+          "category": "foss_reference",
+          "license": "MIT",
+          "count": 13
+        }
+      ]
+    },
+    "llm_references": {
+      "unique_artifacts": 186,
+      "full_tensor_artifacts": 8,
+      "sampled_tensor_artifacts": 178,
+      "exact_only_artifacts": 0,
+      "scope": "Public LLM references are compared alongside the selected game. Sampled prefix evidence is distinct from full tensor equality."
+    },
+    "legacy_uno_bluff_snapshot": {
+      "sources": 51,
+      "reference_repositories": 46,
+      "unique_artifacts": 5654,
+      "unique_weight_artifacts": 391,
+      "unique_weight_payload_fingerprints": 391,
+      "breakdown": [
+        {
+          "game": "bluff",
+          "category": "foss_reference",
+          "license": "MIT",
+          "count": 5
+        },
+        {
+          "game": "bluff",
+          "category": "public_license_unverified",
+          "license": "unknown",
+          "count": 7
+        },
+        {
+          "game": "uno",
+          "category": "foss_reference",
+          "license": "Apache-2.0",
+          "count": 1
+        },
+        {
+          "game": "uno",
+          "category": "foss_reference",
+          "license": "MIT",
+          "count": 13
+        },
+        {
+          "game": "uno",
+          "category": "public_license_unverified",
+          "license": "unknown",
+          "count": 25
+        }
+      ],
+      "foss_only": {
+        "sources": 19,
+        "reference_repositories": 14,
+        "unique_artifacts": 1126,
+        "unique_weight_artifacts": 24,
+        "unique_weight_payload_fingerprints": 24,
+        "breakdown": [
+          {
+            "game": "bluff",
+            "category": "foss_reference",
+            "license": "MIT",
+            "count": 5
+          },
+          {
+            "game": "uno",
+            "category": "foss_reference",
+            "license": "Apache-2.0",
+            "count": 1
+          },
+          {
+            "game": "uno",
+            "category": "foss_reference",
+            "license": "MIT",
+            "count": 13
+          }
+        ]
+      },
+      "catalog_checkpoint_paths": 392,
+      "catalog_ml_source_paths": 239,
+      "foss_checkpoint_paths": 24,
+      "excluded_sources": 37,
+      "inspection_warnings": 809
+    }
+  },
+  "reference_sha256": "2390a9afe19ebe31842ffbf80140b3880dc92837ae313c8521449417004259d5"
+}

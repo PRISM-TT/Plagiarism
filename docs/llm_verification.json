@@ -1,0 +1,154 @@
+{
+  "version": "1.5.0",
+  "status": "passed",
+  "cases": [
+    {
+      "case": "unchanged_public_adapter",
+      "status": "review_required",
+      "expected_method": "exact_bytes",
+      "methods": [
+        "exact_bytes",
+        "same_tensor_values",
+        "sampled_llm_tensor_overlap",
+        "sampled_lora_rank_overlap",
+        "shared_tensor"
+      ],
+      "elapsed_seconds": 0.058747,
+      "input": "historical-local-fixtures/work/llm_validation/copied_adapter.safetensors"
+    },
+    {
+      "case": "changed_names_order_metadata",
+      "status": "review_required",
+      "expected_method": "same_tensor_values",
+      "methods": [
+        "same_tensor_values",
+        "sampled_llm_tensor_overlap",
+        "sampled_lora_rank_overlap",
+        "shared_tensor"
+      ],
+      "elapsed_seconds": 0.04924,
+      "input": "historical-local-fixtures/work/llm_validation/metadata_and_names_changed.safetensors"
+    },
+    {
+      "case": "rank32_trimmed_to31",
+      "status": "review_required",
+      "expected_method": "sampled_lora_rank_overlap",
+      "methods": [
+        "sampled_lora_rank_overlap"
+      ],
+      "elapsed_seconds": 0.048698,
+      "input": "historical-local-fixtures/work/llm_validation/trimmed_rank31.safetensors"
+    },
+    {
+      "case": "fresh_same_framework",
+      "status": "no_match_in_index",
+      "expected_method": null,
+      "methods": [],
+      "elapsed_seconds": 0.048332,
+      "input": "historical-local-fixtures/work/llm_validation/fresh"
+    },
+    {
+      "case": "changed_code_copied_weights",
+      "status": "review_required",
+      "expected_method": "exact_bytes",
+      "methods": [
+        "exact_bytes",
+        "same_tensor_values",
+        "sampled_llm_tensor_overlap",
+        "sampled_lora_rank_overlap",
+        "shared_tensor"
+      ],
+      "elapsed_seconds": 0.051045,
+      "input": "historical-local-fixtures/work/llm_validation/changed_code"
+    },
+    {
+      "case": "saved_docker_image_copy",
+      "status": "review_required",
+      "expected_method": "exact_bytes",
+      "methods": [
+        "exact_bytes",
+        "same_tensor_values",
+        "sampled_llm_tensor_overlap",
+        "sampled_lora_rank_overlap",
+        "shared_tensor"
+      ],
+      "elapsed_seconds": 0.069661,
+      "input": "historical-local-fixtures/work/llm_validation/copied_image.tar"
+    },
+    {
+      "case": "real_BF16_repacking",
+      "status": "review_required",
+      "expected_method": "same_tensor_values",
+      "methods": [
+        "same_tensor_values",
+        "sampled_llm_tensor_overlap",
+        "sampled_lora_rank_overlap",
+        "shared_tensor"
+      ],
+      "elapsed_seconds": 0.118834,
+      "input": "historical-local-fixtures/work/llm_validation/repacked_real_bf16.safetensors"
+    }
+  ],
+  "llm_coverage": {
+    "unique_artifacts": 186,
+    "full_tensor_artifacts": 8,
+    "sampled_tensor_artifacts": 178,
+    "exact_only_artifacts": 0,
+    "scope": "Public LLM references are compared alongside the selected game. Sampled prefix evidence is distinct from full tensor equality."
+  },
+  "database": {
+    "sources": 237,
+    "reference_repositories": 232,
+    "unique_artifacts": 5840,
+    "unique_weight_artifacts": 577,
+    "unique_weight_payload_fingerprints": 576,
+    "breakdown": [
+      {
+        "game": "bluff",
+        "category": "foss_reference",
+        "license": "MIT",
+        "count": 5
+      },
+      {
+        "game": "bluff",
+        "category": "public_license_unverified",
+        "license": "unknown",
+        "count": 7
+      },
+      {
+        "game": "llm",
+        "category": "public_llm_reference",
+        "license": "unknown",
+        "count": 186
+      },
+      {
+        "game": "uno",
+        "category": "foss_reference",
+        "license": "Apache-2.0",
+        "count": 1
+      },
+      {
+        "game": "uno",
+        "category": "foss_reference",
+        "license": "MIT",
+        "count": 13
+      },
+      {
+        "game": "uno",
+        "category": "public_license_unverified",
+        "license": "unknown",
+        "count": 25
+      }
+    ]
+  },
+  "independent_full_hash_sources": [
+    "JulianAbeleda/nemotron-3-nano-4b-arkey",
+    "alexneakameni/Qwen3-4B-Instruct-2507-chess-grpo"
+  ],
+  "synthetic_control": "Fresh same-framework case uses independently generated fixture tensors, not a trained/benchmarked chess agent",
+  "gameplay_executed": false,
+  "limitations": [
+    "Sampled evidence is not complete weight equality",
+    "No gateway loading, playing-strength or multi-gigabyte approved-base runtime benchmark claimed"
+  ]
+}

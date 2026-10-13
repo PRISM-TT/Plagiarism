@@ -1,0 +1,217 @@
+{
+  "tested_at": "2026-10-12",
+  "version": "1.4.2",
+  "python": "3.11.7",
+  "functional_tests": 146,
+  "cached_rebuild": {
+    "sources_completed": 51,
+    "seconds": 10.6294,
+    "logical_rows_equal": true,
+    "table_rows": {
+      "sources": 51,
+      "artifacts": 5654,
+      "origins": 8212,
+      "features": 90493
+    }
+  },
+  "cases": [
+    {
+      "case": "Docker-save fixture with real uno .pt checkpoint",
+      "bytes": 9666560,
+      "median_seconds": 0.133286,
+      "status": "review_required"
+    },
+    {
+      "case": "Docker-save fixture with real bluff .msgpack checkpoint",
+      "bytes": 430080,
+      "median_seconds": 0.013497,
+      "status": "review_required"
+    },
+    {
+      "case": "Real Bluff MessagePack renamed/repacked",
+      "bytes": 410090,
+      "seconds": 0.015981,
+      "status": "review_required",
+      "method": "same_tensor_values"
+    },
+    {
+      "case": "OCI fixture with real Bluff checkpoint",
+      "bytes": 430080,
+      "seconds": 0.019385,
+      "status": "review_required"
+    },
+    {
+      "case": "untouched uno SDK ZIP",
+      "status": "inconclusive",
+      "starter_sources_exempt": 37,
+      "seconds": 0.086848
+    },
+    {
+      "case": "untouched bluff SDK ZIP",
+      "status": "inconclusive",
+      "starter_sources_exempt": 27,
+      "seconds": 0.054648
+    },
+    {
+      "case": "Real uno pickle_final.csv reserialized",
+      "bytes": 7987432,
+      "seconds": 0.063555,
+      "status": "review_required",
+      "method": "same_tensor_values"
+    },
+    {
+      "case": "Real bluff internal/neural/model.json reserialized",
+      "bytes": 47148,
+      "seconds": 0.015939,
+      "status": "review_required",
+      "method": "same_tensor_values"
+    },
+    {
+      "case": "Real Bluff JSON policy small weight perturbation",
+      "bytes": 31669,
+      "seconds": 0.014985,
+      "status": "review_required",
+      "method": "sampled_weight_similarity"
+    },
+    {
+      "case": "Real bluff internal/nn/model.json reserialized",
+      "bytes": 156195,
+      "seconds": 0.016747,
+      "status": "review_required",
+      "method": "same_tensor_values"
+    },
+    {
+      "case": "Prominent dsbarik UNO checkpoint in saved-image fixture, renamed",
+      "bytes": 174080,
+      "seconds": 0.019949,
+      "status": "review_required",
+      "method": "exact_bytes"
+    }
+  ],
+  "coverage": {
+    "sources": 49,
+    "reference_repositories": 44,
+    "unique_artifacts": 5652,
+    "unique_weight_artifacts": 389,
+    "unique_weight_payload_fingerprints": 389,
+    "breakdown": [
+      {
+        "game": "bluff",
+        "category": "foss_reference",
+        "license": "MIT",
+        "count": 5
+      },
+      {
+        "game": "bluff",
+        "category": "public_license_unverified",
+        "license": "unknown",
+        "count": 6
+      },
+      {
+        "game": "uno",
+        "category": "foss_reference",
+        "license": "Apache-2.0",
+        "count": 1
+      },
+      {
+        "game": "uno",
+        "category": "foss_reference",
+        "license": "MIT",
+        "count": 12
+      },
+      {
+        "game": "uno",
+        "category": "public_license_unverified",
+        "license": "unknown",
+        "count": 25
+      }
+    ],
+    "foss_only": {
+      "sources": 18,
+      "reference_repositories": 13,
+      "unique_artifacts": 1125,
+      "unique_weight_artifacts": 23,
+      "unique_weight_payload_fingerprints": 23,
+      "breakdown": [
+        {
+          "game": "bluff",
+          "category": "foss_reference",
+          "license": "MIT",
+          "count": 5
+        },
+        {
+          "game": "uno",
+          "category": "foss_reference",
+          "license": "Apache-2.0",
+          "count": 1
+        },
+        {
+          "game": "uno",
+          "category": "foss_reference",
+          "license": "MIT",
+          "count": 12
+        }
+      ]
+    },
+    "catalog_checkpoint_paths": 390,
+    "catalog_ml_source_paths": 239,
+    "foss_checkpoint_paths": 23,
+    "excluded_sources": 33,
+    "inspection_warnings": 809
+  },
+  "limitations": [
+    "Container archives were constructed to the Docker-save/OCI formats using real indexed checkpoint bytes. Docker daemon is unavailable on this host; no live docker save/build end-to-end test was performed.",
+    "Five-check medians use a warm process; startup, network and other hosts differ.",
+    "Inspection covers selected final image roots, not arbitrary hidden policy files elsewhere unless --image-root / is used."
+  ],
+  "prominent_asset_checks": [
+    {
+      "source": "github:dsbarik/UNO-RL-Project-",
+      "selected_assets_verified": 6,
+      "result": "all fingerprint origins present"
+    },
+    {
+      "source": "github:UncleYuhan/rlcard",
+      "selected_assets_verified": 3,
+      "result": "all fingerprint origins present"
+    },
+    {
+      "source": "github:SamarthSrinivasa/RLCard",
+      "selected_assets_verified": 3,
+      "result": "all fingerprint origins present"
+    },
+    {
+      "source": "github:SK052701/original_rlcard",
+      "selected_assets_verified": 3,
+      "result": "all fingerprint origins present"
+    },
+    {
+      "source": "github:q275212/rlcard-1",
+      "selected_assets_verified": 6,
+      "result": "all fingerprint origins present"
+    },
+    {
+      "source": "github:datamllab/rlcard",
+      "selected_assets_verified": 3,
+      "result": "all fingerprint origins present"
+    }
+  ],
+  "functional_suite": {
+    "passed": 146,
+    "seconds": 4.678
+  },
+  "previous_tested_at": "2026-10-08",
+  "real_participant_validation": {
+    "report": "dubito_validation.json",
+    "status": "review_required",
+    "exact_public_source_matches": 6,
+    "wall_seconds": 2.1963
+  },
+  "cases_from_previous_release": "Other benchmark cases were measured on 8 October 2026; current real-image timing is in dubito_validation.json.",
+  "previous_version": "1.4.1",
+  "uno_submission_format_validation": "uno_submission_format_validation.json",
+  "default_comparison_mode": "weights_only",
+  "focused_validation": "weights_only_validation.json",
+  "bluff_candidate_review": "../chroma_guard/data/bluff_candidate_review.json",
+  "uno_candidate_review": "../chroma_guard/data/uno_candidate_review.json"
+}

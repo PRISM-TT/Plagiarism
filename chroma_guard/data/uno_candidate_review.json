@@ -1,0 +1,243 @@
+{
+  "audited_at": "2026-10-12",
+  "version": "1.4.2",
+  "membership_before": {
+    "dav0dea/uno-bot": {
+      "catalog_sources": 1,
+      "db_sources": 1,
+      "indexed_checkpoints": [
+        [
+          "a6e80f59dd8736f018542ed3b47c00eed98b9e00",
+          "example_model.h5",
+          "3d8bd07fa9140a3bedb2f5a8b64bec4c017dccfed9a55994333280e25f2f615f"
+        ]
+      ]
+    },
+    "dsbarik/UNO-RL-Project-": {
+      "catalog_sources": 1,
+      "db_sources": 1,
+      "indexed_checkpoints": [
+        [
+          "15932ff7ef03a3e9a628d44b0cf2f76698519967",
+          "uno_agent.pth",
+          "4529e54dc633143cdcec3b3c40dd93ad1c9449834d3137e38f9738794f08f9bb"
+        ]
+      ]
+    },
+    "alexcoder04/uno-player-final": {
+      "catalog_sources": 0,
+      "db_sources": 0,
+      "indexed_checkpoints": []
+    },
+    "CaffineDuck67/uno-ai-research": {
+      "catalog_sources": 0,
+      "db_sources": 0,
+      "indexed_checkpoints": []
+    }
+  },
+  "added_checkpoint": {
+    "path": "results/learned_weights.json",
+    "sha256": "8ae98b9227fe3811e0aa9094aa29cdf32a3ca9d64be8493623a1070f753b832e",
+    "size": 521,
+    "role": "checkpoint"
+  },
+  "database_after": {
+    "sources": 51,
+    "reference_repositories": 46,
+    "unique_artifacts": 5654,
+    "unique_weight_artifacts": 391,
+    "unique_weight_payload_fingerprints": 391,
+    "breakdown": [
+      {
+        "game": "bluff",
+        "category": "foss_reference",
+        "license": "MIT",
+        "count": 5
+      },
+      {
+        "game": "bluff",
+        "category": "public_license_unverified",
+        "license": "unknown",
+        "count": 7
+      },
+      {
+        "game": "uno",
+        "category": "foss_reference",
+        "license": "Apache-2.0",
+        "count": 1
+      },
+      {
+        "game": "uno",
+        "category": "foss_reference",
+        "license": "MIT",
+        "count": 13
+      },
+      {
+        "game": "uno",
+        "category": "public_license_unverified",
+        "license": "unknown",
+        "count": 25
+      }
+    ],
+    "foss_only": {
+      "sources": 19,
+      "reference_repositories": 14,
+      "unique_artifacts": 1126,
+      "unique_weight_artifacts": 24,
+      "unique_weight_payload_fingerprints": 24,
+      "breakdown": [
+        {
+          "game": "bluff",
+          "category": "foss_reference",
+          "license": "MIT",
+          "count": 5
+        },
+        {
+          "game": "uno",
+          "category": "foss_reference",
+          "license": "Apache-2.0",
+          "count": 1
+        },
+        {
+          "game": "uno",
+          "category": "foss_reference",
+          "license": "MIT",
+          "count": 13
+        }
+      ]
+    },
+    "catalog_checkpoint_paths": 392,
+    "catalog_ml_source_paths": 239,
+    "foss_checkpoint_paths": 24,
+    "excluded_sources": 37,
+    "inspection_warnings": 809
+  },
+  "validated_cases": [
+    {
+      "file": "dav0dea_example_model.h5",
+      "source_id": "github:dav0dea/uno-bot",
+      "status": "review_required",
+      "methods": [
+        "exact_bytes"
+      ],
+      "seconds": 0.013861,
+      "bytes": 96376
+    },
+    {
+      "file": "dav0dea_repacked.bin",
+      "source_id": "github:dav0dea/uno-bot",
+      "status": "review_required",
+      "methods": [
+        "same_tensor_values",
+        "shared_tensor"
+      ],
+      "seconds": 0.011029,
+      "bytes": 84956
+    },
+    {
+      "file": "dsbarik_uno_agent.pth",
+      "source_id": "github:dsbarik/UNO-RL-Project-",
+      "status": "review_required",
+      "methods": [
+        "exact_bytes"
+      ],
+      "seconds": 0.013855,
+      "bytes": 158957
+    },
+    {
+      "file": "dsbarik_repacked.bin",
+      "source_id": "github:dsbarik/UNO-RL-Project-",
+      "status": "review_required",
+      "methods": [
+        "exact_bytes",
+        "same_pytorch_storage",
+        "shared_storage"
+      ],
+      "seconds": 0.01434,
+      "bytes": 147476
+    },
+    {
+      "file": "learned_weights.json",
+      "source_id": "github:CaffineDuck67/uno-ai-research",
+      "status": "review_required",
+      "methods": [
+        "exact_bytes"
+      ],
+      "seconds": 0.009773,
+      "bytes": 521
+    },
+    {
+      "file": "renamed_linear.bin",
+      "source_id": "github:CaffineDuck67/uno-ai-research",
+      "status": "review_required",
+      "methods": [
+        "same_tensor_values"
+      ],
+      "seconds": 0.009225,
+      "bytes": 467
+    },
+    {
+      "file": "linear_export.npy",
+      "source_id": "github:CaffineDuck67/uno-ai-research",
+      "status": "review_required",
+      "methods": [
+        "same_tensor_values"
+      ],
+      "seconds": 0.009076,
+      "bytes": 208
+    },
+    {
+      "file": "copied_linear_image.tar",
+      "source_id": "github:CaffineDuck67/uno-ai-research",
+      "status": "review_required",
+      "methods": [
+        "exact_bytes"
+      ],
+      "seconds": 0.014982,
+      "bytes": 20480
+    },
+    {
+      "file": "changed_linear.json",
+      "source_id": "github:CaffineDuck67/uno-ai-research",
+      "status": "no_match_in_index",
+      "methods": [],
+      "seconds": 0.007892,
+      "bytes": 413
+    }
+  ],
+  "source_reviews": [
+    {
+      "repository": "dav0dea/uno-bot",
+      "revision": "a6e80f59dd8736f018542ed3b47c00eed98b9e00",
+      "archive_sha256": "512f0fdce77be18b186b7b8d7eeb4b78e6fccfc07e9498ed93354875166f0a00",
+      "file_count": 9,
+      "release_count": 0,
+      "in_gameplay_weight_db_after": true
+    },
+    {
+      "repository": "dsbarik/UNO-RL-Project-",
+      "revision": "15932ff7ef03a3e9a628d44b0cf2f76698519967",
+      "archive_sha256": "20548f2f362346a5872fe8a3c56d7f3139806cb611fb1a637ec5f48e77ab0248",
+      "file_count": 14,
+      "release_count": 0,
+      "in_gameplay_weight_db_after": true
+    },
+    {
+      "repository": "alexcoder04/uno-player-final",
+      "revision": "1c80183984ded004966fe34d728c562457f78fca",
+      "archive_sha256": "0e345b51de4377607ec20bc5af5a651810bab0ccff13d2833b763316f1a0e344",
+      "file_count": 26,
+      "release_count": 0,
+      "in_gameplay_weight_db_after": false
+    },
+    {
+      "repository": "CaffineDuck67/uno-ai-research",
+      "revision": "a27b92013214e8864f76ba6a460392cfdf9db03a",
+      "archive_sha256": "f3a0e753c984ebd2bdc72c919e029f3723cdc3ba5fb6aa2d3c4dd9b453cdbf3b",
+      "file_count": 25,
+      "release_count": 0,
+      "in_gameplay_weight_db_after": true
+    }
+  ],
+  "scope": "Published UNO gameplay weights only. Camera card-recognition classifiers and experiment outcome CSV/PNG files are outside this scope."
+}

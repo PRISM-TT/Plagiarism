@@ -1,0 +1,156 @@
+{
+  "version": "1.4.2",
+  "installed_wheel_stats": "passed",
+  "installed_wheel_real_saved_image_checks": [
+    {
+      "game": "uno",
+      "status": "review_required",
+      "saved_image": "passed"
+    },
+    {
+      "game": "bluff",
+      "status": "review_required",
+      "saved_image": "passed"
+    },
+    {
+      "game": "uno",
+      "numeric_policy": "real_uno_qtable.npy",
+      "status": "review_required",
+      "installed_comparison": "passed"
+    },
+    {
+      "game": "bluff",
+      "numeric_policy": "repacked_neural.json",
+      "status": "review_required",
+      "installed_comparison": "passed"
+    },
+    {
+      "game": "bluff",
+      "numeric_policy": "repacked_nn.json",
+      "status": "review_required",
+      "installed_comparison": "passed"
+    },
+    {
+      "game": "uno",
+      "status": "review_required",
+      "prominent_public_unlicensed_checkpoint": "passed"
+    },
+    {
+      "game": "bluff",
+      "dubito_source_only": "inconclusive_for_weights_without_source_flag",
+      "status": "inconclusive"
+    },
+    {
+      "game": "uno",
+      "updated_source_format": "uno_checkout.zip",
+      "status": "no_match_in_index",
+      "installed_comparison": "passed"
+    },
+    {
+      "game": "uno",
+      "updated_source_format": "uno_checkout.tar.gz",
+      "status": "no_match_in_index",
+      "installed_comparison": "passed"
+    },
+    {
+      "game": "uno",
+      "focused_model_case": "01_from_scratch",
+      "status": "no_match_in_index"
+    },
+    {
+      "game": "uno",
+      "focused_model_case": "02_github_code",
+      "status": "no_match_in_index"
+    },
+    {
+      "game": "uno",
+      "focused_model_case": "03_framework_only",
+      "status": "no_match_in_index"
+    },
+    {
+      "game": "uno",
+      "retained_weights_changed_code": "detected",
+      "status": "review_required"
+    },
+    {
+      "game": "bluff",
+      "lfvarela_checkpoint_case": "neural_network_model",
+      "status": "review_required"
+    },
+    {
+      "game": "bluff",
+      "lfvarela_checkpoint_case": "renamed.bin",
+      "status": "review_required"
+    },
+    {
+      "game": "bluff",
+      "lfvarela_checkpoint_case": "policy_only.npz",
+      "status": "review_required"
+    },
+    {
+      "game": "bluff",
+      "lfvarela_checkpoint_case": "fresh_policy.npz",
+      "status": "no_match_in_index"
+    },
+    {
+      "game": "uno",
+      "public_checkpoint_case": "dav0dea_example_model.h5",
+      "status": "review_required"
+    },
+    {
+      "game": "uno",
+      "public_checkpoint_case": "dav0dea_repacked.bin",
+      "status": "review_required"
+    },
+    {
+      "game": "uno",
+      "public_checkpoint_case": "dsbarik_uno_agent.pth",
+      "status": "review_required"
+    },
+    {
+      "game": "uno",
+      "public_checkpoint_case": "dsbarik_repacked.bin",
+      "status": "review_required"
+    },
+    {
+      "game": "uno",
+      "public_checkpoint_case": "learned_weights.json",
+      "status": "review_required"
+    },
+    {
+      "game": "uno",
+      "public_checkpoint_case": "renamed_linear.bin",
+      "status": "review_required"
+    },
+    {
+      "game": "uno",
+      "public_checkpoint_case": "linear_export.npy",
+      "status": "review_required"
+    },
+    {
+      "game": "uno",
+      "public_checkpoint_case": "copied_linear_image.tar",
+      "status": "review_required"
+    },
+    {
+      "game": "uno",
+      "public_checkpoint_case": "changed_linear.json",
+      "status": "no_match_in_index"
+    }
+  ],
+  "installed_wheel_cross_team_saved_image_index": "passed",
+  "portable_zip_integrity": "passed",
+  "file_hashes_verified": 42,
+  "artifacts": [
+    {
+      "file": "chroma_guard_bundle.zip",
+      "bytes": 6902807,
+      "sha256": "9c05683e29a94471a7d362c73c8443716d95a7f2a2785b14fb7f653eddc8bbb4"
+    },
+    {
+      "file": "chroma_guard-1.4.2-py3-none-any.whl",
+      "bytes": 6852821,
+      "sha256": "6ba671c2e20e6828fdea7b829de1ae786bf8e01a53d226d906657d99c54861f5"
+    }
+  ]
+}

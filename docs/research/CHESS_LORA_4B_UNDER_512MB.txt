@@ -1,0 +1,125 @@
+CHESS LORA ADAPTERS FOR 4B BASE MODELS, UNDER 512 MB
+Verified: 12 October 2026
+
+Adapter weight bytes < 512,000,000; MB means decimal megabytes. Base weights excluded. All selected adapter+config pairs also satisfy this limit.
+
+Ten public repositories; ten different host-reported weight hashes. Two are chess-labelled without model cards. Existing weights/header/config verified; gameplay strength and runtime compatibility were not tested. Base models must be obtained separately.
+
+1. 4everStudent/Qwen3-4B-GRPO-chess-puzzle
+   Repository: https://huggingface.co/4everStudent/Qwen3-4B-GRPO-chess-puzzle
+   Base: Qwen/Qwen3-4B
+   Adapter size: 11,815,504 bytes = 11.816 MB = 11.268 MiB
+   Format: PEFT; adapter rank: 8
+   Purpose: Chess-puzzle model; GRPO-trained according to its card.
+   Pinned revision: a32fdd19e91bb33eee9a51fa328129890bf095b3
+   Config: https://huggingface.co/4everStudent/Qwen3-4B-GRPO-chess-puzzle/blob/a32fdd19e91bb33eee9a51fa328129890bf095b3/adapter_config.json
+   Weight download: https://huggingface.co/4everStudent/Qwen3-4B-GRPO-chess-puzzle/resolve/a32fdd19e91bb33eee9a51fa328129890bf095b3/adapter_model.safetensors
+   SHA-256 (host reported): 62c566cf4641c4501aaf96b4fd434c817fa4e00324099750a9bf81816085f631
+
+2. jasmehar/qwen-chess-gm-lora
+   Repository: https://huggingface.co/jasmehar/qwen-chess-gm-lora
+   Base: Qwen/Qwen3-4B-Instruct-2507
+   Adapter size: 11,815,504 bytes = 11.816 MB = 11.268 MiB
+   Format: PEFT; adapter rank: 8
+   Purpose: Chess-labelled public LoRA; no model card or independently verified chess-training details.
+   Pinned revision: 9e351d505712af2959960eaa4b6147eb7cce8173
+   Config: https://huggingface.co/jasmehar/qwen-chess-gm-lora/blob/9e351d505712af2959960eaa4b6147eb7cce8173/adapter_config.json
+   Weight download: https://huggingface.co/jasmehar/qwen-chess-gm-lora/resolve/9e351d505712af2959960eaa4b6147eb7cce8173/adapter_model.safetensors
+   SHA-256 (host reported): 060f5e4da9b4146790bee792cc9088c4820c58a2c7224bef8943bb97dee38bb2
+
+3. jasmehar/qwen-chess-lora
+   Repository: https://huggingface.co/jasmehar/qwen-chess-lora
+   Base: Qwen/Qwen3-4B-Instruct-2507
+   Adapter size: 11,815,504 bytes = 11.816 MB = 11.268 MiB
+   Format: PEFT; adapter rank: 8
+   Purpose: Chess-labelled public LoRA; no model card or independently verified chess-training details.
+   Pinned revision: e971aee48a11877061033416391d31ebd2c90f64
+   Config: https://huggingface.co/jasmehar/qwen-chess-lora/blob/e971aee48a11877061033416391d31ebd2c90f64/adapter_config.json
+   Weight download: https://huggingface.co/jasmehar/qwen-chess-lora/resolve/e971aee48a11877061033416391d31ebd2c90f64/adapter_model.safetensors
+   SHA-256 (host reported): 874bf57782ecdf159a12ccbfe2da66b55283b28150e0e2646c5300cc6223f8aa
+
+4. alexneakameni/Qwen3-4B-Instruct-2507-chess-grpo
+   Repository: https://huggingface.co/alexneakameni/Qwen3-4B-Instruct-2507-chess-grpo
+   Base: unsloth/Qwen3-4B-Instruct-2507
+   Adapter size: 11,815,792 bytes = 11.816 MB = 11.268 MiB
+   Format: PEFT; adapter rank: 16
+   Purpose: Chess move/puzzle reasoning; GRPO-trained according to its card.
+   Pinned revision: f5be9e91496e697c9b4968cf696f96ff82a96af0
+   Config: https://huggingface.co/alexneakameni/Qwen3-4B-Instruct-2507-chess-grpo/blob/f5be9e91496e697c9b4968cf696f96ff82a96af0/adapter_config.json
+   Weight download: https://huggingface.co/alexneakameni/Qwen3-4B-Instruct-2507-chess-grpo/resolve/f5be9e91496e697c9b4968cf696f96ff82a96af0/adapter_model.safetensors
+   SHA-256 (host reported): f8d254a2961e4a17a02674a28d3b9b9809a12ec2500cedba98ff6544502e9c57
+
+5. felixmanojh/Qwen3-4B-Lichess-Chess-Puzzle-Tutor
+   Repository: https://huggingface.co/felixmanojh/Qwen3-4B-Lichess-Chess-Puzzle-Tutor
+   Base: mlx-community/Qwen3-4B-Instruct-2507-4bit
+   Adapter size: 29,384,266 bytes = 29.384 MB = 28.023 MiB
+   Format: MLX; adapter rank: 8
+   Purpose: Explains Lichess puzzles given positions/solutions. Published weights are native MLX adapters, not a conventional PEFT export.
+   Pinned revision: 1633ac28df489e51bf9d3cce63cf3969a1b72f84
+   Config: https://huggingface.co/felixmanojh/Qwen3-4B-Lichess-Chess-Puzzle-Tutor/blob/1633ac28df489e51bf9d3cce63cf3969a1b72f84/adapter_config.json
+   Weight download: https://huggingface.co/felixmanojh/Qwen3-4B-Lichess-Chess-Puzzle-Tutor/resolve/1633ac28df489e51bf9d3cce63cf3969a1b72f84/adapters.safetensors
+   SHA-256 (host reported): 05b1f3448e0271c96b0ef895cf4e249a500b65344c8daf859b4c586cda5a5623
+
+6. praxis-chess/praxis-chess-reasoner-qwen3.5-4b-lora
+   Repository: https://huggingface.co/praxis-chess/praxis-chess-reasoner-qwen3.5-4b-lora
+   Base: Qwen/Qwen3.5-4B
+   Adapter size: 129,927,008 bytes = 129.927 MB = 123.908 MiB
+   Format: PEFT; adapter rank: 16
+   Purpose: Explains move mistakes using supplied engine evidence graphs. Explanation model, not an independent move-finding engine.
+   Pinned revision: 243c2258ce88838eae4a6d6f61b3dc3d8a78ba8f
+   Config: https://huggingface.co/praxis-chess/praxis-chess-reasoner-qwen3.5-4b-lora/blob/243c2258ce88838eae4a6d6f61b3dc3d8a78ba8f/adapter_config.json
+   Weight download: https://huggingface.co/praxis-chess/praxis-chess-reasoner-qwen3.5-4b-lora/resolve/243c2258ce88838eae4a6d6f61b3dc3d8a78ba8f/adapter_model.safetensors
+   SHA-256 (host reported): 86c2924a10b434d6773bd61fc6d556134c677ea077c328e735677542a5c10802
+
+7. pilipolio/chess-puzzle-sft-qwen3-4b
+   Repository: https://huggingface.co/pilipolio/chess-puzzle-sft-qwen3-4b
+   Base: Qwen/Qwen3-4B-Instruct-2507
+   Adapter size: 264,308,896 bytes = 264.309 MB = 252.065 MiB
+   Format: PEFT; adapter rank: 32
+   Purpose: Chess-puzzle SFT adapter; card links a chess-puzzle training run.
+   Pinned revision: 84d75d399a1089e818aadbb6d334f9a801739219
+   Config: https://huggingface.co/pilipolio/chess-puzzle-sft-qwen3-4b/blob/84d75d399a1089e818aadbb6d334f9a801739219/adapter_config.json
+   Weight download: https://huggingface.co/pilipolio/chess-puzzle-sft-qwen3-4b/resolve/84d75d399a1089e818aadbb6d334f9a801739219/adapter_model.safetensors
+   SHA-256 (host reported): 8a88ab153e1e8cdf33b53ee7a420c41a53bb52ff4c287233961ff66447573a88
+
+8. pilipolio/chess-reasoning-grpo-chess-reasoning-sft-qwen3-4b
+   Repository: https://huggingface.co/pilipolio/chess-reasoning-grpo-chess-reasoning-sft-qwen3-4b
+   Base: Qwen/Qwen3-4B
+   Adapter size: 264,308,896 bytes = 264.309 MB = 252.065 MiB
+   Format: PEFT; adapter rank: 32
+   Purpose: GRPO-trained chess-reasoning variant following SFT; card links a training run.
+   Pinned revision: 9029bf77048983f51fe632b5bd438ca28007a859
+   Config: https://huggingface.co/pilipolio/chess-reasoning-grpo-chess-reasoning-sft-qwen3-4b/blob/9029bf77048983f51fe632b5bd438ca28007a859/adapter_config.json
+   Weight download: https://huggingface.co/pilipolio/chess-reasoning-grpo-chess-reasoning-sft-qwen3-4b/resolve/9029bf77048983f51fe632b5bd438ca28007a859/adapter_model.safetensors
+   SHA-256 (host reported): 5aa32e1b807bbc14775f1975588c491a2c2a39901cc04981abf6020add88baa5
+
+9. pilipolio/chess-reasoning-sft-qwen3-4b
+   Repository: https://huggingface.co/pilipolio/chess-reasoning-sft-qwen3-4b
+   Base: Qwen/Qwen3-4B
+   Adapter size: 264,308,896 bytes = 264.309 MB = 252.065 MiB
+   Format: PEFT; adapter rank: 32
+   Purpose: SFT chess-reasoning adapter; card links a training run.
+   Pinned revision: ea0d8f9a9538fb12a903753b9dfcf0cbf5e7e746
+   Config: https://huggingface.co/pilipolio/chess-reasoning-sft-qwen3-4b/blob/ea0d8f9a9538fb12a903753b9dfcf0cbf5e7e746/adapter_config.json
+   Weight download: https://huggingface.co/pilipolio/chess-reasoning-sft-qwen3-4b/resolve/ea0d8f9a9538fb12a903753b9dfcf0cbf5e7e746/adapter_model.safetensors
+   SHA-256 (host reported): a25c4ba0dccc569d64c9cacc30c0e01401d9992d2eefc083c0d8275d4934aefd
+
+10. pilipolio/chess-reasoning-sft-qwen3-4b-v2
+   Repository: https://huggingface.co/pilipolio/chess-reasoning-sft-qwen3-4b-v2
+   Base: Qwen/Qwen3-4B
+   Adapter size: 264,308,896 bytes = 264.309 MB = 252.065 MiB
+   Format: PEFT; adapter rank: 32
+   Purpose: Second SFT chess-reasoning variant; card links a training run.
+   Pinned revision: 321da1fbfac46e26ada59a26db779c86b15406b1
+   Config: https://huggingface.co/pilipolio/chess-reasoning-sft-qwen3-4b-v2/blob/321da1fbfac46e26ada59a26db779c86b15406b1/adapter_config.json
+   Weight download: https://huggingface.co/pilipolio/chess-reasoning-sft-qwen3-4b-v2/resolve/321da1fbfac46e26ada59a26db779c86b15406b1/adapter_model.safetensors
+   SHA-256 (host reported): 7b04ea551d95da15538085e5030b875e3aeacbfeaf90b7b31b4a65beb6dc0f18
+
+SIZE BOUNDARY
+The list uses 512 MB = 512,000,000 bytes. If your limit means 512 MiB = 536,870,912 bytes, two more weight files fit that larger limit:
+- nuriyev/chess-reasoner-lora: 528.550 MB / 504.065 MiB; manually gated, requiring access approval.
+- theswerd/chess-1: 524.715 MB / 500.407 MiB; Gemma-3-4B base.
+
+Pinned Hugging Face API file inventories, downloaded adapter configs/model cards, and public HTTP range reads of safetensors headers. Header payload offsets agree with the reported file size and contain LoRA tensors. Full weight checksums are host-reported, not recalculated; full weights/base models were not downloaded or executed.
+
+A discovered list, not an exhaustive internet inventory. Initial name searches were capped at 1,000 results per term; 221 relevant candidates were inspected.
