@@ -95,3 +95,7 @@ The project lives at the repository root. Historical packaging and research meas
 ## 14 October 2026: adversarial audit, version 1.5.1
 
 192 automated tests passed after hardening, including 11 new security regressions. The [audit report](PENTEST.md) records 21 generated adversarial/control cases and five actual public-adapter cases. Seven prior missed-copy cases were closed by review or inconclusive results, and two malformed-input JSON failures were fixed. Six generated representation/sampling evasions remain demonstrated. The report distinguishes numerical equivalence from admission/gameplay, documents residual coverage limits, and links before/after machine-readable evidence. The frozen public database was unchanged by checks.
+
+## 14 October 2026: updated SDK intake, version 1.5.2
+
+202 tests passed in 8.681 seconds, including 10 new SDK/object-path/directory-path and false-positive-control regressions. Fifty independent same-shape generated adapters and a shared-zero-B/fresh-A control produced no matches. This is not a population false-positive estimate. [Updated SDK review](SDK_REVIEW_2026_10_14.md) records immutable read-only source revisions and exact approved-base identity agreement. No SDK code was run or edited.

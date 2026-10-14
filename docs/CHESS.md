@@ -1,6 +1,6 @@
 # Chess — weight-copy detection guide
 
-Version 1.5.1. This service checks model weights. A positive result requires review; no-match does not prove originality.
+Version 1.5.2. This service checks model weights. A positive result requires review; no-match does not prove originality.
 
 [Overall README](../README.md) · [Database repository list](CHESS_REPOSITORIES.md)
 
@@ -26,7 +26,7 @@ Chess weight comparison is available in version 1.5.0. Use `--game chess` for ch
 
 An approved pretrained base is expected to be shared. The checker recognizes the complete-file SHA-256 of the four organizer-provided GGUF snapshots and reports them in `exempt_base_weights`, rather than flagging their normal reuse. Exemption uses bytes, not a filename or a claim in `adapter_config.json`. A renamed exact base is still recognized. Different bytes are not automatically certified as approved. Base-only captures remain inconclusive for trained-adapter copying because there is no meaningful trainable payload to compare.
 
-An adapter's matrices are the relevant submitted trained weights. `adapter_config.json`, its base-model label, the use of PEFT/Unsloth/MLX, and rank 31 by themselves neither prove originality nor trigger a weight-copy finding. Exact hashes detect unchanged public adapters even if every line of surrounding code has changed. Full tensor or sampled methods can detect repacking; retained-factor samples cover the tested leading-factor rank-32-to-31 trimming pattern.
+An adapter's matrices are the relevant submitted trained weights. `adapter_config.json`, its base-model label, the use of PEFT/Unsloth/MLX, and an allowed rank by themselves neither prove originality nor trigger a weight-copy finding. Exact hashes detect unchanged public adapters even if every line of surrounding code has changed. Full tensor or sampled methods can detect repacking; retained-factor samples cover the tested leading-factor rank-32-to-31 trimming pattern.
 
 ### Public references and actual task differences
 
@@ -40,7 +40,7 @@ Qwen3.8 in the allowed list uses Qwen3.5 architecture with different fully train
 
 ### What RULES.md does and does not change
 
-The provided `triad-chess-dev-v1` rules require a frozen approved INT4-served base, optional rank-31 LoRA, harness/Dockerfile/manifest submission, and a final move selected by the approved LLM with matching completed-request evidence. Stockfish can supply offline training labels/rewards; imported engines, forks and copied engine evaluation/search are prohibited during hosted play.
+The provided `triad-chess-dev-v1` rules require a frozen approved INT4-served base, optional rank-1-through-32 LoRA, harness/Dockerfile/manifest submission, and a final move selected by the approved LLM with matching completed-request evidence. Stockfish can supply offline training labels/rewards; imported engines, forks and copied engine evaluation/search are prohibited during hosted play.
 
 The checker collects weight-copy evidence. It does not validate final-move evidence, rank/dtype/tensor-shape admission, harness behavior, engine provenance, clocks or gameplay. The official tensor schema/dtype/byte cap and policy on externally trained adapter reuse are still pending in the supplied development rules. Public rank-16/32 adapters are retained as references because a copied artifact can be inadmissible and still relevant evidence. Editing rank metadata alone does not change stored tensors.
 
@@ -50,7 +50,7 @@ The research cutoff of 512 MB means 512,000,000 bytes; 512 MiB is 536,870,912 by
 
 - A direct model/adapter file is accepted, including a renamed supported tensor file.
 - Directories select `weights/`, `models/`, `checkpoints/`, `adapters/`, `adapter/`, `lora/` and `lora_adapter/`, recognized model-file extensions, and manifest-declared weight paths. Ordinary launcher/source code is not compared by default.
-- Recognized `submission.json` manifests can declare a `models` array of relative file paths. Chess manifests also accept a string `adapter` or `adapter_path`. These conveniences are not a claim that the development rules define a final organizer schema. Missing declared files prevent a clean no-match; unsafe paths are rejected.
+- Recognized `submission.json` manifests can declare `models` as relative file paths or objects containing a string `path`. The current Chess manifest declares an `adapter` directory or null; the checker selects `adapter_model.safetensors` inside it. Legacy `adapter_path` and direct-file conveniences are also understood, but are not the official Chess admission format. Missing declared files prevent a clean no-match; unsafe paths are rejected.
 - Source ZIPs and recognized SDK source TARs scan selected weight members without extracting or executing submitted code. A single wrapper folder is recognized for supported source manifests.
 - Saved Docker/OCI images are inspected as a final filesystem: later layers replace earlier files and whiteouts remove deleted files. Selected roots include a non-root image `WorkingDir`, `/app`, `/models` and `/weights`. `--image-root` overrides them. Image selection uses recognized weight paths/names; do not assume an arbitrary custom path is covered. Use an explicit containing root and inspect `weight_scope`/`docker_context`.
 - Ordinary Git metadata and source files do not become weight evidence. Recognizable models inside `.git` are still compared. Well-formed textual LLM metadata is ignored; unrecognized binary data disguised as metadata remains incomplete evidence. A source-only or metadata-only submission is generally `inconclusive`.
@@ -204,3 +204,7 @@ Default saved-image checks now discover recognizable model-file extensions throu
 `sampled_tensor_similarity_ignoring_names` pairs at least two and at most 128 informative tensor sketches one-to-one using matching shapes/dtypes and the existing per-pair 1% relative-L2 / 0.999-cosine thresholds. It helps with tiny perturbations plus tensor renaming for full references, but does not repair the 178 sampled-only references or establish full equality.
 
 `coverage.originality_established` is always `false`; `coverage.known_evasion_limits` summarizes remaining limitations. `tensor_inspection_complete` means the selected format could be parsed, not that all runtime weights were found or originality established. Handle exit 2/error and exit 20/inconclusive as failed or pending review, and keep organizer-controlled game, database, exclusions, roots and license filters outside participant control.
+
+## Updated SDK contracts (14 October 2026)
+
+The [read-only SDK review](SDK_REVIEW_2026_10_14.md) records exact revisions, current submission forms, anti-evasion recommendations and false-positive handling. UNO/Bluff now document immutable image-digest intake; the inspector checks an organizer-captured local image export. Chess supports ranks 1–32, captures an adapter directory and serves it separately from the harness. Official adapter registry/training-checkpoint compatibility and external-adapter reuse policy remain pending. Algorithms and null adapters must not receive plagiarism accusations merely for lacking weights.

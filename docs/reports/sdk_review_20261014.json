@@ -1,0 +1,73 @@
+{
+  "review_date": "2026-10-14",
+  "repositories": {
+    "unoSDK": {
+      "url": "https://github.com/PRISM-TT/unoSDK",
+      "commit": "c97cdb1dfe0cc6fc1cbcc24bac0f86a391b3d35e",
+      "read_only_clean": true,
+      "evidence_files": {
+        "README.md": "ed0dbecae24b3639d96ccd84a85bc14a92c669f59ea010254f13ad00669f4e0a",
+        "docs/submission.md": "291f2846db90c9dce4f88e7805c65f2589058363b7cd8ccd90defacf8b9e5bb4",
+        "docs/docker-submission.md": "0c15b53ece46a8b7980a29a24d5cb0a461b7da2dbc9778b518ef1e7631faac5a",
+        "docs/resource-limits.md": "f241e85ab66bf9f8cef9e4b3bac0bc51672431625d008ac3f73300ee50bf9c94",
+        "provenance.md": "ab0e0016e7b43e2ba0415511eba3957a95321eff3bd9ce7d056a303028d1e91f",
+        "examples/ml_fixture/submission.cpu.json": "ca83cc58c21b25e0a41b213da984129ee08d6c937de9e8d48607d1df36562b9f",
+        "examples/ml_fixture/model.py": "7ed88d4fbd47e4cc07733e92eb19cd2543fedca5f90c0d0b67602e9782b033eb"
+      }
+    },
+    "bluffSDK": {
+      "url": "https://github.com/PRISM-TT/bluffSDK",
+      "commit": "ebe45a0b09fdac145701ccf6c89e022dc4953955",
+      "read_only_clean": true,
+      "evidence_files": {
+        "README.md": "cb53d2a05c356e213f2712b1043c81eb8e9ee39e36b8e9a39ae1ebcf6155c090",
+        "docs/submission.md": "cb4818187dbf81eac1a3a02c15c16a1c0efe979cbb7f00d16d5d7187a0f6df9a",
+        "docs/docker-submission.md": "6902865f524b3b485d840acfaeb6efcfe2a9a4613d6dadc3416c10818d937f78",
+        "docs/resource-limits.md": "5cdce7d2a351805f2ccd625dbac21a33c267f1e5334729c663418d74997929a7",
+        "agents/bluff-ml-agent/train.py": "de5f420d8ffaccdfb52e8a90ec3b10adf33b7d2122ecac3bd8b5c5750ae97bc4"
+      }
+    },
+    "chessSDK": {
+      "url": "https://github.com/PRISM-TT/chessSDK",
+      "commit": "4247ae7fe49f26e11510db07a837ce4d7db67416",
+      "read_only_clean": true,
+      "evidence_files": {
+        "README.md": "690024b8b567d947a50de4fc3b817d3f14373b6c0731d90e6e08d0ee7f7c8409",
+        "rules/RULES.md": "b81315a0aa7ac0240d92f83b218dcc7cfc8c01c47460e7653538c263f915ef52",
+        "docs/docker.md": "a6fb8d9b83517a1be1a2920dff1500058ff91489c7b3b81dc72bd78a501d8fd0",
+        "rules/approved-models.json": "e1dee6db9b518650fc6c5408f55df180dee0c46c0648d07582460080ca0821a5",
+        "submission.json": "d0cbcc8000b22096039f24aacf2754c6dd2553af10f535c1e9c8f1e72d214318"
+      }
+    }
+  },
+  "approved_base_identity_checks": [
+    {
+      "model_id": "horizon",
+      "exact_pinned_identity_matches": true
+    },
+    {
+      "model_id": "qwen",
+      "exact_pinned_identity_matches": true
+    },
+    {
+      "model_id": "nemotron",
+      "exact_pinned_identity_matches": true
+    },
+    {
+      "model_id": "gemma",
+      "exact_pinned_identity_matches": true
+    }
+  ],
+  "compatibility_regressions_passed": 10,
+  "false_positive_controls": {
+    "independent_same_shape_seeds": 50,
+    "matches_observed": 0,
+    "shared_zero_B_fresh_A_control": "no match",
+    "scope": "Generated controls against a generated full reference, not a measured production false-positive rate"
+  },
+  "limitations": [
+    "Participant SDK documents reviewed; no production evaluator inspected or executed",
+    "Adapter registry and external-adapter reuse policy still pending",
+    "No SDK was changed, built or executed"
+  ]
+}

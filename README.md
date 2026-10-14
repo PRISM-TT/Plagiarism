@@ -1,6 +1,6 @@
 # CHROMA Guard — model-weight copying checker
 
-Version **1.5.1**. Check a saved Docker image, model/adapter file, captured submission folder or source archive and receive JSON evidence about copied **weights**. UNO, Bluff, Chess and generic LLM/LoRA inputs are supported. Local checks work offline and never execute submitted code, unpickle a model, launch Docker or query a model service. `plagiarism_verdict` is always `null`: the organizer reviews evidence.
+Version **1.5.2**. Check a saved Docker image, model/adapter file, captured submission folder or source archive and receive JSON evidence about copied **weights**. UNO, Bluff, Chess and generic LLM/LoRA inputs are supported. Local checks work offline and never execute submitted code, unpickle a model, launch Docker or query a model service. `plagiarism_verdict` is always `null`: the organizer reviews evidence.
 
 ## Guides and actual database lists
 
@@ -81,7 +81,7 @@ The public LLM snapshot is categorized `public_llm_reference`, with licenses unv
 | nemotron | [lmstudio-community/NVIDIA-Nemotron-3-Nano-4B-GGUF](https://huggingface.co/lmstudio-community/NVIDIA-Nemotron-3-Nano-4B-GGUF) | `NVIDIA-Nemotron-3-Nano-4B-Q4_K_M.gguf` |
 | gemma | [unsloth/gemma-4-E4B-it-GGUF](https://huggingface.co/unsloth/gemma-4-E4B-it-GGUF) | `gemma-4-E4B-it-Q4_K_M.gguf` |
 
-Only the recorded complete-file hashes are exempted. An adapter's claim to use a base is not a verified match to the organizer's frozen bytes. Approved-base-only input is inconclusive for adapter copying. Chess rules/gateway admission are separate, including rank 31 and the still-pending official tensor/dtype/byte specification and external-adapter reuse policy.
+Only the recorded complete-file hashes are exempted. An adapter's claim to use a base is not a verified match to the organizer's frozen bytes. Approved-base-only input is inconclusive for adapter copying. Chess rules/gateway admission are separate, including the current rank range 1–32 and the still-pending official tensor/dtype/byte specification and external-adapter reuse policy.
 
 ## Add private references and rebuild public indexes
 
@@ -115,7 +115,7 @@ Admission, Git ownership/freeze, dependencies, SDK behavior, evidence requests, 
 python -m unittest discover -s tests -v
 ```
 
-**192 automated tests passed**, including the prior 181 regressions and 11 security-audit regressions. See [testing report](docs/TESTING.md) and [LLM real-file validation](docs/llm_verification.json) for final measured tests, copy controls, runtime and coverage. Public weights are not bundled; the package contains fingerprints, samples and provenance.
+**202 automated tests passed**, including SDK intake and false-positive regression controls. See [testing report](docs/TESTING.md) and [LLM real-file validation](docs/llm_verification.json) for final measured tests, copy controls, runtime and coverage. Public weights are not bundled; the package contains fingerprints, samples and provenance.
 
 ## Research and release evidence
 
@@ -134,3 +134,7 @@ Default saved-image checks now discover recognizable model-file extensions throu
 `sampled_tensor_similarity_ignoring_names` pairs at least two and at most 128 informative tensor sketches one-to-one using matching shapes/dtypes and the existing per-pair 1% relative-L2 / 0.999-cosine thresholds. It helps with tiny perturbations plus tensor renaming for full references, but does not repair the 178 sampled-only references or establish full equality.
 
 `coverage.originality_established` is always `false`; `coverage.known_evasion_limits` summarizes remaining limitations. `tensor_inspection_complete` means the selected format could be parsed, not that all runtime weights were found or originality established. Handle exit 2/error and exit 20/inconclusive as failed or pending review, and keep organizer-controlled game, database, exclusions, roots and license filters outside participant control.
+
+## Updated SDK contracts (14 October 2026)
+
+The [read-only SDK review](docs/SDK_REVIEW_2026_10_14.md) records exact revisions, current submission forms, anti-evasion recommendations and false-positive handling. UNO/Bluff now document immutable image-digest intake; the inspector checks an organizer-captured local image export. Chess supports ranks 1–32, captures an adapter directory and serves it separately from the harness. Official adapter registry/training-checkpoint compatibility and external-adapter reuse policy remain pending. Algorithms and null adapters must not receive plagiarism accusations merely for lacking weights.
