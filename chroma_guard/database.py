@@ -112,13 +112,17 @@ class Database:
                 counts[row[0]]+=row[1]
         # No candidate cap: an indexed search must not silently omit a valid match.
         return counts
-    def check(self,path,game,exclude_source=None,limit=100,foss_only=False,context=None,image_roots=None,weights_only=False):
+    def check(self,path,game,exclude_source=None,limit=100,foss_only=False,context=None,image_roots=None,weights_only=False,*,captured_fingerprints=None,exempt_approved_bases=True,sample_compare=None):
         if game not in ('uno','bluff','chess','llm'): raise ValueError('game must be uno, bluff, chess or llm')
         start=time.perf_counter()
         source_archive=None
         weight_scope=None
-        source_capture=scan_source_tar(path,game,weights_only) if image_path(path) else None
-        if source_capture:
+        # Organizer integrations can supply fingerprints from a bounded capture.
+        # The legacy CLI keeps its existing defaults and inspection path.
+        source_capture=scan_source_tar(path,game,weights_only) if captured_fingerprints is None and image_path(path) else None
+        if captured_fingerprints is not None:
+            fps=captured_fingerprints;contract=None;docker=None
+        elif source_capture:
             if context or image_roots is not None:raise ValueError('--context/--image-root are not applicable to a source TAR')
             fps,contract,docker,source_archive=source_capture
             if weights_only:weight_scope=source_archive['weight_scope']
@@ -146,7 +150,7 @@ class Database:
                 scan_target,docker=docker_info(path,context)
                 contract=contract_info(scan_target,game); fps=scan(scan_target)
         from .llm import approved_bases
-        bases=approved_bases() if game in {'chess','llm'} else {}
+        bases=approved_bases() if exempt_approved_bases and game in {'chess','llm'} else {}
         matches=[]; warnings=[]; exempt=[]; exempt_bases=[]; approved=starter_hashes(game)
         if weight_scope:warnings.extend(weight_scope['warnings'])
         if weights_only and not fps:warnings.append('No model-weight payloads found; source code is not compared')
@@ -223,7 +227,7 @@ class Database:
                 for row in self.conn.execute('SELECT * FROM artifacts WHERE shape=? AND sha256!=?',(fp.shape,fp.sha256)):
                     if row['canonical']==fp.canonical: continue
                     if not self.origins(row['id'],game,exclude_source,foss_only): continue
-                    score=sample_similarity(fp.sketches,json.loads(row['sketches']))
+                    score=(sample_compare or sample_similarity)(fp.sketches,json.loads(row['sketches']))
                     if score is not None and score['relative_l2']<=0.01 and score['cosine']>=0.999:
                         emit(row,'sampled_weight_similarity',score)
                     elif score is None:
