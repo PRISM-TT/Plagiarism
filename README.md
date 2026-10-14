@@ -1,6 +1,24 @@
 # CHROMA Guard — model-weight copying checker
 
-Version **1.6.0**. Check a saved Docker image, model/adapter file, captured submission folder or source archive and receive JSON evidence about matching **weights**. UNO, Bluff, Chess and generic LLM/LoRA inputs are supported. Ordinary local checks work offline and never execute submitted code, unpickle a model, launch Docker or query a model service. Explicit online lookup can expand a private reference index. `plagiarism_verdict` is always `null`: the organizer reviews evidence.
+Version **1.7.0**. Check a saved Docker image, model/adapter file, captured submission folder or source archive and receive JSON evidence about matching **weights**. UNO, Bluff, Chess and generic LLM/LoRA inputs are supported. Ordinary local checks work offline and never execute submitted code, unpickle a model, launch Docker or query a model service. Explicit online lookup can expand a private reference index. `plagiarism_verdict` is always `null`: the organizer reviews evidence.
+
+## Combined organizer workflow
+
+The `triadcheck` command combines the offline CHROMA reference corpus and artifact readers
+with cross-team effective LoRA updates, normalized source/prompts, Git provenance and static
+Chess rule evidence. It writes Markdown, HTML heatmaps/diffs, JSON and CSV for human review.
+No command determines plagiarism or imposes a penalty. Python 3.11+ is required for the
+combined package; existing `chroma-guard` commands remain available.
+
+```sh
+python -m pip install ".[test]"
+triadcheck run --submissions submissions --config config.triadcheck.yaml --baseline official-sdk.zip --out report
+triadcheck check team.zip --game chess --include-code --config config.triadcheck.yaml --out report-one
+```
+
+Populate verified training-checkpoint aliases in [the organizer config](config.triadcheck.yaml).
+The supplied config follows the updated SDK range 1–32; exact-rank constraints remain optional.
+Read [the combined guide](docs/TRIADCHECK.md) and [merge review](docs/MERGE_REVIEW.md).
 
 ## Guides and actual database lists
 
@@ -18,7 +36,7 @@ possible from weights alone; no automated accusation or penalty is implemented.
 
 ## Install and call it
 
-Python 3.10+ is required; tested with Python 3.11.7. Dependencies are NumPy, h5py, ONNX and MessagePack. Install them before moving the inspector offline. PyTorch, TensorFlow, PEFT and a GPU are not required to inspect weights.
+Python 3.11+ is required. Dependencies are NumPy, h5py, ONNX, MessagePack, safetensors and PyYAML. Install them before moving the inspector offline. PyTorch, TensorFlow, PEFT and a GPU are not required to inspect weights.
 
 ```powershell
 python -m venv .venv

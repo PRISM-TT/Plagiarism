@@ -18,3 +18,8 @@ llm-reference-cache/
 .env.*
 *.sqlite3
 !chroma_guard/data/references.sqlite3
+examples/triadcheck/report/
+examples/triadcheck/submissions/*/*/.git/
+.test-output/
+.ruff_cache/
+triadcheck-report/

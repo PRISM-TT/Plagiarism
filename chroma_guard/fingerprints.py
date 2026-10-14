@@ -299,7 +299,7 @@ def _linear_json(data):
         raise ValueError('nonnumeric/nonfinite linear JSON weights')
     return [_array_record('weights',_numpy().asarray(weights,dtype='<f8'))]
 
-def _flax_msgpack(data):
+def _flax_msgpack(data,*,return_arrays=False):
     """Flax's published ndarray extensions only; never import Flax/JAX or custom objects."""
     try: import msgpack
     except ImportError: raise ValueError('msgpack is required for Flax MessagePack inspection')
@@ -328,11 +328,14 @@ def _flax_msgpack(data):
             raise ValueError('invalid/excessive Flax tensor payload size')
         return np.frombuffer(raw,dtype=dtype).reshape(shape)
     obj=msgpack.unpackb(data,raw=False,ext_hook=extension,object_pairs_hook=pairs,**limits)
-    records=[]; nodes=[0]
+    records={} if return_arrays else []; nodes=[0]
     def walk(value,path,depth=0):
         nodes[0]+=1
         if nodes[0]>MAX_MEMBERS or depth>32: raise ValueError('Flax tree resource limit exceeded')
-        if isinstance(value,np.ndarray): records.append(_array_record(json.dumps(path,separators=(',',':')),value))
+        if isinstance(value,np.ndarray):
+            name=json.dumps(path,separators=(',',':'))
+            if return_arrays:records[name]=value
+            else:records.append(_array_record(name,value))
         elif isinstance(value,dict):
             if '__msgpack_chunked_array__' in value: raise ValueError('chunked Flax arrays are unsupported')
             for key,item in value.items(): walk(item,path+[str(key)],depth+1)

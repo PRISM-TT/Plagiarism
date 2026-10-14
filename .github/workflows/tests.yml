@@ -16,6 +16,8 @@ jobs:
         with:
           python-version: '3.11'
       - name: Install project
-        run: python -m pip install .
+        run: python -m pip install '.[test]'
       - name: Verify tests, reference database and documentation
         run: python tools/verify_project.py
+      - name: Verify merged triadcheck workflows
+        run: python -m pytest tests/triadcheck -q

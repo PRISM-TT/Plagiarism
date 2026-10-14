@@ -22,7 +22,7 @@ def _path(name):
 def _inside(path,roots):
     return any(root=='' or path==root or path.startswith(root+'/') for root in roots)
 
-def scan_image(path,roots=None,weights_only=False):
+def scan_image(path,roots=None,weights_only=False,*,consumer=None):
     path=Path(path)
     if not path.is_file() or path.is_symlink(): raise ValueError('saved image must be a regular file')
     if path.stat().st_size>MAX_IMAGE: raise ValueError('saved image exceeds 8 GiB archive limit')
@@ -140,7 +140,7 @@ def scan_image(path,roots=None,weights_only=False):
                 if any(name==target or name.startswith(target+'/') for target in removals) or any(parent=='' or name.startswith(parent+'/') for parent in opaque):
                     del final[name]
             for name,entry in upper.items():
-                if entry[0]!='directory' and final.get(name,(None,))[0]=='directory':
+                if entry[0]!='directory':
                     for child in [p for p in final if p.startswith(name+'/')]: del final[child]
                 parent=posixpath.dirname(name)
                 while parent:
@@ -184,7 +184,10 @@ def scan_image(path,roots=None,weights_only=False):
                     outside_models.append('/'+name)
                 # Read SDK scope metadata separately; never compare it as trained weights.
                 if posixpath.basename(name)!='submission.json' and not is_model_path(name,image=True):continue
-            elif not inside:continue
+            elif not inside:
+                from .weights import recognizable_model_file
+                if consumer is None or not default_roots or not recognizable_model_file(name):continue
+                outside_models.append('/'+name)
             try:
                 target=resolve(name); value=final.get(target)
                 if value and value[0]=='file': requests[value[1]].append((name,target,value))
@@ -203,7 +206,9 @@ def scan_image(path,roots=None,weights_only=False):
                     data=layer.extractfile(item).read(MAX_FILE+1)
                     if len(data)!=item.size: raise ValueError('truncated image payload')
                     for alias,target in needed[item.name]:
-                        if weights_only and posixpath.basename(alias)=='submission.json' and not is_model_path(alias,image=True):
+                        if consumer is not None:
+                            consumer(alias,data)
+                        elif weights_only and posixpath.basename(alias)=='submission.json' and not is_model_path(alias,image=True):
                             try:json.loads(data.decode('utf-8-sig'))
                             except (ValueError,UnicodeError):fps.extend(model_fingerprints(data,path.name+'!merged/'+alias,budget))
                         elif weights_only:
@@ -227,6 +232,6 @@ def scan_image(path,roots=None,weights_only=False):
           'warnings':sorted(set(warnings)),'submission_manifests':manifests,
           'out_of_root_model_files_inspected':outside_models,
           'scope':'Final visible files in selected container roots only; pass --image-root / to inspect all files within resource limits'}
-    if not fps: warnings.append('No readable payloads found in selected image roots')
+    if not fps and consumer is None: warnings.append('No readable payloads found in selected image roots')
     info['warnings']=sorted(set(warnings))
     return fps,info
