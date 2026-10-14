@@ -184,7 +184,7 @@ def stream_fingerprint(stream,size,label):
         fp.features['llm_lora_block']=[r['lora_block_hash'] for r in arrays if r.get('lora_block_hash')]
         fp.sketches=[{k:r[k] for k in ('name','shape','dtype','hash','sample')} for r in arrays if 'sample' in r]
         fp.complete=True
-    except (ValueError,TypeError,KeyError,UnicodeError,OverflowError,struct.error,AttributeError) as e:fp.issues.append('LLM tensor inspection: '+str(e))
+    except (ValueError,TypeError,KeyError,UnicodeError,OverflowError,struct.error,AttributeError,RecursionError) as e:fp.issues.append('LLM tensor inspection: '+str(e))
     return fp
 
 def llm_bytes(data,label,budget):

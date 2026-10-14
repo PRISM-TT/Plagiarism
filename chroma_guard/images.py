@@ -172,12 +172,18 @@ def scan_image(path,roots=None,weights_only=False):
             for root in sorted(set(effective_roots),key=lambda r:(len(r),r)):
                 if not _inside(root,unique): unique.append(root)
             effective_roots=unique
-        requests=defaultdict(list); manifests=[]
+        requests=defaultdict(list); manifests=[]; outside_models=[]
         for name,entry in sorted(final.items()):
-            if not _inside(name,effective_roots): continue
+            inside=_inside(name,effective_roots)
             if weights_only:
-                from .weights import is_model_path
+                from .weights import is_model_path,recognizable_model_file
+                if not inside:
+                    # Default scope discovers known weight formats throughout the
+                    # merged image. Explicit organizer roots remain restrictive.
+                    if not default_roots or not recognizable_model_file(name):continue
+                    outside_models.append('/'+name)
                 if not is_model_path(name,image=True):continue
+            elif not inside:continue
             try:
                 target=resolve(name); value=final.get(target)
                 if value and value[0]=='file': requests[value[1]].append((name,target,value))
@@ -214,6 +220,7 @@ def scan_image(path,roots=None,weights_only=False):
           'scope_selection':'default_application_roots_and_workdir' if default_roots else 'explicit_roots',
           'selected_roots_merged':True,'build_executed':False,'container_executed':False,
           'warnings':sorted(set(warnings)),'submission_manifests':manifests,
+          'out_of_root_model_files_inspected':outside_models,
           'scope':'Final visible files in selected container roots only; pass --image-root / to inspect all files within resource limits'}
     if not fps: warnings.append('No readable payloads found in selected image roots')
     info['warnings']=sorted(set(warnings))

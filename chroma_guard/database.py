@@ -206,6 +206,9 @@ class Database:
                     score=sample_similarity(fp.sketches,json.loads(row['sketches']))
                     if score is not None and score['relative_l2']<=0.01 and score['cosine']>=0.999:
                         emit(row,'sampled_weight_similarity',score)
+                    elif score is None:
+                        score=unordered_sample_similarity(fp.sketches,json.loads(row['sketches']))
+                        if score is not None:emit(row,'sampled_tensor_similarity_ignoring_names',score)
         total=len(matches)
         matches.sort(key=lambda x:(0 if x['method']=='exact_bytes' else 1,x['submitted_path'],x['reference_sha256'] or '',x['method']))
         inspection_complete=all(f.complete for f in fps if f.sha256 not in bases and (f.kind in ('source','weights','archive','pytorch_archive') or f.issues)) and not (weight_scope and weight_scope['warnings'])
@@ -221,6 +224,8 @@ class Database:
             'docker_context':docker,
             'matches':matches[:limit],'match_count':total,'matches_truncated':total>limit,
             'coverage':{'inspected_artifacts':len(fps),'tensor_inspection_complete':inspection_complete,'database':stats,'llm_references':llm_coverage,
+                        'originality_established':False,
+                        'known_evasion_limits':['Representation changes, effective-delta-equivalent LoRA factors, and changes targeting public reference samples can escape comparison.','Runtime decryption, decompression, downloading or reconstruction of weights is outside static weight inspection.'],
                         'scope':'indexed references only; no match does not prove originality'},
             'warnings':sorted(set(warnings)),'elapsed_seconds':round(time.perf_counter()-start,6)}
 
@@ -248,3 +253,31 @@ def sample_similarity(left,right):
     if not aa or not bb: return None
     return {'relative_l2':(delta/max(aa,bb))**0.5,'cosine':dot/(aa*bb)**0.5,
             'sampled_values':samples,'meaning':'deterministic sampled values; review evidence, not full-weight equivalence'}
+
+def unordered_sample_similarity(left,right):
+    """Conservative one-to-one full-reference sketch pairing despite tensor renames."""
+    if len(left)<2 or len(left)!=len(right) or len(left)>128:return None
+    edges=[]; scores={}
+    for i,a in enumerate(left):
+        candidates=[]
+        for j,b in enumerate(right):
+            if (a['dtype'],a['shape'])!=(b['dtype'],b['shape']):continue
+            score=sample_similarity([{**a,'name':'tensor'}],[{**b,'name':'tensor'}])
+            if score is not None and score['relative_l2']<=0.01 and score['cosine']>=0.999:
+                candidates.append(j);scores[i,j]=score
+        if not candidates:return None
+        edges.append(candidates)
+    # Bipartite matching prevents a single copied tensor matching many references.
+    assigned={}
+    def assign(i,seen):
+        for j in edges[i]:
+            if j in seen:continue
+            seen.add(j)
+            if j not in assigned or assign(assigned[j],seen):assigned[j]=i;return True
+        return False
+    for i in sorted(range(len(left)),key=lambda i:len(edges[i])):
+        if not assign(i,set()):return None
+    selected=[scores[i,j] for j,i in assigned.items()]
+    return {'matched_tensors':len(selected),'maximum_tensor_relative_l2':max(s['relative_l2'] for s in selected),
+            'minimum_tensor_cosine':min(s['cosine'] for s in selected),'sampled_values':sum(s['sampled_values'] for s in selected),
+            'meaning':'One-to-one informative tensor sample pairing by shape/dtype, ignoring names; each pair meets the existing 1%/0.999 thresholds. Unexamined values are unverified.'}

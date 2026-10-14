@@ -1,6 +1,6 @@
 # Bluff — weight-copy detection guide
 
-Version 1.5.0. This service checks model weights. A positive result requires review; no-match does not prove originality.
+Version 1.5.1. This service checks model weights. A positive result requires review; no-match does not prove originality.
 
 [Overall README](../README.md) · [Database repository list](BLUFF_REPOSITORIES.md)
 
@@ -28,15 +28,15 @@ The shared LLM index is searched for Bluff too. A public tool/persona/chess adap
 ## What gets scanned
 
 - A direct model/adapter file is accepted, including a renamed supported tensor file.
-- Directories select `weights/`, `models/`, `checkpoints/`, `adapters/`, `adapter/`, `lora/` and `lora_adapter/`, recognized safetensors/GGUF files, and manifest-declared weight paths. Ordinary launcher/source code is not compared by default.
+- Directories select `weights/`, `models/`, `checkpoints/`, `adapters/`, `adapter/`, `lora/` and `lora_adapter/`, recognized model-file extensions, and manifest-declared weight paths. Ordinary launcher/source code is not compared by default.
 - Recognized `submission.json` manifests can declare a `models` array of relative file paths. Chess manifests also accept a string `adapter` or `adapter_path`. These conveniences are not a claim that the development rules define a final organizer schema. Missing declared files prevent a clean no-match; unsafe paths are rejected.
 - Source ZIPs and recognized SDK source TARs scan selected weight members without extracting or executing submitted code. A single wrapper folder is recognized for supported source manifests.
 - Saved Docker/OCI images are inspected as a final filesystem: later layers replace earlier files and whiteouts remove deleted files. Selected roots include a non-root image `WorkingDir`, `/app`, `/models` and `/weights`. `--image-root` overrides them. Image selection uses recognized weight paths/names; do not assume an arbitrary custom path is covered. Use an explicit containing root and inspect `weight_scope`/`docker_context`.
-- Git metadata, known LLM tokenizer/configuration/trainer metadata and ordinary source files do not become weight evidence. A source-only or metadata-only submission is generally `inconclusive`.
+- Ordinary Git metadata and source files do not become weight evidence. Recognizable models inside `.git` are still compared. Well-formed textual LLM metadata is ignored; unrecognized binary data disguised as metadata remains incomplete evidence. A source-only or metadata-only submission is generally `inconclusive`.
 
 Direct local safetensors/GGUF files stream with an 8 GiB per-file and 16 GiB cumulative bound, rather than loading each complete file into memory. Other direct formats retain a 512 MiB per-file cap. ZIP/TAR/image selected members retain a 512 MiB cap and their bounded archive expansion limits; they are not a route for scanning an arbitrary 8 GiB model inside an image. This is an inspector resource limit, independent of an organizer's upload allowance.
 
-Supported numeric comparisons include F16/F32/F64 and BF16 safetensors, floating-point GGUF, numeric NumPy, HDF5, ONNX top-level initializers, supported numeric MessagePack and the documented game JSON/CSV policies. BF16 is hashed in its stored representation and decoded only for bounded numerical samples. Unsupported formats and quantized GGUF can still match exact hashes; an unmatched unsupported payload remains incomplete evidence. Unsafe archives, host-escaping links, excessive shapes/counts and object/pickle-based numeric loading are rejected or bounded. PyTorch pickle is never executed.
+Supported numeric comparisons include F16/F32/F64 and BF16 safetensors, floating-point GGUF, numeric NumPy, HDF5, ONNX initializers and tensor constants, including nested graphs and functions, supported numeric MessagePack and the documented game JSON/CSV policies. BF16 is hashed in its stored representation and decoded only for bounded numerical samples. Unsupported formats and quantized GGUF can still match exact hashes; an unmatched unsupported payload remains incomplete evidence. Unsafe archives, host-escaping links, excessive shapes/counts and object/pickle-based numeric loading are rejected or bounded. PyTorch pickle is never executed.
 
 ## How the comparison works
 
@@ -173,3 +173,13 @@ Inspect warnings, scope, source links and fingerprint coverage before deciding w
 ## Repository coverage
 
 The [linked database list](BLUFF_REPOSITORIES.md) contains 9 game-specific repository URLs and 186 shared LLM repository URLs. This is an index snapshot, not every online model. Do not count the many experiment/checkpoint variants as independent strong chess models.
+
+## Security audit and hardening (1.5.1)
+
+Read the [adversarial audit](PENTEST.md) before interpreting a no-match result. The audit reproduces 21 generated cases and five real public-adapter cases. Seven missed-copy cases were closed by detection or an inconclusive result, and two malformed-input JSON failures were fixed. Six representation/sampling evasions remain demonstrated.
+
+Default saved-image checks now discover recognizable model-file extensions throughout the final image as well as application roots. Explicit `--image-root` settings remain restrictive. The response lists additional paths in `docker_context.out_of_root_model_files_inspected`. Arbitrary renamed/encoded data outside selected paths can still escape static selection. Directory discovery is capped at 100,000 entries.
+
+`sampled_tensor_similarity_ignoring_names` pairs at least two and at most 128 informative tensor sketches one-to-one using matching shapes/dtypes and the existing per-pair 1% relative-L2 / 0.999-cosine thresholds. It helps with tiny perturbations plus tensor renaming for full references, but does not repair the 178 sampled-only references or establish full equality.
+
+`coverage.originality_established` is always `false`; `coverage.known_evasion_limits` summarizes remaining limitations. `tensor_inspection_complete` means the selected format could be parsed, not that all runtime weights were found or originality established. Handle exit 2/error and exit 20/inconclusive as failed or pending review, and keep organizer-controlled game, database, exclusions, roots and license filters outside participant control.

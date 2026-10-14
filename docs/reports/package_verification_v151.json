@@ -1,0 +1,38 @@
+{
+  "version": "1.5.1",
+  "status": "passed",
+  "installed_package": {
+    "version": "1.5.1",
+    "path": "installed/chroma_guard/__init__.py"
+  },
+  "cli_checks": [
+    {
+      "case": "real_unchanged",
+      "status": "review_required",
+      "exit": 10
+    },
+    {
+      "case": "real_rank31_control",
+      "status": "review_required",
+      "exit": 10
+    },
+    {
+      "case": "fresh_control",
+      "status": "no_match_in_index",
+      "exit": 0
+    },
+    {
+      "case": "saved_image",
+      "status": "review_required",
+      "exit": 10
+    }
+  ],
+  "installed_code_and_data_equal_source": true,
+  "documentation_links": "passed",
+  "unit_tests_passed": 192,
+  "generated_audit_cases": 21,
+  "real_adapter_audit_cases": 5,
+  "remaining_generated_copy_evasions": 6,
+  "reference_sha256": "2390a9afe19ebe31842ffbf80140b3880dc92837ae313c8521449417004259d5",
+  "wheel_sha256": "5b366cbd8150a01457ac70848a553f0d2af162ec89e587c3b9616999ec24255a"
+}

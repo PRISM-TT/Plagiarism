@@ -5,6 +5,11 @@ from .fingerprints import Budget,MAX_FILE,MAX_MEMBERS,scan_bytes
 
 MODEL_DIRS={'weights','models','checkpoints','adapters','adapter','lora','lora_adapter'}
 LLM_METADATA={'adapter_config.json','config.json','generation_config.json','tokenizer.json','tokenizer_config.json','special_tokens_map.json','tokenizer.model','trainer_state.json','training_args.bin','README.md'}
+MODEL_SUFFIXES={'.safetensors','.gguf','.npy','.npz','.h5','.hdf5','.onnx','.pt','.pth','.ckpt','.keras','.msgpack','.pkl','.pickle','.joblib','.weights','.cheat_json','.linear_json'}
+MAX_INPUT_ENTRIES=100000
+
+def recognizable_model_file(name):
+    return PurePosixPath(name).suffix.lower() in MODEL_SUFFIXES
 def declared_paths(contract):
     models=(contract or {}).get('declared_models')
     if models is None:return []
@@ -15,14 +20,15 @@ def declared_paths(contract):
 
 def is_model_path(name,declared=(),image=False):
     parts=PurePosixPath(name).parts
-    if '.git' in parts:return False
     if name in declared:return True
+    # A Git-metadata path must not hide a recognizable model payload.
+    if recognizable_model_file(name):return True
+    if '.git' in parts and not any(p.lower() in MODEL_DIRS for p in parts[:-1]):return False
     if PurePosixPath(name).name in LLM_METADATA or name.endswith('.index.json'):
         # Files in model folders are probed so metadata-looking names cannot hide weights.
         return any(p.lower() in MODEL_DIRS for p in parts[:-1])
     if any(p.lower() in MODEL_DIRS for p in parts[:-1]):return True
     if name in declared:return True
-    if PurePosixPath(name).suffix.lower() in {'.safetensors','.gguf'}:return True
     # Image exports sometimes place a weights file directly beside their launcher.
     stem=PurePosixPath(name).stem.lower()
     return image and (stem in {'weights','model','policy','checkpoint'} or stem.startswith(('model_','policy_','checkpoint_')))
@@ -44,7 +50,17 @@ def model_fingerprints(data,path,budget):
             try:
                 obj=json.loads(data);numeric_json=isinstance(obj,dict) and (('play' in obj and 'accuse' in obj) or ('weights' in obj and 'features' in obj))
             except (ValueError,UnicodeError,RecursionError):pass
-        if not numeric_magic and not numeric_json:return []
+        if not numeric_magic and not numeric_json:
+            # Only well-formed textual metadata can be ignored. Arbitrary binary
+            # data using a config/tokenizer filename is incomplete weight evidence.
+            textual=False
+            try:
+                if base.endswith('.json'):
+                    textual=isinstance(json.loads(data),dict)
+                elif base=='README.md':
+                    text=data.decode('utf8');textual='\x00' not in text
+            except (ValueError,UnicodeError,RecursionError):pass
+            if textual:return []
     probe=path
     if len(data)<=16*1024*1024 and data.lstrip().startswith(b'{'):
         try:
@@ -100,19 +116,17 @@ def scan_weight_files(path,contract=None):
             weight_zip=bool(names) and (all(n.endswith('.npy') for n in names) or any(n.endswith('/data.pkl') for n in names))
     if path.is_dir():
         files=set()
-        if path.name.lower() in MODEL_DIRS:files.update(f for f in path.rglob('*') if f.is_file() or f.is_symlink())
-        else:
-            for folder in MODEL_DIRS:
-                candidate=path/folder
-                if candidate.is_symlink():raise ValueError('model folder symlink rejected')
-                if candidate.is_dir():files.update(f for f in candidate.rglob('*') if f.is_file() or f.is_symlink())
-            files.update(f for f in path.rglob('*') if f.is_file() and is_model_path(f.relative_to(path).as_posix(),declared))
+        for number,f in enumerate(path.rglob('*'),1):
+            if number>MAX_INPUT_ENTRIES:raise ValueError('directory metadata entry limit exceeded')
+            label=f.relative_to(path).as_posix()
+            if f.is_symlink() and (f.name.lower() in MODEL_DIRS or is_model_path(label,declared)):raise ValueError('model path symlink rejected')
+            if f.is_file() and (path.name.lower() in MODEL_DIRS or is_model_path(label,declared)):files.add(f)
         for name in declared:
             file=path/name
             if not file.is_file():warnings.append('Declared model file missing: '+name)
             else:files.add(file)
         for file in sorted(files):
-            if '.git' in file.relative_to(path).parts:continue
+            if '.git' in file.relative_to(path).parts and not is_model_path(file.relative_to(path).as_posix(),declared):continue
             if file.is_symlink() or any(p.is_symlink() for p in file.parents if p!=path.parent):raise ValueError('model path symlink rejected')
             label=file.relative_to(path).as_posix();selected.append(label);fps.extend(inspect_file(file,label))
     elif path.is_file() and path.suffix.lower()=='.zip' and zipfile.is_zipfile(path) and not weight_zip:

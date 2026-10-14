@@ -91,3 +91,7 @@ The SQLite integrity and foreign-key checks passed. Each of the three repository
 ## GitHub source distribution
 
 The project lives at the repository root. Historical packaging and research measurements are preserved in `docs/reports/` and `docs/research/`. Report paths have been normalized to historical fixture labels; downloaded public payloads and private submissions are not included. The generated source tests are self-contained. Run `python tools/verify_project.py` to rerun the tests, check database integrity, and check current documentation links and repository coverage.
+
+## 14 October 2026: adversarial audit, version 1.5.1
+
+192 automated tests passed after hardening, including 11 new security regressions. The [audit report](PENTEST.md) records 21 generated adversarial/control cases and five actual public-adapter cases. Seven prior missed-copy cases were closed by review or inconclusive results, and two malformed-input JSON failures were fixed. Six generated representation/sampling evasions remain demonstrated. The report distinguishes numerical equivalence from admission/gameplay, documents residual coverage limits, and links before/after machine-readable evidence. The frozen public database was unchanged by checks.

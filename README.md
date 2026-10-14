@@ -1,6 +1,6 @@
 # CHROMA Guard — model-weight copying checker
 
-Version **1.5.0**. Check a saved Docker image, model/adapter file, captured submission folder or source archive and receive JSON evidence about copied **weights**. UNO, Bluff, Chess and generic LLM/LoRA inputs are supported. Local checks work offline and never execute submitted code, unpickle a model, launch Docker or query a model service. `plagiarism_verdict` is always `null`: the organizer reviews evidence.
+Version **1.5.1**. Check a saved Docker image, model/adapter file, captured submission folder or source archive and receive JSON evidence about copied **weights**. UNO, Bluff, Chess and generic LLM/LoRA inputs are supported. Local checks work offline and never execute submitted code, unpickle a model, launch Docker or query a model service. `plagiarism_verdict` is always `null`: the organizer reviews evidence.
 
 ## Guides and actual database lists
 
@@ -28,7 +28,7 @@ Installed entry points also work: `chroma-guard check FILE --game chess` or `pyt
 ## Pipeline
 
 1. Identify a direct file, folder, source archive or saved image. For images, reconstruct selected final filesystem paths including layer replacements/deletions, without extraction or execution.
-2. Select weight/model/checkpoint/adapter folders, recognized safetensors/GGUF files and supported manifest-declared paths. Ignore ordinary source and known LLM metadata.
+2. Select weight/model/checkpoint/adapter folders, recognized model-file extensions and supported manifest-declared paths. Ignore ordinary source and known LLM metadata.
 3. Compute file hashes and supported numeric fingerprints. Stream large local safetensors/GGUF rather than allocating their entire payload. Recognize exact approved chess base hashes separately from trained adapters.
 4. Use SQLite hash, tensor, shape and inverted-feature indexes to find relevant references. Compare full tensors where available and report sampled evidence separately.
 5. Return one JSON object, scope, coverage, warnings, source links and an exit code. Never turn a match into an automatic plagiarism verdict.
@@ -53,6 +53,7 @@ The per-game guides explain the complete response fields and contain an agent in
 | `same_pytorch_storage` | Same informative raw storage multiset from ZIP checkpoints, without unpickling. |
 | `shared_tensor`, `shared_storage` | Partial exact numeric/storage overlap; shared bases/initialization may explain it. |
 | `sampled_weight_similarity` | Full-index references: deterministic float samples, relative L2 ≤ 0.01 and cosine ≥ 0.999, with matching names/shapes/dtypes. |
+| `sampled_tensor_similarity_ignoring_names` | At least two and at most 128 informative tensors, one-to-one pairing by shape/dtype, each within 1% relative L2 and cosine ≥ 0.999. Full-reference sampled evidence; names ignored. |
 | `sampled_llm_tensor_overlap` | At least four informative numeric prefixes and 95% reference-sample agreement; names ignored. Remaining bytes are unverified. |
 | `sampled_lora_rank_overlap` | Retained small-rank factor samples; tested on rank-32-to-31 leading-factor trimming. Does not establish full/effective-delta equality. |
 | `shared_binary_blocks` | At least three informative aligned 64 KiB blocks in supported opaque fallback paths. |
@@ -114,7 +115,7 @@ Admission, Git ownership/freeze, dependencies, SDK behavior, evidence requests, 
 python -m unittest discover -s tests -v
 ```
 
-**181 automated tests passed** before final package validation, including the prior 146 tests and new LLM/BF16/GGUF/rank-trimming/scope/schema-migration cases. See [testing report](docs/TESTING.md) and [LLM real-file validation](docs/llm_verification.json) for final measured tests, copy controls, runtime and coverage. Public weights are not bundled; the package contains fingerprints, samples and provenance.
+**192 automated tests passed**, including the prior 181 regressions and 11 security-audit regressions. See [testing report](docs/TESTING.md) and [LLM real-file validation](docs/llm_verification.json) for final measured tests, copy controls, runtime and coverage. Public weights are not bundled; the package contains fingerprints, samples and provenance.
 
 ## Research and release evidence
 
@@ -123,3 +124,13 @@ python -m unittest discover -s tests -v
 - [Installed-package validation](docs/reports/package_verification_v150.json) and [documentation validation](docs/reports/documentation_verification_v150.json). Historical local fixture paths are normalized in published reports.
 
 Run `python tools/verify_project.py` after installing the project to verify tests, database integrity and current guide links. Rebuild commands above acquire public references explicitly; cached archives, full third-party weights, SDK checkouts and participant submissions are not part of this repository.
+
+## Security audit and hardening (1.5.1)
+
+Read the [adversarial audit](docs/PENTEST.md) before interpreting a no-match result. The audit reproduces 21 generated cases and five real public-adapter cases. Seven missed-copy cases were closed by detection or an inconclusive result, and two malformed-input JSON failures were fixed. Six representation/sampling evasions remain demonstrated.
+
+Default saved-image checks now discover recognizable model-file extensions throughout the final image as well as application roots. Explicit `--image-root` settings remain restrictive. The response lists additional paths in `docker_context.out_of_root_model_files_inspected`. Arbitrary renamed/encoded data outside selected paths can still escape static selection. Directory discovery is capped at 100,000 entries.
+
+`sampled_tensor_similarity_ignoring_names` pairs at least two and at most 128 informative tensor sketches one-to-one using matching shapes/dtypes and the existing per-pair 1% relative-L2 / 0.999-cosine thresholds. It helps with tiny perturbations plus tensor renaming for full references, but does not repair the 178 sampled-only references or establish full equality.
+
+`coverage.originality_established` is always `false`; `coverage.known_evasion_limits` summarizes remaining limitations. `tensor_inspection_complete` means the selected format could be parsed, not that all runtime weights were found or originality established. Handle exit 2/error and exit 20/inconclusive as failed or pending review, and keep organizer-controlled game, database, exclusions, roots and license filters outside participant control.

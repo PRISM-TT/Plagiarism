@@ -1,4 +1,4 @@
-import argparse,json,sqlite3,sys,tarfile,tempfile
+import argparse,json,sqlite3,sys,tarfile,tempfile,zipfile
 from pathlib import Path
 from .database import Database
 from .fingerprints import scan
@@ -91,7 +91,7 @@ def main(argv=None):
                 if args.foss_only: rows=[x for x in rows if x['category']=='foss_reference']
                 result={'sources':rows}; code=0
         print(json.dumps(result,ensure_ascii=True,indent=2)); return code
-    except (ValueError,OSError,sqlite3.Error,tarfile.TarError,EOFError) as e:
+    except (ValueError,OSError,sqlite3.Error,tarfile.TarError,EOFError,zipfile.BadZipFile,RecursionError,RuntimeError) as e:
         print(json.dumps({'schema_version':1,'status':'error','error':str(e)})); return 2
     finally:
         if db: db.close()

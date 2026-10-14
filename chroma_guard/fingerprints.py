@@ -209,12 +209,45 @@ def _tensors(data, suffix):
         try: import onnx
         except ImportError: raise ValueError('onnx is required for ONNX tensor inspection')
         model=onnx.load_model_from_string(data)
-        records=[]; total=0
-        for t in model.graph.initializer:
+        records=[]; total=0; nodes=0; attributes=0
+        def tensor(t,name):
+            nonlocal total
             if t.external_data: raise ValueError('external ONNX tensors rejected')
             total += math.prod(t.dims)*16
             if total > MAX_FILE or len(records)>=MAX_MEMBERS: raise ValueError('ONNX resource limit exceeded')
-            records.append(_array_record(t.name,onnx.numpy_helper.to_array(t)))
+            records.append(_array_record(t.name or name,onnx.numpy_helper.to_array(t)))
+        def visit_nodes(items,path,depth):
+            nonlocal nodes,attributes,total
+            if depth>32:raise ValueError('ONNX graph nesting limit exceeded')
+            for i,node in enumerate(items):
+                nodes+=1
+                if nodes>MAX_MEMBERS:raise ValueError('ONNX node limit exceeded')
+                for j,attribute in enumerate(node.attribute):
+                    attributes+=1
+                    if attributes>MAX_MEMBERS:raise ValueError('ONNX attribute limit exceeded')
+                    label=f'{path}/node.{i}/attribute.{j}'
+                    if attribute.type==onnx.AttributeProto.TENSOR:tensor(attribute.t,label)
+                    elif attribute.type==onnx.AttributeProto.TENSORS:
+                        for k,t in enumerate(attribute.tensors):tensor(t,label+f'/{k}')
+                    elif attribute.type==onnx.AttributeProto.GRAPH:visit_graph(attribute.g,label,depth+1)
+                    elif attribute.type==onnx.AttributeProto.GRAPHS:
+                        for k,graph in enumerate(attribute.graphs):visit_graph(graph,label+f'/{k}',depth+1)
+                    elif attribute.type in (onnx.AttributeProto.SPARSE_TENSOR,onnx.AttributeProto.SPARSE_TENSORS):raise ValueError('sparse ONNX attribute tensors unsupported')
+                    elif node.op_type=='Constant' and attribute.type in (onnx.AttributeProto.FLOAT,onnx.AttributeProto.FLOATS,onnx.AttributeProto.INT,onnx.AttributeProto.INTS):
+                        kind=attribute.type
+                        values=([attribute.f] if kind==onnx.AttributeProto.FLOAT else attribute.floats) if kind in (onnx.AttributeProto.FLOAT,onnx.AttributeProto.FLOATS) else ([attribute.i] if kind==onnx.AttributeProto.INT else attribute.ints)
+                        if len(values)>MAX_FILE//8 or len(records)>=MAX_MEMBERS:raise ValueError('ONNX constant resource limit exceeded')
+                        total+=len(values)*8
+                        if total>MAX_FILE:raise ValueError('ONNX resource limit exceeded')
+                        records.append(_array_record(label,np.asarray(values,dtype='<f4' if kind in (onnx.AttributeProto.FLOAT,onnx.AttributeProto.FLOATS) else '<i8')))
+        def visit_graph(graph,path,depth):
+            if depth>32:raise ValueError('ONNX graph nesting limit exceeded')
+            if graph.sparse_initializer:raise ValueError('sparse ONNX initializers unsupported')
+            for i,t in enumerate(graph.initializer):tensor(t,path+f'/initializer.{i}')
+            visit_nodes(graph.node,path,depth)
+        visit_graph(model.graph,'graph',0)
+        if len(model.functions)>MAX_MEMBERS:raise ValueError('ONNX function limit exceeded')
+        for i,function in enumerate(model.functions):visit_nodes(function.node,f'function.{i}',0)
         return records
     return []
 

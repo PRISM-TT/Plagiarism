@@ -38,7 +38,7 @@ def scan_source_tar(path,game,weights_only=False):
             declared=declared_paths(contract);selected=[]
         for name,item in entries.items():
             relative=name[len(prefix)+1:] if prefix else name
-            if '.git' in PurePosixPath(relative).parts:ignored+=1;continue
+            if '.git' in PurePosixPath(relative).parts and not (weights_only and is_model_path(relative,declared)):ignored+=1;continue
             if item.isdir():continue
             if weights_only and not is_model_path(relative,declared):continue
             if not item.isfile():raise ValueError('source TAR links/special files rejected')
