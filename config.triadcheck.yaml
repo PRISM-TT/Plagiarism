@@ -1,0 +1,81 @@
+# Current SDK permits ranks 1–32. Confirm other event constraints with organizers.
+models:
+  horizon:
+    repo: NANI-Nithin/K2-Horizon-3.7B-GGUF
+    filename: K2-Horizon-3.7B-Q4_K_M.gguf
+    model_id_aliases: [horizon]
+    # Populate with verified HF training checkpoints, NOT the GGUF serving repo.
+    base_model_name_or_path: []
+  qwen:
+    repo: empero-ai/Qwen3.8-4B-Distill-GGUF
+    filename: Qwen3.8-4B-Q4_K_M.gguf
+    model_id_aliases: [qwen]
+    base_model_name_or_path: []
+  nemotron:
+    repo: lmstudio-community/NVIDIA-Nemotron-3-Nano-4B-GGUF
+    filename: NVIDIA-Nemotron-3-Nano-4B-Q4_K_M.gguf
+    model_id_aliases: [nemotron]
+    base_model_name_or_path: []
+  gemma:
+    repo: unsloth/gemma-4-E4B-it-GGUF
+    filename: gemma-4-E4B-it-Q4_K_M.gguf
+    model_id_aliases: [gemma]
+    base_model_name_or_path: []
+# Optional per-model fields:
+# expected_modules: [base_model.model.layers.0.self_attn.q_proj]
+# tensor_shapes:
+#   base_model.model.layers.0.self_attn.q_proj.lora_A.weight: [31, 128]
+#   base_model.model.layers.0.self_attn.q_proj.lora_B.weight: [128, 31]
+adapter:
+  rank: null
+  min_rank: 1
+  max_rank: 32
+  max_bytes: null
+  dtype: null
+  target_modules: null
+  lora_alpha_min: null
+  lora_alpha_max: null
+  rank_rtol: 0.000001
+thresholds:
+  adapter_high: 0.95
+  adapter_review: 0.80
+  code_high: 0.70
+  code_review: 0.40
+  weight_high: 0.95
+window:
+  start: '2026-10-14T13:00:00+05:30'
+  end: '2026-10-15T13:00:00+05:30'
+code:
+  k: 7
+  window: 5
+  common_teams: 3
+  workers: 2
+  max_file_bytes: 2000000
+  min_prompt_chars: 30
+git:
+  huge_initial_lines: 1000
+  date_mismatch_seconds: 0
+  timeout: 60
+weights:
+  max_tensor_bytes: 256000000
+  max_file_bytes: 1000000000
+limits:
+  max_adapter_tensor_bytes: 256000000
+scan:
+  large_data_bytes: 100000
+  # Match a literal organizer URL on the call's own line; keep this narrow.
+  allowed_gateway_patterns: []
+ignore_globs: ['*.generated.*', 'generated/*']
+top_k: 20
+references:
+  enabled: true
+  db: null  # Defaults to the existing packaged CHROMA corpus.
+  foss_only: false
+  include_code: true
+  limit: 100
+  exclude_sources: []
+intake:
+  max_archive_bytes: 8589934592
+  max_total_bytes: 1073741824
+  max_file_bytes: 536870912
+  max_members: 100000

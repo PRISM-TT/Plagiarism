@@ -1,0 +1,68 @@
+{
+  "source": "user-supplied Plagiarism-main.zip",
+  "upstream_version": "1.5.0",
+  "archive_sha256": "9283ef0d04cfdd2091278fa1b8252068df1249ec7944ba6e0171a05a5dc40472",
+  "files": {
+    "fingerprints.py": {
+      "sha256": "d40d951c980d22b16a5ad65a96eed5a49e9ebc08128edaf18ab645411bf5e30e",
+      "upstream_path": "chroma_guard/fingerprints.py"
+    },
+    "llm.py": {
+      "sha256": "4a0455548e3a8c985129925f2bd8fa98ca768f12143c41ecf8e550abb29162e3",
+      "upstream_path": "chroma_guard/llm.py"
+    },
+    "images.py": {
+      "sha256": "9aad1e5e5d261d1e2b197bf35f5d3ba48eeaa35f5097151917ab1a46e5d45176",
+      "upstream_path": "chroma_guard/images.py"
+    },
+    "docker_context.py": {
+      "sha256": "2ddf7ceb7c9cc408b8e01ff6a4fa8c84746f3fe64194f35ab1a49975c519f35d",
+      "upstream_path": "chroma_guard/docker_context.py"
+    },
+    "contracts.py": {
+      "sha256": "4549aab1f9ca047c5284443bb7df19cdc5f40b4917ab27ec6bb9d45e35da2e9e",
+      "upstream_path": "chroma_guard/contracts.py"
+    },
+    "source_archives.py": {
+      "sha256": "e4a054a8d2d317c4eddee83d7481a00b8d426a00c1510197c7e2515ada3d997c",
+      "upstream_path": "chroma_guard/source_archives.py"
+    },
+    "weights.py": {
+      "sha256": "2a45af1e7007e47f62e1642563516831b0cd0c95b368eae1167c07141126aba4",
+      "upstream_path": "chroma_guard/weights.py"
+    },
+    "database.py": {
+      "sha256": "30f79349a3c881d59990caa950ec1e6d35cef06d4c19347493564cc82bc166c3",
+      "upstream_path": "chroma_guard/database.py"
+    },
+    "data/references.sqlite3": {
+      "sha256": "2390a9afe19ebe31842ffbf80140b3880dc92837ae313c8521449417004259d5",
+      "upstream_path": "chroma_guard/data/references.sqlite3"
+    },
+    "data/coverage.json": {
+      "sha256": "0b2c5e56b1183501ea4f7d0a90ad8c33af6c08d4e6e7548cf0d5f59c123f323a",
+      "upstream_path": "chroma_guard/data/coverage.json"
+    },
+    "data/llm_coverage.json": {
+      "sha256": "2c174e3371797dc8f825b7572628b5aa2d0cb85a69a5c7c6cfb29a98a111f6c1",
+      "upstream_path": "chroma_guard/data/llm_coverage.json"
+    },
+    "data/sdk_starters.json": {
+      "sha256": "42d4b5c811b9406db41d4450f66dfd337f7ce35af594e42c7809142df5904fad",
+      "upstream_path": "chroma_guard/data/sdk_starters.json"
+    }
+  },
+  "online_modules_included": false,
+  "refreshed_upstream_commit": "cf975006caf4ae07624fd1cb60058acd473f7057",
+  "adapted_from_version": "1.6.0",
+  "refreshed_sources": {
+    "advanced.py": "b465e01b5292aff81dc0fd3dc036312177681529820209bf867cc181a271117d",
+    "evidence.py": "eaf5b93dc93a49fa121034d7f36e0338e4fadb813ad3f50ba3a769cc845c1995",
+    "database.py": "765d02e6bff9919878af4aee3f0cd9ce8e48c6838ee6dbc8cc2fd72714f7e555",
+    "fingerprints.py": "c1aea2adf547702e0e6a4d1ea5c4bbe985c497ce6bfc5475778225aede340026",
+    "images.py": "1e169dc833173b64282f4b4307943dd649f1b9975868f2d2aaaecb5323019e36",
+    "llm.py": "22257c770081841ae67e3fdb4e1d7379bf55cf5c445779dc7d2b1180f2a41c25",
+    "weights.py": "e8ebc4be0c37d191fc5b419dfcb9efed96e7638e7ab26d40f1442375cd553ad9",
+    "contracts.py": "ccf62d05d3d3d965c803385b20b8caeeb8d1c9ecc220b3504e5d16b279ffe6c2"
+  }
+}

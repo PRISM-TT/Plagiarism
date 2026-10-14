@@ -1,0 +1,9 @@
+{
+  "peft_type": "LORA",
+  "r": 31,
+  "lora_alpha": 31,
+  "target_modules": [
+    "q_proj"
+  ],
+  "base_model_name_or_path": "offline/demo-base"
+}

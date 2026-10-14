@@ -1,0 +1,11 @@
+models:
+  demo:
+    repo: offline/demo-serving
+    model_id_aliases: [demo-model]
+    base_model_name_or_path: [offline/demo-base]
+adapter:
+  rank: 31
+  dtype: float32
+code:
+  workers: 2
+  common_teams: 3

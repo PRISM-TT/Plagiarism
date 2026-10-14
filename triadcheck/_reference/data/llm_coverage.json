@@ -1,0 +1,12 @@
+{
+  "version": "1.5.0",
+  "file_origins_in_catalog": 190,
+  "unique_llm_artifacts": 186,
+  "full_tensor_artifacts": 8,
+  "sampled_tensor_artifacts": 178,
+  "exact_only_artifacts": 0,
+  "source_records": 186,
+  "repositories": 186,
+  "whole_file_hash_basis": "Host metadata except independently complete-downloaded references",
+  "scope": "Numeric samples are review evidence, not full tensor equivalence"
+}

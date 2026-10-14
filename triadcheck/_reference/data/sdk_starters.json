@@ -1,0 +1,274 @@
+{
+  "schema_version": 1,
+  "policy": "Only byte-identical supplied source files are exempt; no trained weights are exempt. Archive hashes record inspection provenance only.",
+  "games": {
+    "uno": {
+      "archive_sha256": "774e53233a2d37eb7ef22f44835a37b25a8cd7bc6335a658544f6fba7bb251c7",
+      "archive_comment": "ea713eb6b7e6c4ad4c475ba3abcac6ee112f70a5",
+      "source_files": [
+        {
+          "path": "examples/__init__.py",
+          "sha256": "15a1bbcda5297ece32d0e62830bd848a9690482382446edeb1db95d4a85bf112"
+        },
+        {
+          "path": "examples/node/agent.js",
+          "sha256": "77236ebb34ff1b5408e4dec1e78b22bf9d5ee6790c85687e94b5b5b79fba1efd"
+        },
+        {
+          "path": "examples/python_counter/__init__.py",
+          "sha256": "15a1bbcda5297ece32d0e62830bd848a9690482382446edeb1db95d4a85bf112"
+        },
+        {
+          "path": "examples/python_counter/agent.py",
+          "sha256": "1360c0b1ac13242e94f5baf411011a980287c1dfe1fcd6644f1d94e7edfcc617"
+        },
+        {
+          "path": "examples/python_heuristic/__init__.py",
+          "sha256": "15a1bbcda5297ece32d0e62830bd848a9690482382446edeb1db95d4a85bf112"
+        },
+        {
+          "path": "examples/python_heuristic/agent.py",
+          "sha256": "cf014324c7702e6b4dfe6c7391435830eecd330813013f777abeccff4c9f8ffa"
+        },
+        {
+          "path": "examples/python_random/__init__.py",
+          "sha256": "15a1bbcda5297ece32d0e62830bd848a9690482382446edeb1db95d4a85bf112"
+        },
+        {
+          "path": "examples/python_random/agent.py",
+          "sha256": "022f3d28b7da5069b4f75f8527c9694b93ffd993dae6a4b7b960cf1344321501"
+        },
+        {
+          "path": "examples/python_torch/__init__.py",
+          "sha256": "15a1bbcda5297ece32d0e62830bd848a9690482382446edeb1db95d4a85bf112"
+        },
+        {
+          "path": "examples/python_torch/agent.py",
+          "sha256": "09d89808673087cbb274a5c19e57390ab98c730016f8a1e126744a0a4eccff58"
+        },
+        {
+          "path": "local_evaluator/src/triad_uno/__init__.py",
+          "sha256": "95370bac24e610c551e16f7f70921e5dec65ea9be281e509083cc3016565f092"
+        },
+        {
+          "path": "local_evaluator/src/triad_uno/agent_session.py",
+          "sha256": "626dead831e6ec632c7746742bea4168cc45c075532732e0f17595e58720c802"
+        },
+        {
+          "path": "local_evaluator/src/triad_uno/baselines.py",
+          "sha256": "dd9442cd8bc8f59ca13a2b48a7a44ac1389ec9d9f78b4865c4c368c02d61fef0"
+        },
+        {
+          "path": "local_evaluator/src/triad_uno/cards.py",
+          "sha256": "b0e124a8d7d7970fb1cabf946228e9bf6e69ae301b4cd00389b8320a85e23df6"
+        },
+        {
+          "path": "local_evaluator/src/triad_uno/engine.py",
+          "sha256": "4521dbb28fef3e04109d8554f40abda565cc9f76cb1e96e341824c4174a08cc6"
+        },
+        {
+          "path": "local_evaluator/src/triad_uno/local_runner.py",
+          "sha256": "49d18b3840801464aa453987ba8d5e0c6adbf9e6820f197042a57cf410187b90"
+        },
+        {
+          "path": "local_evaluator/src/triad_uno/protocol.py",
+          "sha256": "3cb711b2df3f5204f86603887c61ec7420502f9a7ab2f284d3669eec2bbf6135"
+        },
+        {
+          "path": "local_evaluator/src/triad_uno/scoring.py",
+          "sha256": "16b63d43a5a9550da08bbbce18de2b090ebc47a2fa73e9efc5b13fce5c75419f"
+        },
+        {
+          "path": "local_evaluator/src/triad_uno/simulator.py",
+          "sha256": "9e2d2837d45c639a4ef77cfef94f8bceef4b07bacd12af5aeb850d9d1a8204d1"
+        },
+        {
+          "path": "src/agent.py",
+          "sha256": "7e7a1c215bcc9557d991b702aa4d07559468e0fc50ce8b9a8184898d7e8cb096"
+        },
+        {
+          "path": "src/strategy.py",
+          "sha256": "feb4709c0fff670cd3b1b9d925e71b4fb56e14611d47de0d291940dee6ed3b66"
+        },
+        {
+          "path": "src/uno_agent/__init__.py",
+          "sha256": "47fdb043a85451f17d3369b0194f21ad23f78a2222fd1e0bb40e16626c331d42"
+        },
+        {
+          "path": "src/uno_agent/adapter.py",
+          "sha256": "f94cb23fe56fe3da06bd6ba17e66bba7f4c4f56393e07f21e9c50c244cc800db"
+        },
+        {
+          "path": "src/uno_agent/protocol.py",
+          "sha256": "3cb711b2df3f5204f86603887c61ec7420502f9a7ab2f284d3669eec2bbf6135"
+        },
+        {
+          "path": "templates/typescript/src/agent.ts",
+          "sha256": "14c4bf0556b694df36585292a7f3cef209bfca0df400efd303097b2e89b93126"
+        },
+        {
+          "path": "templates/typescript/src/node-runtime.d.ts",
+          "sha256": "ce4e28b2ce5dddebe520530bf1a88e3f4d58df8b85bbddbe80193388d4f570f5"
+        },
+        {
+          "path": "templates/typescript/src/protocol.ts",
+          "sha256": "9fd81292f6e3bcd2604e23a1604430c0b48ca94e8286747d685979c9b66aa6aa"
+        },
+        {
+          "path": "tests/__init__.py",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "tests/test_compat.py",
+          "sha256": "2a8a12379c0fc8e50eeb31d43f395aa83e987186eab2f9a27a43669881b30c81"
+        },
+        {
+          "path": "tests/test_docs.py",
+          "sha256": "3a8a232b71ebc1cdf835f5eaad6c0b4ad7e073cc9938132f4eee06f0b94605c6"
+        },
+        {
+          "path": "tests/test_local_evaluator.py",
+          "sha256": "393764f0ca0151f4c5da78dd18036013614d769e0631de84b6109b259c6870bf"
+        },
+        {
+          "path": "tests/test_python_agent.py",
+          "sha256": "c1121db67d002fb49e666b727fa7f12008201f1209a399bc248a5b752254992b"
+        },
+        {
+          "path": "tests/test_ts_agent.py",
+          "sha256": "08497ae72afaa218702bf6084e9589b870781aca92993510f574ff0c00826df9"
+        },
+        {
+          "path": "tools/__init__.py",
+          "sha256": "eac88da563707f27b219790476b3530492150f6ca06ca389db0e58f50369036d"
+        },
+        {
+          "path": "tools/check.py",
+          "sha256": "95f8e3dfd8c35bacf3a695627b539548a09fa76cb2a32712b7d97c65c2cc8a16"
+        },
+        {
+          "path": "tools/local_match.py",
+          "sha256": "863770276c5995b898ac678940b558df1fdbd6f7ed332039ed41e739abf5f27d"
+        },
+        {
+          "path": "tools/vendor_local_evaluator.py",
+          "sha256": "8dc7cf52bb4fb92a0ac660c88b8d4d7d44aa11eea5db7291f349d35cd2926f1a"
+        }
+      ]
+    },
+    "bluff": {
+      "archive_sha256": "011764fe3c5705d5c0586e656045f360f4471db547302a44ced11577e783717a",
+      "archive_comment": "6ec24d458567378e814bbef08a9b90d1ea7fb60c",
+      "source_files": [
+        {
+          "path": "examples/heuristic_agent.py",
+          "sha256": "dc7a8b3ce61e1f544ff843006353c7c76371a5230137e01b73c182e1e4bd8746"
+        },
+        {
+          "path": "examples/random_agent.py",
+          "sha256": "35e5fd2e0905f718875741609995650ee8739b0d016d202db784f2b1d57c51d0"
+        },
+        {
+          "path": "examples/torch_agent.py",
+          "sha256": "ef0b7c30ad0afb3270ad5bf8812760c34ddbf06f8141103d4396154da9003df4"
+        },
+        {
+          "path": "examples/truthful_agent.py",
+          "sha256": "dc7a8b3ce61e1f544ff843006353c7c76371a5230137e01b73c182e1e4bd8746"
+        },
+        {
+          "path": "local_evaluator/src/triad_bluff/__init__.py",
+          "sha256": "fa91b42323784bcbdc84cac8e0d803f64093c77c0d02860fc684521ed1705394"
+        },
+        {
+          "path": "local_evaluator/src/triad_bluff/baselines.py",
+          "sha256": "2df94567e35d4a5da48a5a5e5a0944cac643c2265161110a1ce53bb156f48382"
+        },
+        {
+          "path": "local_evaluator/src/triad_bluff/cards.py",
+          "sha256": "186620fc5cd5453bca386c132b745d4d270c48b1a0a9fbacd997d91f078c24e3"
+        },
+        {
+          "path": "local_evaluator/src/triad_bluff/engine.py",
+          "sha256": "4baf88d264e72382290b7d8904611c671cbea959bde42b49497e7c5b3b966759"
+        },
+        {
+          "path": "local_evaluator/src/triad_bluff/local_runner.py",
+          "sha256": "4d03ef12848c9b1a991f07cebb24a95484674ad020c14474041082c7de6cc98d"
+        },
+        {
+          "path": "local_evaluator/src/triad_bluff/protocol.py",
+          "sha256": "c6b7a2ba21061ec31f8e74d65fdfa75eaace7773b63ce96e1bbf0b0076c7300b"
+        },
+        {
+          "path": "local_evaluator/src/triad_bluff/scoring.py",
+          "sha256": "ee597e11de758af33b66ac25c59d7d750682f8ed270556e9aae38bf5289c37c4"
+        },
+        {
+          "path": "local_evaluator/src/triad_bluff/simulator.py",
+          "sha256": "0866371893d7933d578d70250017aa9a6f2cb2fa1b137f167745299303a378d0"
+        },
+        {
+          "path": "src/agent.py",
+          "sha256": "f7ad87fbb37c0dad283b02370cd7cddf3b6e286ec5d0252c135d736e68d798ca"
+        },
+        {
+          "path": "src/bluff_agent/__init__.py",
+          "sha256": "77846746a26192f5c5fc5ef6fba230ca42893f808dd1db84e17e794a0cb6e1eb"
+        },
+        {
+          "path": "src/bluff_agent/adapter.py",
+          "sha256": "4bf50855edd4718074138c112adabfaebbccd74a9fcb3a6a787f36e22f7ee2a5"
+        },
+        {
+          "path": "src/bluff_agent/protocol.py",
+          "sha256": "c3b65b24a1471c6d4efe0e231ddccded35a2181a9c4e400bca48053d58c709ff"
+        },
+        {
+          "path": "src/bluff_agent/strategy.py",
+          "sha256": "6a91c326394e841865ebff784b9c00e427b10fabba73b3f552e3def2f1115189"
+        },
+        {
+          "path": "src/strategy.py",
+          "sha256": "33498f1a32521f1b043d3e2bb2d02ae56ef7671ec197cca78ebea037713dc037"
+        },
+        {
+          "path": "templates/typescript/src/agent.ts",
+          "sha256": "eec07ab4f1ed088517b5aaaf8a480d59b93ebd9d407da19619b460a96e6598e9"
+        },
+        {
+          "path": "templates/typescript/src/node-runtime.d.ts",
+          "sha256": "a110485f0c7ad751dceb4ccc6661e1ab026653971b882c33845d8f8db793418c"
+        },
+        {
+          "path": "templates/typescript/src/protocol.ts",
+          "sha256": "8f481ea6a45dbbd654d258aee1808f6f6e404f9f7dc24a3c3412a51a67508409"
+        },
+        {
+          "path": "tests/test_local_evaluator.py",
+          "sha256": "393764f0ca0151f4c5da78dd18036013614d769e0631de84b6109b259c6870bf"
+        },
+        {
+          "path": "tests/test_sdk.py",
+          "sha256": "fb26a655999d3295bbc0ea8847526d9620c9eb65010b8c423a9364f1c8168999"
+        },
+        {
+          "path": "tools/check.py",
+          "sha256": "7dfe3c1b4fd7779b3fc199b140bf36476850e93d8587148a38813a3aa4bde33f"
+        },
+        {
+          "path": "tools/check_contract.py",
+          "sha256": "9c216679c85f7fa82b5c16f434e508a0099393a0416579d22c8c109e2c09e428"
+        },
+        {
+          "path": "tools/local_match.py",
+          "sha256": "863770276c5995b898ac678940b558df1fdbd6f7ed332039ed41e739abf5f27d"
+        },
+        {
+          "path": "tools/vendor_local_evaluator.py",
+          "sha256": "8dc7cf52bb4fb92a0ac660c88b8d4d7d44aa11eea5db7291f349d35cd2926f1a"
+        }
+      ]
+    }
+  }
+}

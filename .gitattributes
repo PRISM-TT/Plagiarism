@@ -6,3 +6,6 @@
 *.toml text eol=lf
 *.yml text eol=lf
 *.sqlite3 binary
+*.safetensors binary
+*.npz binary
+*.bin binary
