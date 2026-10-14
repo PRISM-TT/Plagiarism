@@ -28,6 +28,7 @@ class Fingerprint:
     issues: list = field(default_factory=list)
     tensor_bytes: int = 0
     complete: bool = False
+    advanced: dict = field(default_factory=dict)
 
 @dataclass
 class Budget:
@@ -87,6 +88,8 @@ def _array_record(name, array):
     raw_hash = digest(arr.tobytes())
     exact = digest(json.dumps([dtype,shape,raw_hash],separators=(',',':')).encode())
     rec = {'name':name,'shape':shape,'dtype':dtype,'hash':exact,'size':int(arr.nbytes)}
+    from .advanced import summarize
+    rec['_advanced']=summarize(name,arr)
     if arr.dtype.kind=='f' and arr.nbytes:
         from .llm import prefix_fingerprint,lora_block_fingerprint
         desc={'name':name,'shape':shape,'dtype':dtype}
@@ -367,6 +370,8 @@ def fingerprint(data, path):
         try:
             records=_tensors(data,suffix)
             if records:
+                from .advanced import attach
+                attach(fp,records)
                 fp.tensor_bytes=sum(r['size'] for r in records)
                 # Ignore tensor names/order; retain multiplicity, dtype, shape, and all bytes.
                 fp.canonical=digest(json.dumps(sorted(r['hash'] for r in records)).encode())

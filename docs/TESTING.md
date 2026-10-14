@@ -1,5 +1,7 @@
 # Verification report
 
+Current 1.6.0 evidence methods and FP/FN validation are documented in [EVIDENCE.md](EVIDENCE.md) and [STRESS_TESTING.md](STRESS_TESTING.md). Earlier release results below remain dated history.
+
 Retested 10 October 2026 using Python 3.11.7, NumPy, h5py 3.16.0, ONNX 1.23.2 and MessagePack 1.2.3. No submitted policy, model pickle or SDK gameplay code was executed.
 
 ## Functional and adversarial checks
@@ -99,3 +101,34 @@ The project lives at the repository root. Historical packaging and research meas
 ## 14 October 2026: updated SDK intake, version 1.5.2
 
 202 tests passed in 8.681 seconds, including 10 new SDK/object-path/directory-path and false-positive-control regressions. Fifty independent same-shape generated adapters and a shared-zero-B/fresh-A control produced no matches. This is not a population false-positive estimate. [Updated SDK review](SDK_REVIEW_2026_10_14.md) records immutable read-only source revisions and exact approved-base identity agreement. No SDK code was run or edited.
+
+
+## 14 October 2026: version 1.6.0 evidence and stress validation
+
+242 automated tests passed in 13.366 seconds. New controls cover numerical
+normalization/reshape/transpose, reciprocal LoRA scaling, paired permutations,
+invertible rotations, ranks 1/4/64/128 for comparison, independent real gradient
+training, local/private comparisons, evidence output preservation, provenance
+hashing, explicit online metadata/full verification/privacy/failure behavior,
+repository capture with added comparisons and malformed image manifest scope.
+Saved-image SDK metadata is read without treating it as trained weights;
+misleading metadata filenames cannot exempt binary model payloads.
+
+Database integrity/foreign keys, coverage counts and guide/repository links passed.
+The index remains 237 source records / 232 repository URLs / 577 weight artifact
+identities; 26 artifacts have new numeric identities and four have bounded LoRA
+product samples. These advanced counts are subsets, not additional model counts.
+The LLM corpus remains eight full and 178 sampled artifact identities.
+
+The two-seed [stress test](STRESS_TESTING.md) covers 2,736 cases, including 1,230
+independent training probes: 1,200 ordinary different-seed probes did not match,
+while six deterministic and 24 convergent independent runs did match. All matches
+remain neutral human-review evidence. 724 ordinary copy transforms were found;
+two targeted sampled-prefix attacks and the separate real crop-plus-edit case
+remain misses. No zero-FP claim or population detection-rate estimate is made.
+
+Current [verification](reports/verification_v160.json),
+[aggregate stress observations](reports/stress_summary_v160.json),
+[real adapter audit](reports/pentest_real_v160.json),
+[performance medians](reports/performance_v160.json) and
+[live bounded acquisition](reports/online_full_v160.json) document scope and limits.

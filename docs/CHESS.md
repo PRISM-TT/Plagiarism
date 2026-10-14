@@ -1,6 +1,6 @@
 # Chess — weight-copy detection guide
 
-Version 1.5.2. This service checks model weights. A positive result requires review; no-match does not prove originality.
+Version 1.6.0. This service checks model weights. A positive result requires review; no-match does not prove originality.
 
 [Overall README](../README.md) · [Database repository list](CHESS_REPOSITORIES.md)
 
@@ -208,3 +208,46 @@ Default saved-image checks now discover recognizable model-file extensions throu
 ## Updated SDK contracts (14 October 2026)
 
 The [read-only SDK review](SDK_REVIEW_2026_10_14.md) records exact revisions, current submission forms, anti-evasion recommendations and false-positive handling. UNO/Bluff now document immutable image-digest intake; the inspector checks an organizer-captured local image export. Chess supports ranks 1–32, captures an adapter directory and serves it separately from the harness. Official adapter registry/training-checkpoint compatibility and external-adapter reuse policy remain pending. Algorithms and null adapters must not receive plagiarism accusations merely for lacking weights.
+
+
+## Expanded evidence collection in version 1.6.0
+
+Compare the selected weights against another captured model and a private team
+index, then save the organizer-produced packet:
+
+```powershell
+python check_model.py "C:\captures\team-b.tar" --game chess --against "C:\captures\team-a.tar" --against-db private.sqlite3 --report "C:\review\team-b.json"
+python check_model.py "C:\captures\team-b.tar" --game chess --online --hf-search chess --online-max-repos 50 --online-db private-hf.sqlite3
+```
+
+Local comparison captures are temporarily indexed; additional databases are
+read-only. Explicit online lookup searches bounded public Hugging Face metadata
+and compares locally. Participant bytes, hashes and paths are never uploaded.
+Online searches can miss gated, historical, irrelevant or undiscovered models;
+failures are included and an unmatched incomplete search is inconclusive.
+`--online-sample` and `--online-full-budget-mb` explicitly enhance eligible public
+references. Metadata hashes alone do not detect repacked weights.
+
+New `same_numeric_values`, `same_flat_numeric_values` and
+`same_matrix_values_up_to_transpose` observations compare informative finite tensor
+values across lossless dtype changes, reshaping and transpose. They can describe
+only part of a model. Standard PEFT full-reference factors additionally support
+`sampled_lora_product_similarity`: compare limited unscaled B@A projections and a
+full product norm to catch tested scaling/permutation/rotation changes. This does
+not prove full update equality, loader compatibility or copied training. Advanced
+features are bounded and do not upgrade sampled-only references to full coverage.
+
+The response adds selected `artifact_inventory`, per-match `evidence_class`,
+`cheating_established:false`, `human_decision:null`, alternative explanations,
+`additional_comparisons`, optional `online_lookup` and a versioned `evidence_packet`
+with index checksums. `review_policy.automatic_penalty` is false. Optional
+`--provenance` hashes training records without embedding contents or authenticating
+their claims. These records can support human review but can also be fabricated.
+
+Independently deterministic training and different-seed convergence can both
+produce matches. Shared initialization/components, permitted reuse and exact
+uninformative payloads require careful human interpretation. A positive result
+never establishes guilt; missing weights or no match never establishes originality.
+Read [the detailed evidence guide](EVIDENCE.md),
+[FP/FN stress results](STRESS_TESTING.md) and [agent instructions](../AGENTS.md) for
+numerical thresholds, privacy, bounds, remaining misses and the human workflow.

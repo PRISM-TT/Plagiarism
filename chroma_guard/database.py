@@ -22,6 +22,7 @@ CREATE TABLE IF NOT EXISTS features(kind TEXT NOT NULL,hash TEXT NOT NULL,artifa
 CREATE INDEX IF NOT EXISTS canonical_idx ON artifacts(canonical);
 CREATE INDEX IF NOT EXISTS shape_idx ON artifacts(shape);
 CREATE INDEX IF NOT EXISTS origins_source_idx ON origins(source_id);
+CREATE TABLE IF NOT EXISTS advanced_fingerprints(artifact_id INTEGER PRIMARY KEY REFERENCES artifacts(id),metadata TEXT NOT NULL);
 '''
 
 class Database:
@@ -52,6 +53,7 @@ class Database:
         version=self.conn.execute("SELECT value FROM metadata WHERE key='schema_version'").fetchone()
         if not version or version[0] not in ('1','2'): raise ValueError('unsupported database schema')
         self.schema_version=int(version[0])
+        self.has_advanced=bool(self.conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='advanced_fingerprints'").fetchone())
     def close(self): self.conn.close()
     def add(self,fingerprints,source):
         required=('id','game','label')
@@ -67,6 +69,10 @@ class Database:
                 self.conn.execute('INSERT OR IGNORE INTO artifacts(sha256,size,kind,canonical,shape,features,sketches,tensor_bytes) VALUES(?,?,?,?,?,?,?,?)',
                     (fp.sha256,fp.size,fp.kind,fp.canonical,fp.shape,json.dumps(fp.features),json.dumps(fp.sketches),fp.tensor_bytes))
                 aid=self.conn.execute('SELECT id FROM artifacts WHERE sha256=?',(fp.sha256,)).fetchone()[0]
+                if fp.advanced:
+                    payload=json.dumps(fp.advanced,separators=(',',':'),allow_nan=False)
+                    if len(payload)>2*1024**2:raise ValueError('advanced fingerprint metadata limit exceeded')
+                    self.conn.execute('INSERT OR REPLACE INTO advanced_fingerprints VALUES(?,?)',(aid,payload))
                 old=self.conn.execute('SELECT * FROM artifacts WHERE id=?',(aid,)).fetchone()
                 if old['size']!=fp.size:raise ValueError('conflicting size for same SHA-256')
                 if fp.canonical and old['canonical'] and fp.canonical!=old['canonical']:raise ValueError('conflicting canonical fingerprint for same SHA-256')
@@ -123,6 +129,8 @@ class Database:
             for manifest in docker['submission_manifests']:
                 data=manifest['data']
                 if not isinstance(data,dict): continue
+                for key in ('game','protocol','model_id'):
+                    if data.get(key) is not None and not isinstance(data[key],str):raise ValueError(key+' must be a string')
                 if str(data.get('protocol','')).startswith('chess.') and game not in {'chess','llm'}: raise ValueError('Chess SDK submission requires --game chess or llm')
                 expected={'triad-uno-v1':'uno','triad-bluff-v1':'bluff','triad-chess-v1':'chess'}.get(data.get('game'))
                 if game=='llm' and expected=='chess':expected='llm'
@@ -179,7 +187,7 @@ class Database:
                         emit(row,'same_pytorch_storage',{'meaning':'same multiset of large raw storage buffers; pickle metadata not compared'})
                     elif (fp.tensor_bytes>=512 and row['tensor_bytes']>=512) or (weights_only and fp.tensor_bytes>0 and row['tensor_bytes']>0):
                         emit(row,'same_tensor_values',{'tensor_bytes':fp.tensor_bytes,'meaning':'same multiset of dtype, shape, and tensor bytes; names ignored'})
-            for kind,minimum in [('source',15),('block',3),('tensor',1),('storage',2),('llm_prefix',4),('llm_lora_block',4)]:
+            for kind,minimum in [('source',15),('block',3),('tensor',1),('storage',2),('llm_prefix',4),('llm_lora_block',4),('numeric_value',1),('flat_numeric_value',1),('matrix_orientation',1)]:
                 query_set=set(fp.features.get(kind,[]))
                 for aid,shared in self.candidates(fp,kind).items():
                     if shared<minimum: continue
@@ -195,10 +203,22 @@ class Database:
                         emit(row,'shared_binary_blocks',{'shared_blocks':shared,'block_bytes':65536,'containment':round(containment,6)})
                     elif kind in ('tensor','storage'):
                         emit(row,'shared_'+kind,{'shared_count':shared,'containment':round(containment,6),'meaning':'partial payload reuse; initialization/shared bases can match'})
+                    elif kind in ('numeric_value','flat_numeric_value','matrix_orientation'):
+                        method={'numeric_value':'same_numeric_values','flat_numeric_value':'same_flat_numeric_values','matrix_orientation':'same_matrix_values_up_to_transpose'}[kind]
+                        emit(row,method,{'shared_informative_tensors':shared,'submitted_informative_tensors':len(query_set),'reference_informative_tensors':len(ref_set),'meaning':'Exact informative finite numeric values after lossless float64 conversion. This is tensor-level identity evidence, not whole-model equality; flattened/orientation evidence does not establish loader semantics.'})
                     elif kind=='llm_prefix' and len(ref_set)>=4 and shared/len(ref_set)>=0.95:
                         emit(row,'sampled_llm_tensor_overlap',{'matched_tensor_prefixes':shared,'reference_tensor_prefixes':len(ref_set),'prefix_values_per_tensor':256,'reference_sample_fingerprint_sha256':row['sha256'] if row['kind']=='llm_sample_reference' else None,'meaning':'Identical informative numeric prefixes with equal shapes/dtypes, ignoring names. Remaining tensor bytes are unverified; shared initialization/base tensors can explain evidence.'})
                     elif kind=='llm_lora_block' and len(ref_set)>=4 and shared/len(ref_set)>=0.95:
                         emit(row,'sampled_lora_rank_overlap',{'matched_factor_samples':shared,'reference_factor_samples':len(ref_set),'values_per_factor':64,'reference_sample_fingerprint_sha256':row['sha256'] if row['kind']=='llm_sample_reference' else None,'meaning':'Retained LoRA-shaped factor samples match with the small rank dimension ignored; detects leading-factor rank trimming/extension. Full matrices/effective deltas are unverified. Common initialization can explain evidence.'})
+            if fp.advanced and self.has_advanced:
+                from .advanced import compare_products
+                for aid in self.candidates(fp,'lora_product_shape'):
+                    row=self.conn.execute('SELECT * FROM artifacts WHERE id=?',(aid,)).fetchone()
+                    if row['sha256']==fp.sha256 or not self.origins(aid,game,exclude_source,foss_only):continue
+                    metadata=self.conn.execute('SELECT metadata FROM advanced_fingerprints WHERE artifact_id=?',(aid,)).fetchone()
+                    if metadata:
+                        score=compare_products(fp.advanced,json.loads(metadata[0]))
+                        if score:emit(row,'sampled_lora_product_similarity',score)
             if fp.shape and fp.sketches:
                 for row in self.conn.execute('SELECT * FROM artifacts WHERE shape=? AND sha256!=?',(fp.shape,fp.sha256)):
                     if row['canonical']==fp.canonical: continue
@@ -215,6 +235,8 @@ class Database:
         meaningful=any(f.kind in ('source','weights','pytorch_archive') and f.sha256 not in approved and f.sha256 not in bases for f in fps)
         image_issue=docker and (docker.get('warnings') if weights_only else (docker['inspection']!='saved_image_final_filesystem' or docker['warnings']))
         status='review_required' if matches else ('no_match_in_index' if inspection_complete and meaningful and stats['sources'] and not image_issue else 'inconclusive')
+        from .evidence import annotate_match
+        matches=[annotate_match(m) for m in matches]
         return {'schema_version':1,'status':status,'game':game,'submission':str(Path(path).resolve()),
             'plagiarism_verdict':None,'reference_scope':'foss_only' if foss_only else 'all_indexed',
             'comparison_mode':'weights_only' if weights_only else 'code_and_weights','weight_scope':weight_scope,
@@ -223,9 +245,10 @@ class Database:
             'source_archive':source_archive,
             'docker_context':docker,
             'matches':matches[:limit],'match_count':total,'matches_truncated':total>limit,
+            'artifact_inventory':[{'path':f.path,'sha256':f.sha256,'bytes':f.size,'kind':f.kind,'tensor_bytes':f.tensor_bytes,'numeric_inspection_complete':f.complete,'advanced_lora_modules':len(f.advanced.get('lora_products',[]))} for f in fps],
             'coverage':{'inspected_artifacts':len(fps),'tensor_inspection_complete':inspection_complete,'database':stats,'llm_references':llm_coverage,
                         'originality_established':False,
-                        'known_evasion_limits':['Representation changes, effective-delta-equivalent LoRA factors, and changes targeting public reference samples can escape comparison.','Runtime decryption, decompression, downloading or reconstruction of weights is outside static weight inspection.'],
+                        'known_evasion_limits':['Some representation changes and edits targeting deterministic samples still escape comparison, especially against sampled-only references. Bounded unscaled LoRA-product screening does not establish full loader/config equivalence.','Runtime decryption, decompression, downloading or reconstruction of weights is outside static weight inspection.'],
                         'scope':'indexed references only; no match does not prove originality'},
             'warnings':sorted(set(warnings)),'elapsed_seconds':round(time.perf_counter()-start,6)}
 

@@ -1,6 +1,6 @@
 # CHROMA Guard — model-weight copying checker
 
-Version **1.5.2**. Check a saved Docker image, model/adapter file, captured submission folder or source archive and receive JSON evidence about copied **weights**. UNO, Bluff, Chess and generic LLM/LoRA inputs are supported. Local checks work offline and never execute submitted code, unpickle a model, launch Docker or query a model service. `plagiarism_verdict` is always `null`: the organizer reviews evidence.
+Version **1.6.0**. Check a saved Docker image, model/adapter file, captured submission folder or source archive and receive JSON evidence about matching **weights**. UNO, Bluff, Chess and generic LLM/LoRA inputs are supported. Ordinary local checks work offline and never execute submitted code, unpickle a model, launch Docker or query a model service. Explicit online lookup can expand a private reference index. `plagiarism_verdict` is always `null`: the organizer reviews evidence.
 
 ## Guides and actual database lists
 
@@ -9,6 +9,12 @@ Version **1.5.2**. Check a saved Docker image, model/adapter file, captured subm
 | UNO | [UNO guide](docs/UNO.md) | [UNO repositories](docs/UNO_REPOSITORIES.md) |
 | Bluff | [Bluff guide](docs/BLUFF.md) | [Bluff repositories](docs/BLUFF_REPOSITORIES.md) |
 | Chess / LLM | [Chess and LLM guide](docs/CHESS.md) | [Chess / LLM repositories](docs/CHESS_REPOSITORIES.md) |
+
+Read [evidence and human review](docs/EVIDENCE.md), [agent instructions](AGENTS.md)
+and [false-positive/false-negative stress results](docs/STRESS_TESTING.md) before
+using findings to assess a participant. Identical independent deterministic runs
+and independently converged models can match. No zero-false-positive guarantee is
+possible from weights alone; no automated accusation or penalty is implemented.
 
 ## Install and call it
 
@@ -51,6 +57,10 @@ The per-game guides explain the complete response fields and contain an agent in
 | `exact_bytes` | Same complete-file SHA-256; survives filename/code changes. |
 | `same_tensor_values` | Same multiset of full dtype/shape/values; names/order/ordinary metadata ignored. |
 | `same_pytorch_storage` | Same informative raw storage multiset from ZIP checkpoints, without unpickling. |
+| `same_numeric_values` | Informative tensor shape/values identical after lossless dtype normalization; may be partial. |
+| `same_flat_numeric_values` | Informative flattened numeric sequence identical despite reshaping; may be partial. |
+| `same_matrix_values_up_to_transpose` | Informative matrix values identical allowing transpose; loader semantics unverified. |
+| `sampled_lora_product_similarity` | Bounded standard-PEFT unscaled B@A norm/projection comparison; catches tested reciprocal scaling, permutations and invertible factor rotations for full references. |
 | `shared_tensor`, `shared_storage` | Partial exact numeric/storage overlap; shared bases/initialization may explain it. |
 | `sampled_weight_similarity` | Full-index references: deterministic float samples, relative L2 ≤ 0.01 and cosine ≥ 0.999, with matching names/shapes/dtypes. |
 | `sampled_tensor_similarity_ignoring_names` | At least two and at most 128 informative tensors, one-to-one pairing by shape/dtype, each within 1% relative L2 and cosine ≥ 0.999. Full-reference sampled evidence; names ignored. |
@@ -58,7 +68,7 @@ The per-game guides explain the complete response fields and contain an agent in
 | `sampled_lora_rank_overlap` | Retained small-rank factor samples; tested on rank-32-to-31 leading-factor trimming. Does not establish full/effective-delta equality. |
 | `shared_binary_blocks` | At least three informative aligned 64 KiB blocks in supported opaque fallback paths. |
 
-Supported numeric readers include BF16/F16/F32/F64 safetensors, floating-point GGUF, NumPy, HDF5, ONNX, supported numeric MessagePack and documented game-specific JSON/CSV schemas. Quantized GGUF currently has exact-byte comparison only. Architecture/framework/config reuse alone is not default weight evidence. Transposition, factor rotation, arbitrary recompression, quantization, distillation, heavy retraining, base merging and behavioral imitation can escape these methods.
+Supported numeric readers include BF16/F16/F32/F64 safetensors, floating-point GGUF, NumPy, HDF5, ONNX, supported numeric MessagePack and documented game-specific JSON/CSV schemas. Quantized GGUF currently has exact-byte comparison only. Architecture/framework/config reuse alone is not default weight evidence. Some representation changes, targeted sampling edits, quantization, distillation, heavy retraining, base merging and behavioral imitation can escape these methods. Advanced product evidence is sampled and unscaled; alpha/rank/configuration and full update equality are unverified. Bounds and interpretation are explained in [the evidence guide](docs/EVIDENCE.md).
 
 The new streaming and LLM sampled methods apply to default weight-only inspection. `--include-code` is the legacy comparison path with narrower numerical coverage; use the default for the LLM service. Format references: [safetensors format](https://github.com/huggingface/safetensors/blob/main/README.md) and [GGUF specification](https://github.com/ggml-org/ggml/blob/master/docs/gguf.md).
 
@@ -95,15 +105,36 @@ python check_model.py catalog --game uno
 
 Check before adding to avoid self-matches. Use `--exclude-source ID` for one immutable version and organizer logic for multi-version team exclusions. Keep participant captures private. SQLite checks are read-only. Database version 1 remains readable; opening a writable database upgrades the source game scope to version 2 while preserving existing artifact/origin IDs.
 
+Compare other captured models/indexes and export a neutral evidence packet:
+
+```powershell
+python check_model.py "C:\captured\team-b.tar" --game chess --against "C:\captured\team-a.tar" --against-db private.sqlite3 --report "C:\review\team-b.json"
+```
+
+The version-2 optional advanced-fingerprint table is additive; older indexes still
+work with their available methods. The updated shipped index includes new numeric
+features for eligible full references. Sampled-only references do not become full
+references merely by updating the scanner.
+
 These commands are explicitly online:
 
 ```powershell
 python check_model.py check-repo https://github.com/TEAM/agent --commit FULL_40_CHARACTER_SHA --game chess
 python check_model.py sync --manifest chroma_guard/data/catalog.json --cache reference-cache --db rebuilt.sqlite3
 python check_model.py sync-llm --manifest chroma_guard/data/llm_catalog.json --cache llm-reference-cache --db rebuilt.sqlite3 --workers 4
+python check_model.py sync-hf --db private-hf.sqlite3 --hf-search chess --online-max-repos 50
+python check_model.py "C:\captured\adapter_model.safetensors" --game chess --online --online-db private-hf.sqlite3 --hf-repo 4everStudent/Qwen3-4B-GRPO-chess-puzzle --online-max-repos 1 --online-sample --online-full-budget-mb 16 --report "C:\review\adapter.json"
 ```
 
 `check-repo` captures a fixed public GitHub source archive and validates its commit identity. It never changes the repository, fetches LFS payloads, builds Docker or runs code. Public index syncs use pinned acquisition metadata; failures are explicit. `sync-llm --exact-only` imports available curated whole-file hashes without downloads, with weaker repacking coverage. Full payload downloads validate size and SHA-256; sampled acquisition validates bounded headers/ranges and caches fingerprints. A hashless future Git reference requires a pinned Git blob identity and is sampled only. Failed enhancement leaves an available exact-hash reference, without claiming enhanced coverage.
+
+`sync-hf` and `--online` query bounded public repository metadata, then compare
+locally. Participant files, hashes and paths are never uploaded or used as remote
+queries. This is not a global reverse-hash API. Metadata-only is the default;
+sampling and full acquisitions are explicit. Online failures remain visible and
+unmatched incomplete searches return inconclusive. Details, privacy, budgets and
+the distinction between host hashes and independently verified bytes are in
+[the evidence guide](docs/EVIDENCE.md).
 
 ## Scope, resource bounds and tests
 
@@ -115,7 +146,15 @@ Admission, Git ownership/freeze, dependencies, SDK behavior, evidence requests, 
 python -m unittest discover -s tests -v
 ```
 
-**202 automated tests passed**, including SDK intake and false-positive regression controls. See [testing report](docs/TESTING.md) and [LLM real-file validation](docs/llm_verification.json) for final measured tests, copy controls, runtime and coverage. Public weights are not bundled; the package contains fingerprints, samples and provenance.
+**242 automated tests passed**, plus **2,736 stress cases** across two seeds.
+The stress experiment observed no matches in 1,200 different-seed ordinary
+training controls, but matched 30 legitimate deterministic/convergent training
+runs and 48 permitted shared-component cases. It caught 724 ordinary transformed
+copy cases and documented two targeted sampled-only misses. A separate real
+adapter test retains a crop-plus-edit miss. These fixture counts are not real-world
+FP/FN rates. See [stress results](docs/STRESS_TESTING.md) and
+[testing report](docs/TESTING.md). Public weights are not bundled; the package
+contains fingerprints, limited samples and provenance.
 
 ## Research and release evidence
 
@@ -128,6 +167,10 @@ Run `python tools/verify_project.py` after installing the project to verify test
 ## Security audit and hardening (1.5.1)
 
 Read the [adversarial audit](docs/PENTEST.md) before interpreting a no-match result. The audit reproduces 21 generated cases and five real public-adapter cases. Seven missed-copy cases were closed by detection or an inconclusive result, and two malformed-input JSON failures were fixed. Six representation/sampling evasions remain demonstrated.
+
+That paragraph describes version 1.5.1. Version 1.6.0 closes its tested
+dtype/flatten/transpose and full-reference factor-algebra cases; current residual
+misses and legitimate matches are documented in [stress results](docs/STRESS_TESTING.md).
 
 Default saved-image checks now discover recognizable model-file extensions throughout the final image as well as application roots. Explicit `--image-root` settings remain restrictive. The response lists additional paths in `docker_context.out_of_root_model_files_inspected`. Arbitrary renamed/encoded data outside selected paths can still escape static selection. Directory discovery is capped at 100,000 entries.
 

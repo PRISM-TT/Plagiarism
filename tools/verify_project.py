@@ -9,6 +9,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from chroma_guard.database import Database
+from chroma_guard import __version__
 
 
 def main():
@@ -24,10 +25,14 @@ def main():
         assert not db.conn.execute('PRAGMA foreign_key_check').fetchall()
         coverage = json.loads((ROOT / 'chroma_guard/data/coverage.json').read_text(encoding='utf8'))
         actual = db.stats()
+        assert coverage['version']==__version__
         for key in ('sources', 'reference_repositories', 'unique_artifacts', 'unique_weight_artifacts'):
             assert actual[key] == coverage[key], (key, actual[key], coverage[key])
         assert db.llm_coverage() == coverage['llm_references']
-        docs = [ROOT / 'README.md']
+        advanced={'numeric_identity_artifacts':db.conn.execute("SELECT COUNT(DISTINCT artifact_id) FROM features WHERE kind='numeric_value'").fetchone()[0],
+                  'lora_product_artifacts':db.conn.execute('SELECT COUNT(*) FROM advanced_fingerprints').fetchone()[0]}
+        assert coverage['advanced_references']==advanced
+        docs = [ROOT / 'README.md',ROOT/'AGENTS.md',ROOT/'docs/EVIDENCE.md',ROOT/'docs/STRESS_TESTING.md']
         for game in ('uno', 'bluff', 'chess'):
             inventory = ROOT / f'docs/{game.upper()}_REPOSITORIES.md'
             text = inventory.read_text(encoding='utf8')
@@ -42,6 +47,7 @@ def main():
         assert before == hashlib.sha256(path.read_bytes()).hexdigest()
         print(json.dumps({'status': 'passed', 'database_integrity': 'ok', 'coverage': actual,
                           'repository_lists_and_documentation_links': 'passed',
+                          'scanner_version':__version__,'advanced_references':advanced,
                           'reference_database_unchanged': True}, indent=2))
     finally:
         db.close()

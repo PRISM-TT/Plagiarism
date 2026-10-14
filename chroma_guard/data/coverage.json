@@ -42,7 +42,7 @@
       "count": 25
     }
   ],
-  "version": "1.5.0",
+  "version": "1.6.0",
   "foss_only": {
     "sources": 19,
     "reference_repositories": 14,
@@ -147,5 +147,9 @@
     "foss_checkpoint_paths": 24,
     "excluded_sources": 37,
     "inspection_warnings": 809
+  },
+  "advanced_references": {
+    "numeric_identity_artifacts": 26,
+    "lora_product_artifacts": 4
   }
 }

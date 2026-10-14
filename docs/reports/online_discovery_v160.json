@@ -1,0 +1,38 @@
+{
+  "status": "synced",
+  "provider": "Hugging Face public repository metadata",
+  "fetched_at_utc": "2026-10-14T12:58:49.507949+00:00",
+  "repositories_inspected": 5,
+  "weight_file_origins_indexed": 11,
+  "sampled_files_enhanced": 0,
+  "full_payloads_acquired": 0,
+  "full_download_bytes_attempted": 0,
+  "searches": [
+    "chess"
+  ],
+  "repository_limit": 5,
+  "exhaustive": false,
+  "participant_uploads": false,
+  "participant_hash_queries": false,
+  "failures": [],
+  "database": {
+    "sources": 5,
+    "reference_repositories": 5,
+    "unique_artifacts": 11,
+    "unique_weight_artifacts": 11,
+    "unique_weight_payload_fingerprints": 11,
+    "breakdown": [
+      {
+        "game": "llm",
+        "category": "public_llm_reference",
+        "license": "unknown",
+        "count": 5
+      }
+    ]
+  },
+  "limitations": [
+    "Bounded repository discovery, not a global reverse-hash API",
+    "Unindexed, private, gated and historical artifacts may be absent",
+    "Metadata-only hashes do not detect changed/repacked weights; sampled references are limited"
+  ]
+}

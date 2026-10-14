@@ -1,5 +1,7 @@
 # Updated SDK review: preventing evasion and false accusations
 
+Current 1.6.0 evidence methods and FP/FN validation are documented in [EVIDENCE.md](EVIDENCE.md) and [STRESS_TESTING.md](STRESS_TESTING.md). Earlier release results below remain dated history.
+
 Reviewed 14 October 2026. Participant SDKs were read only: no edits, commits, builds or execution. Machine evidence: [snapshot identities](reports/sdk_review_20261014.json).
 
 | SDK | Reviewed immutable commit | Submission contract |

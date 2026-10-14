@@ -1,0 +1,102 @@
+{
+  "scope": "Nine warm read-only scans after one warm-up per input; same host, single BLAS thread. Excludes dependency startup, database opening and online acquisition. Different releases use their own bundled index and feature coverage.",
+  "baseline": {
+    "version": "1.5.2",
+    "reference_sha256": "2390a9afe19ebe31842ffbf80140b3880dc92837ae313c8521449417004259d5",
+    "cases": [
+      {
+        "input_name": "copied_adapter.safetensors",
+        "bytes": 4014656,
+        "status": "review_required",
+        "warm_median_seconds": 0.019833900001685834,
+        "minimum_seconds": 0.019650000002002344,
+        "maximum_seconds": 0.02018289999978151
+      },
+      {
+        "input_name": "metadata_and_names_changed.safetensors",
+        "bytes": 4014472,
+        "status": "review_required",
+        "warm_median_seconds": 0.02003100000001723,
+        "minimum_seconds": 0.0196512000002258,
+        "maximum_seconds": 0.023415100000420352
+      },
+      {
+        "input_name": "copied_image.tar",
+        "bytes": 4034560,
+        "status": "review_required",
+        "warm_median_seconds": 0.027232499996898696,
+        "minimum_seconds": 0.026846099997783313,
+        "maximum_seconds": 0.027873300001374446
+      },
+      {
+        "input_name": "fresh",
+        "bytes": null,
+        "status": "no_match_in_index",
+        "warm_median_seconds": 0.020530100002360996,
+        "minimum_seconds": 0.020325400000729132,
+        "maximum_seconds": 0.02210469999772613
+      }
+    ]
+  },
+  "current": {
+    "version": "1.6.0",
+    "reference_sha256": "7795a4a2296aab86467bc22b7bf980d70dcd0ff4945c06b8f1b1349346b78781",
+    "cases": [
+      {
+        "input_name": "copied_adapter.safetensors",
+        "bytes": 4014656,
+        "status": "review_required",
+        "warm_median_seconds": 0.04520259999844711,
+        "minimum_seconds": 0.04449820000081672,
+        "maximum_seconds": 0.04719000000113738
+      },
+      {
+        "input_name": "metadata_and_names_changed.safetensors",
+        "bytes": 4014472,
+        "status": "review_required",
+        "warm_median_seconds": 0.0422151999991911,
+        "minimum_seconds": 0.04072159999850555,
+        "maximum_seconds": 0.04411610000170185
+      },
+      {
+        "input_name": "copied_image.tar",
+        "bytes": 4034560,
+        "status": "review_required",
+        "warm_median_seconds": 0.05161239999870304,
+        "minimum_seconds": 0.05074570000215317,
+        "maximum_seconds": 0.052453399999649264
+      },
+      {
+        "input_name": "fresh",
+        "bytes": null,
+        "status": "no_match_in_index",
+        "warm_median_seconds": 0.04430309999952442,
+        "minimum_seconds": 0.04313729999921634,
+        "maximum_seconds": 0.04623129999890807
+      }
+    ]
+  },
+  "comparisons": [
+    {
+      "input_name": "copied_adapter.safetensors",
+      "median_ratio_current_to_baseline": 2.27905757287296,
+      "extra_seconds": 0.02536869999676128
+    },
+    {
+      "input_name": "metadata_and_names_changed.safetensors",
+      "median_ratio_current_to_baseline": 2.1074933852106628,
+      "extra_seconds": 0.02218419999917387
+    },
+    {
+      "input_name": "copied_image.tar",
+      "median_ratio_current_to_baseline": 1.895250160821841,
+      "extra_seconds": 0.024379900001804344
+    },
+    {
+      "input_name": "fresh",
+      "median_ratio_current_to_baseline": 2.157958314593182,
+      "extra_seconds": 0.023772999997163424
+    }
+  ],
+  "limits": "Small real fixtures only; no maximum-size, peak-memory or production throughput claim."
+}

@@ -31,6 +31,8 @@ def contract_bytes(raw, location, game):
     try: data=json.loads(raw.decode('utf-8-sig'))
     except (ValueError,UnicodeError) as e: raise ValueError('invalid submission.json: '+str(e))
     if not isinstance(data,dict): raise ValueError('submission.json must be an object')
+    for key in ('game','protocol','model_id'):
+        if data.get(key) is not None and not isinstance(data[key],str):raise ValueError(key+' must be a string')
     is_chess=str(data.get('protocol','')).startswith('chess.')
     if is_chess and game not in {'chess','llm'}:raise ValueError('Chess SDK submission requires --game chess or llm')
     known={'triad-uno-v1':'uno','triad-bluff-v1':'bluff','triad-chess-v1':'chess','chess':'chess'}

@@ -176,6 +176,18 @@ def stream_fingerprint(stream,size,label):
     try:
         records=gguf_header(stream,size) if magic==b'GGUF' else safe_header(stream,size)
         arrays=[array_record(stream,r) for r in records]
+        from .advanced import MAX_TENSOR,attach,summarize
+        advanced_bytes=0
+        for r,record in zip(records,arrays):
+            if r['size']>MAX_TENSOR or advanced_bytes+r['size']>128*1024**2:continue
+            dtype=r['dtype'];np=_numpy()
+            if dtype!='BF16' and np.dtype(dtype).kind!='f':continue
+            advanced_bytes+=r['size'];stream.seek(r['offset']);raw=stream.read(r['size'])
+            if len(raw)!=r['size']:raise ValueError('truncated advanced tensor read')
+            a=np.frombuffer(raw,dtype='<u2' if dtype=='BF16' else dtype)
+            if dtype=='BF16':a=(a.astype('<u4')<<16).view('<f4')
+            record['_advanced']=summarize(r['name'],a.reshape(r['shape']))
+        attach(fp,arrays)
         fp.tensor_bytes=sum(r['size'] for r in arrays)
         fp.canonical=digest(json.dumps(sorted(r['hash'] for r in arrays)).encode())
         fp.shape=digest(json.dumps(sorted((r['dtype'],r['shape']) for r in arrays)).encode())

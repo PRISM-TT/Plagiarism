@@ -176,13 +176,14 @@ def scan_image(path,roots=None,weights_only=False):
         for name,entry in sorted(final.items()):
             inside=_inside(name,effective_roots)
             if weights_only:
-                from .weights import is_model_path,recognizable_model_file
+                from .weights import is_model_path,recognizable_model_file,model_fingerprints
                 if not inside:
                     # Default scope discovers known weight formats throughout the
                     # merged image. Explicit organizer roots remain restrictive.
                     if not default_roots or not recognizable_model_file(name):continue
                     outside_models.append('/'+name)
-                if not is_model_path(name,image=True):continue
+                # Read SDK scope metadata separately; never compare it as trained weights.
+                if posixpath.basename(name)!='submission.json' and not is_model_path(name,image=True):continue
             elif not inside:continue
             try:
                 target=resolve(name); value=final.get(target)
@@ -193,6 +194,7 @@ def scan_image(path,roots=None,weights_only=False):
         for index,items in sorted(requests.items()):
             needed=defaultdict(list)
             for alias,target,value in items:
+                if weights_only and posixpath.basename(alias)=='submission.json' and value[3]>65536:raise ValueError('image submission manifest exceeds 64 KiB')
                 if value[3]>MAX_FILE: raise ValueError('selected image file exceeds 512 MiB limit')
                 needed[value[2]].append((alias,target))
             with open_layer(index) as layer:
@@ -201,7 +203,10 @@ def scan_image(path,roots=None,weights_only=False):
                     data=layer.extractfile(item).read(MAX_FILE+1)
                     if len(data)!=item.size: raise ValueError('truncated image payload')
                     for alias,target in needed[item.name]:
-                        if weights_only:
+                        if weights_only and posixpath.basename(alias)=='submission.json' and not is_model_path(alias,image=True):
+                            try:json.loads(data.decode('utf-8-sig'))
+                            except (ValueError,UnicodeError):fps.extend(model_fingerprints(data,path.name+'!merged/'+alias,budget))
+                        elif weights_only:
                             from .weights import model_fingerprints
                             fps.extend(model_fingerprints(data,path.name+'!merged/'+alias,budget))
                         else:fps.extend(scan_bytes(data,path.name+'!merged/'+alias,budget))
@@ -209,7 +214,7 @@ def scan_image(path,roots=None,weights_only=False):
                         if posixpath.basename(alias)=='submission.json' and len(data)<=65536:
                             try:
                                 obj=json.loads(data.decode('utf-8-sig'))
-                                summary={k:obj[k] for k in ('game','protocol','protocol_version') if k in obj} if isinstance(obj,dict) else None
+                                summary={k:obj[k] for k in ('game','protocol','protocol_version','model_id') if k in obj} if isinstance(obj,dict) else None
                                 manifests.append({'path':'/'+alias,'data':summary})
                             except (ValueError,UnicodeError): warnings.append('Invalid image submission.json: /'+alias)
         uninspected=sum(e[0]=='file' and name not in inspected for name,e in final.items())

@@ -1,0 +1,84 @@
+{
+  "version": "1.6.0",
+  "status": "passed",
+  "installed_package": {
+    "version": "1.6.0",
+    "path": "installed/chroma_guard/__init__.py"
+  },
+  "cli_checks": [
+    {
+      "case": "real_unchanged",
+      "status": "review_required",
+      "exit": 10,
+      "neutral_report_roundtrip": true,
+      "additional_comparisons": 0,
+      "online_failures": []
+    },
+    {
+      "case": "real_rank31_control",
+      "status": "review_required",
+      "exit": 10,
+      "neutral_report_roundtrip": true,
+      "additional_comparisons": 0,
+      "online_failures": []
+    },
+    {
+      "case": "fresh_control",
+      "status": "no_match_in_index",
+      "exit": 0,
+      "neutral_report_roundtrip": true,
+      "additional_comparisons": 0,
+      "online_failures": []
+    },
+    {
+      "case": "saved_image",
+      "status": "review_required",
+      "exit": 10,
+      "neutral_report_roundtrip": true,
+      "additional_comparisons": 0,
+      "online_failures": []
+    },
+    {
+      "case": "renamed_repacked",
+      "status": "review_required",
+      "exit": 10,
+      "neutral_report_roundtrip": true,
+      "additional_comparisons": 0,
+      "online_failures": []
+    },
+    {
+      "case": "local_comparison_and_provenance",
+      "status": "review_required",
+      "exit": 10,
+      "neutral_report_roundtrip": true,
+      "additional_comparisons": 2,
+      "online_failures": []
+    },
+    {
+      "case": "real_factor_scaling",
+      "status": "review_required",
+      "exit": 10,
+      "neutral_report_roundtrip": true,
+      "additional_comparisons": 0,
+      "online_failures": []
+    },
+    {
+      "case": "explicit_online",
+      "status": "review_required",
+      "exit": 10,
+      "neutral_report_roundtrip": true,
+      "additional_comparisons": 1,
+      "online_failures": []
+    }
+  ],
+  "installed_code_and_data_equal_source": true,
+  "documentation_links": "passed",
+  "unit_tests_passed": 242,
+  "stress_cases": 2736,
+  "observed_legitimate_independent_training_matches": 30,
+  "ordinary_transformed_copies_detected": 724,
+  "sampled_prefix_copy_cases_missed": 2,
+  "real_crop_plus_edit_miss_retained": true,
+  "reference_sha256": "7795a4a2296aab86467bc22b7bf980d70dcd0ff4945c06b8f1b1349346b78781",
+  "wheel_sha256": "5fbd2001ee7ed06526a349c96fc42f609898ae8e047d1ff2d71cb5571dec6c06"
+}

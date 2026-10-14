@@ -1,0 +1,76 @@
+{
+  "scanner_versions": [
+    "1.6.0"
+  ],
+  "runs": 2,
+  "seeds": [
+    144031,
+    244031
+  ],
+  "total_stress_cases": 2736,
+  "categories": {
+    "candidate_stress": {
+      "cases": 2,
+      "matches_observed": 2
+    },
+    "candidate_stress_control": {
+      "cases": 2,
+      "matches_observed": 0
+    },
+    "convergent_independent_training": {
+      "cases": 24,
+      "matches_observed": 24
+    },
+    "copied_transform": {
+      "cases": 720,
+      "matches_observed": 720
+    },
+    "deterministic_independent_training": {
+      "cases": 6,
+      "matches_observed": 6
+    },
+    "independent_training": {
+      "cases": 1200,
+      "matches_observed": 0
+    },
+    "known_copy_residual": {
+      "cases": 2,
+      "matches_observed": 0
+    },
+    "large_copy": {
+      "cases": 4,
+      "matches_observed": 4
+    },
+    "permitted_shared_component": {
+      "cases": 48,
+      "matches_observed": 48
+    },
+    "repeat": {
+      "cases": 128,
+      "matches_observed": 128
+    },
+    "shared_framework_control": {
+      "cases": 24,
+      "matches_observed": 0
+    },
+    "uninformative_control": {
+      "cases": 48,
+      "matches_observed": 0
+    }
+  },
+  "observation_matrix_including_ambiguous_training": {
+    "known_copy_with_match": 724,
+    "known_copy_without_match": 2,
+    "all_independent_training_with_match": 30,
+    "all_independent_training_without_match": 1200
+  },
+  "malformed_cli_cases": 400,
+  "parallel_cli_cases": 128,
+  "automatic_accusations": 0,
+  "violations": [],
+  "reports": [
+    "stress_v160.json",
+    "stress_v160_seed2.json"
+  ],
+  "interpretation": "All independent-training observations include deterministic/convergent legitimate matches. A match would be a false accusation if automatically treated as cheating; this scanner never makes that decision. These fixtures do not estimate a real-world FP/FN rate."
+}
